@@ -1,0 +1,702 @@
+{
+ "groups": [
+  {
+   "key": "pets",
+   "no": 1,
+   "label": "1 萌宠动物",
+   "kind": "animal",
+   "safety": "Keep the subject friendly, recognizable and biologically coherent, with the complete body or a deliberately head-only design."
+  },
+  {
+   "key": "fantasy",
+   "no": 2,
+   "label": "2 幻想角色",
+   "kind": "object_shape",
+   "safety": "Keep the character realistic, physically coherent and generic, with no branded costume, no weapon and no copyrighted character likeness."
+  },
+  {
+   "key": "ocean",
+   "no": 3,
+   "label": "3 海洋水系",
+   "kind": "animal",
+   "safety": "Keep aquatic anatomy recognizable, with fins and tails wide, fused and suitable for a plush pillow rather than thin spikes."
+  },
+  {
+   "key": "festive",
+   "no": 4,
+   "label": "4 节日氛围",
+   "kind": "seasonal",
+   "safety": "Keep the holiday symbol respectful and generic, without text, religious mockery, branded decorations or hazardous loose parts."
+  },
+  {
+   "key": "nature_cosmos",
+   "no": 5,
+   "label": "5 自然宇宙",
+   "kind": "object_shape",
+   "safety": "Keep the natural form clean and readable as one broad decorative shape; tiny branches, rays and sparkles stay printed, not cut out."
+  },
+  {
+   "key": "retro_trend",
+   "no": 6,
+   "label": "6 复古潮流",
+   "kind": "object_shape",
+   "safety": "Keep the retro object or motif generic and recognizable, without brand marks, readable slogans, screens or copied artwork."
+  },
+  {
+   "key": "shaped_objects",
+   "no": 7,
+   "label": "7 造型物件",
+   "kind": "object_shape",
+   "safety": "Keep the everyday object photorealistic, broad and physically plausible as a sewn pillow; avoid fragile, spiky or mechanically impossible forms."
+  }
+ ],
+ "subject_banks": {
+  "pets": "\n狗|dog\n猫|cat\n兔子|rabbit\n小熊|small bear\n熊猫|giant panda\n狐狸|red fox\n小浣熊|raccoon\n考拉|koala\n卡皮巴拉|capybara\n树懒|tree sloth\n刺猬|hedgehog\n松鼠|squirrel\n花栗鼠|chipmunk\n水獭|otter\n海狸|beaver\n獾|badger\n雪貂|ferret\n仓鼠|hamster\n荷兰猪|guinea pig\n龙猫|chinchilla\n沙鼠|gerbil\n草原犬鼠|prairie dog\n狐獴|meerkat\n小鹿|fawn\n驼鹿|moose\n羊驼|alpaca\n大羊驼|llama\n绵羊|sheep\n小羊|lamb\n山羊|goat\n小猪|piglet\n奶牛|cow\n小马|pony\n驴|donkey\n斑马|zebra\n长颈鹿|giraffe\n大象|elephant\n犀牛|rhinoceros\n河马|hippopotamus\n狮子幼崽|lion cub\n老虎幼崽|tiger cub\n豹猫|leopard cat\n雪豹幼崽|snow leopard cub\n猎豹幼崽|cheetah cub\n美洲豹幼崽|jaguar cub\n美洲狮幼崽|cougar cub\n猞猁|lynx\n短尾猫|bobcat\n狼崽|wolf pup\n郊狼幼崽|coyote pup\n北极狐|arctic fox\n北极熊幼崽|polar bear cub\n棕熊幼崽|brown bear cub\n黑熊幼崽|black bear cub\n企鹅|penguin\n海豹|seal\n海狮|sea lion\n海象|walrus\n鸭子|duck\n鹅|goose\n天鹅|swan\n猫头鹰|owl\n鹦鹉|parrot\n凤头鹦鹉|cockatoo\n虎皮鹦鹉|budgie\n小鸡|chick\n公鸡|rooster\n火鸡|turkey\n孔雀|peacock\n火烈鸟|flamingo\n鹈鹕|pelican\n海鹦|puffin\n巨嘴鸟|toucan\n翠鸟|kingfisher\n知更鸟|robin\n红雀|cardinal\n蓝鸟|bluebird\n蜂鸟|hummingbird\n蝴蝶|butterfly\n瓢虫|ladybug\n蜜蜂|bee\n毛毛虫|caterpillar\n蜗牛|snail\n乌龟|turtle\n陆龟|tortoise\n青蛙|frog\n蟾蜍|toad\n壁虎|gecko\n变色龙|chameleon\n六角恐龙|axolotl\n小恐龙|baby dinosaur\n小羊羔|baby lamb\n小山羊|baby goat\n小牛犊|calf\n小马驹|foal\n虎斑猫|tabby cat\n橘猫|orange cat\n黑猫|black cat\n白猫|white cat\n奶油色小狗|cream-colored puppy\n",
+  "fantasy": "\n精灵|elf\n仙女|fairy\n花园侏儒|garden gnome\n小巫师|child wizard\n小女巫|child witch\n骑士|medieval knight\n小王子|little prince\n小公主|little princess\n国王|king\n王后|queen\n魔法师|mage\n巫师|sorcerer\n德鲁伊|druid\n森林游侠|forest ranger\n吟游诗人|bard\n圣骑士|paladin\n祭司|cleric\n炼金术士|alchemist\n小小天文学家|young astronomer\n探险家|explorer\n海盗|pirate\n忍者|ninja\n武士|samurai\n维京人|viking\n美人鱼|mermaid\n男美人鱼|merman\n天使|angel\n小天使|cherub\n独角兽|unicorn\n飞马|pegasus\n狮鹫|griffin\n小龙|baby dragon\n凤凰|phoenix\n火鸟|firebird\n九尾狐|mythical nine-tailed fox\n森林精灵|forest spirit\n水之精灵|water spirit\n火之精灵|fire spirit\n大地精灵|earth spirit\n风之精灵|wind spirit\n星辰精灵|star spirit\n月亮精灵|moon spirit\n太阳精灵|sun spirit\n云朵精灵|cloud spirit\n雪花精灵|snow spirit\n花朵精灵|flower spirit\n蘑菇精灵|mushroom spirit\n树之精灵|tree spirit\n水晶守护者|crystal guardian\n石头魔像|stone golem\n玩具魔像|clay golem\n发条机器人|clockwork robot\n太空探险家|space explorer\n小矮人|dwarf\n温柔巨人|gentle giant\n可爱雪怪|yeti\n友善小怪物|little monster\n友善幽灵|ghost\n可爱小吸血鬼|little vampire\n友善狼人|werewolf\n可爱木乃伊|little mummy\n魔法城堡|magic castle\n巫师塔|wizard tower\n妖精小屋|fairy cottage\n魔法水晶球|crystal ball\n咒语书|spellbook\n魔法药水瓶|potion bottle\n魔法王冠|magic crown\n宝石宝箱|gem treasure chest\n星光灯笼|starlight lantern\n魔法坩埚|magic cauldron\n月亮船|moon boat\n太阳面具|sun mask\n星星挂饰|star ornament\n魔法蘑菇屋|magic mushroom house\n彩虹桥|rainbow bridge\n云端城堡|cloud castle\n梦境月亮|dream moon\n许愿井|wishing well\n魔法树屋|magic treehouse\n神秘传送门|mystic portal\n童话钟楼|storybook clock tower\n水晶城堡|crystal castle\n金色宝珠|golden orb\n魔法沙漏|magic hourglass\n发光蘑菇|glowing mushroom\n月光花|moonlight flower\n星光披风|starlight cape\n精灵翅膀|fairy wings\n云朵飞马|cloud pegasus\n彩虹独角兽|rainbow unicorn\n星辰龙|starry dragon\n月亮兔|moon rabbit\n太阳狮子|sun lion\n森林鹿王|forest stag\n云朵熊|cloud bear\n星星猫|star cat\n魔法狐狸|magic fox\n水晶海豚|crystal dolphin\n幻想鲸鱼|fantasy whale\n",
+  "ocean": "\n海豚|dolphin\n虎鲸|orca\n鲨鱼|shark\n鲸鱼|whale\n蓝鲸|blue whale\n座头鲸|humpback whale\n独角鲸|narwhal\n白鲸|beluga whale\n海豹|seal\n海狮|sea lion\n海象|walrus\n海牛|manatee\n儒艮|dugong\n海獭|sea otter\n海龟|sea turtle\n章鱼|octopus\n鱿鱼|squid\n乌贼|cuttlefish\n鹦鹉螺|nautilus\n水母|jellyfish\n海星|starfish\n海马|seahorse\n草海龙|leafy seadragon\n螃蟹|crab\n龙虾|lobster\n虾|shrimp\n皮皮虾|mantis shrimp\n磷虾|krill\n小丑鱼|clownfish\n神仙鱼|angelfish\n蝴蝶鱼|butterflyfish\n河豚|pufferfish\n狮子鱼|lionfish\n旗鱼|sailfish\n金枪鱼|tuna\n三文鱼|salmon\n鳕鱼|cod\n沙丁鱼|sardine\n鳀鱼|anchovy\n金鱼|goldfish\n锦鲤|koi\n斗鱼|betta fish\n孔雀鱼|guppy\n七彩神仙鱼|discus fish\n鲶鱼|catfish\n鳗鱼|eel\n海鳗|moray eel\n电鳗|electric eel\n鳐鱼|stingray\n蝠鲼|manta ray\n双髻鲨|hammerhead shark\n鲸鲨|whale shark\n大白鲨|great white shark\n护士鲨|nurse shark\n礁鲨|reef shark\n寄居蟹|hermit crab\n帝王蟹|king crab\n鲎|horseshoe crab\n海蛞蝓|sea slug\n海兔|sea bunny\n珊瑚|coral\n海葵|sea anemone\n海绵|sea sponge\n海胆|sea urchin\n沙钱|sand dollar\n蛤蜊|clam\n牡蛎|oyster\n贻贝|mussel\n扇贝|scallop\n海螺|conch\n贝壳|cowrie shell\n珊瑚礁|coral reef\n海带|kelp\n海藻|seaweed\n海浪|broad ocean wave\n气泡群|cluster of round bubbles\n珍珠|large pearl\n珍珠贝|pearl oyster\n宝箱|underwater treasure chest\n潜水艇|submarine\n帆船|sailboat\n灯塔|lighthouse\n渔村小船|small fishing boat\n冲浪板|surfboard\n海上日出|ocean sunrise\n海上月亮|moon over the ocean\n海上云朵|cloud over the ocean\n小岛|small island\n海上冰山|iceberg\n潮汐池|tide pool\n海玻璃|sea glass\n海马家族|seahorse family\n海豚跃浪|leaping dolphin\n鲸鱼喷泉|whale fountain\n章鱼抱杯|octopus holding a cup\n海龟旅行者|traveling sea turtle\n螃蟹厨师|crab chef\n鲨鱼幼崽|baby shark\n鲸鱼幼崽|baby whale\n海豹幼崽|baby seal\n",
+  "festive": "\n圣诞树|Christmas tree\n圣诞花环|Christmas wreath\n姜饼人|gingerbread person\n姜饼屋|gingerbread house\n拐杖糖|candy cane\n雪人|snowman\n圣诞帽|Santa hat\n礼物盒|gift box\n铃铛|festive bell\n圣诞球|round Christmas ornament\n驯鹿|festive reindeer\n圣诞小精灵|Christmas elf\n圣诞烛台|Christmas candle holder\n圣诞星|Christmas star\n雪橇|festive sleigh\n圣诞袜|Christmas stocking\n胡桃夹子|nutcracker figure\n圣诞木屋|Christmas cottage\n圣诞花束|Christmas flower bouquet\n圣诞松果|decorated pinecone\n光明节烛台|Hanukkah menorah\n光明节陀螺|Hanukkah dreidel\n光明节甜甜圈|Hanukkah donut\n六角星|six-point star decoration\n新年灯笼|New Year lantern\n红包|red envelope\n中国结|Chinese knot\n梅花|plum blossom\n舞狮头|lion dance head\n舞龙头|dragon dance head\n金元宝|gold ingot\n折扇|festive folding fan\n春节鞭炮图案|printed firecracker motif\n年夜饭|festive family meal\n月饼|mooncake\n玉兔|jade rabbit\n满月|full harvest moon\n中秋灯笼|Mid-Autumn lantern\n桂花|osmanthus flowers\n情人节爱心|Valentine heart\n玫瑰花束|rose bouquet\n情书|love letter\n丘比特|Cupid\n爱心小熊|teddy bear with heart\n复活节彩蛋|Easter egg\n复活节兔子|Easter bunny\n复活节小鸡|Easter chick\n春日花篮|spring flower basket\n春季花环|spring wreath\n万圣节南瓜|Halloween pumpkin\n友善幽灵|Halloween ghost\n万圣节蝙蝠|Halloween bat\n黑猫|Halloween black cat\n女巫帽|witch hat\n魔法坩埚|cauldron\n糖果玉米|large candy corn\n友善木乃伊|mummy\n小吸血鬼|little vampire\n感恩节火鸡|Thanksgiving turkey\n丰收果篮|harvest basket\n南瓜派|pumpkin pie\n秋叶花环|autumn leaf wreath\n玉米穗|corn bundle\n排灯节油灯|Diwali diya lamp\n排灯节彩绘|rangoli medallion\n节庆大象|festive elephant\n排灯节甜点|Diwali sweets\n宽扎节烛台|Kwanzaa kinara\n节庆水果碗|festive fruit bowl\n亡灵节骷髅|Day of the Dead sugar skull\n万寿菊|marigold flower\n亡灵节吉他|festive guitar\n生日蛋糕|birthday cake\n生日礼物|birthday present\n派对帽|party hat\n气球|party balloon\n彩旗|festive banner\n纸杯蛋糕塔|cupcake tower\n母亲节花束|Mother's Day bouquet\n父亲节马克杯|Father's Day mug\n毕业帽|graduation cap\n婚礼蛋糕|wedding cake\n婚礼花束|wedding bouquet\n和平鸽|peace dove\n家庭聚会餐桌|festive family table\n夏日沙滩球|summer beach ball\n向日葵花束|sunflower bouquet\n秋日南瓜|autumn pumpkin\n冬日手套|winter mittens\n冬日小屋|winter cottage\n新年钟|New Year bell\n冬季雪花|snowflake ornament\n春季郁金香|spring tulip\n夏季冰淇淋|summer ice cream\n秋季橡果|autumn acorn\n冬季松枝|winter pine branch\n家庭相框|family photo frame\n节庆礼帽|festive top hat\n节庆糖果盘|festive candy dish\n节庆星月|festive star and moon\n",
+  "nature_cosmos": "\n太阳|sun\n月亮|moon\n新月|crescent moon\n满月|full moon\n星星|star\n流星|shooting star\n银河|galaxy swirl\n土星|Saturn-like ringed planet\n地球|Earth\n火星|Mars\n木星|Jupiter\n海王星|Neptune\n彗星|comet\n星云|nebula cloud\n星座|constellation pattern\n极光|aurora ribbons\n彩虹|rainbow arc\n白云|white cloud\n雨云|rain cloud\n雪云|snow cloud\n雷云|thunder cloud\n微风|gentle breeze swirl\n海浪|ocean wave\n山峰|mountain peak\n火山|volcano\n海岛|small island\n沙漠沙丘|desert dune\n峡谷|broad canyon\n森林|forest cluster\n松树|pine tree\n橡树|oak tree\n樱花树|cherry blossom tree\n棕榈树|palm tree\n柳树|willow tree\n枫树|maple tree\n白桦树|birch tree\n仙人掌|cactus\n多肉植物|succulent plant\n蕨类植物|fern\n龟背竹叶|monstera leaf\n枫叶|maple leaf\n橡树叶|oak leaf\n银杏叶|ginkgo leaf\n三叶草|three-leaf clover\n四叶草|four-leaf clover\n向日葵|sunflower\n雏菊|daisy\n玫瑰|rose\n郁金香|tulip\n莲花|lotus flower\n兰花|orchid\n薰衣草|lavender bundle\n罂粟花|poppy flower\n绣球花|hydrangea\n牡丹|peony\n山茶花|camellia\n大丽花|dahlia\n百合|lily\n风铃草|bluebell\n蒲公英|dandelion puff\n蘑菇丛|mushroom cluster\n浆果枝|berry branch\n橡果|acorn\n松果|pinecone\n贝壳|seashell\n羽毛|broad feather\n落叶堆|leaf pile\n苔藓石|mossy stone\n河石|river stone\n水晶簇|crystal cluster\n晶洞|geode\n珊瑚礁|coral reef\n海藻|seaweed\n原木|wood log\n种子新芽|seed sprout\n盆景|bonsai tree\n竹林|bamboo cluster\n麦穗|wheat bundle\n棉枝|cotton branch\n南瓜藤|pumpkin vine\n苹果树|apple tree\n橘子树|orange tree\n柠檬树|lemon tree\n橄榄枝|olive branch\n松树林|pine forest\n雪山|snow mountain\n温泉|hot spring\n宽阔瀑布|broad waterfall\n地球与月亮|Earth and moon\n太阳与月亮|sun and moon pair\n星星与云朵|stars and cloud\n四季树|four-season tree\n月桂叶|laurel leaves\n幸运竹|lucky bamboo\n莲花池|lotus pond\n薰衣草田|lavender field\n橡树林|oak grove\n珊瑚海|coral sea\n星空山|starry mountain\n雨后花园|rain-washed garden\n",
+  "retro_trend": "\n盒式磁带|cassette tape\n黑胶唱片|vinyl record\n唱片机|record player\n便携收音机|portable radio\n旋转拨号电话|rotary telephone\n翻盖手机|flip phone\n街机柜|arcade cabinet\n游戏手柄|game controller\n掌上游戏机|handheld game console\n复古电视|retro television\n胶片相机|film camera\n拍立得相机|instant camera\n幻灯片投影仪|slide projector\n打字机|typewriter\n拍立得照片|instant photo\n旅行明信片|travel postcard\n旅行印章|travel stamp\n霓虹灯牌|abstract neon sign\n熔岩灯|lava lamp\n迪斯科球|disco ball\n轮滑鞋|roller skate\n滑板|skateboard\n磁带盒|cassette case\n光盘|compact disc\n软盘|floppy disk\n寻呼机|pager\n复古计算器|retro calculator\n闹钟|retro alarm clock\n布谷鸟钟|cuckoo clock\n点唱机|jukebox\n奶昔杯|diner milkshake\n快餐托盘|diner food tray\n自动售货机|vending machine\n复古加油机|retro gas pump\n汽车餐厅招牌|drive-in sign\n复古跑车|retro sports car\n露营车|retro camper van\n老式面包车|retro van\n小踏板车|retro scooter\n自行车|retro bicycle\n摩托车|retro motorcycle\n冲浪板|retro surfboard\n复古海报|vintage poster motif\n复古邮票|vintage stamp motif\n老式行李箱|vintage suitcase\n胶片卷|film reel\n电影场记板|film clapperboard\n复古麦克风|retro microphone\n点唱机音符|printed music notes\n黑胶唱片套|record sleeve\n复古杂志|vintage magazine\n漫画对话框|blank comic speech bubble\n波普爱心|pop-art heart\n波普星星|pop-art star\n笑脸图案|generic smiley face motif\n棋盘格方块|checkerboard cube\n色块拼图|color-block composition\n花力图案|flower-power medallion\n和平图案|generic peace medallion\n彩虹弧|retro rainbow arc\n闪电图案|printed lightning motif\n复古太阳|retro sunburst\n复古月亮|retro crescent moon\n复古棕榈树|retro palm tree\n复古鸡尾酒杯|cocktail glass motif\n复古咖啡杯|retro coffee cup\n复古汉堡|retro burger\n复古薯条|retro fries\n复古冰淇淋|retro ice cream\n复古糖果|candy pieces\n复古口香糖机|gumball machine\n复古玩具机器人|retro toy robot\n复古火箭|retro rocket\n复古飞碟|retro flying saucer\n复古星球|retro planet\n复古卫星|retro satellite\n复古电话亭|telephone booth\n复古邮筒|mailbox\n复古路灯|street lamp\n复古电影院|cinema building\n复古商店|small corner shop\n复古餐车|diner car\n复古售票亭|ticket booth\n复古泳池|retro pool scene\n复古滑冰场|retro skating scene\n复古露营帐篷|retro tent\n复古篝火|retro campfire\n复古野餐桌|picnic table\n复古收音机塔|radio tower motif\n复古录音带|audio cassette\n复古键盘|retro keyboard\n复古鼠标|retro computer mouse\n复古显示器|retro computer monitor\n复古掌机卡带|handheld game cartridge\n复古游戏币|arcade token motif\n复古保龄球|bowling ball\n复古旱冰鞋|roller skate pair\n复古太阳镜|retro sunglasses\n复古礼帽|retro hat\n复古手提包|retro handbag\n",
+  "shaped_objects": "\n小屋|cozy cottage\n城堡塔楼|castle tower\n灯塔|lighthouse\n风车|windmill\n谷仓|barn\n帐篷|camping tent\n露营车|camper van\n小汽车|small car\n校车|school bus\n火车头|train engine\n飞机|airplane\n火箭|rocket\n帆船|sailboat\n潜水艇|submarine\n热气球|hot air balloon\n自行车|bicycle\n滑板车|scooter\n滑板|skateboard\n轮滑鞋|roller skate\n背包|backpack\n书本|book\n笔记本|notebook\n蜡笔|crayon\n画板|artist palette\n画架|easel\n相机|camera\n电视机|television\n收音机|radio\n电话|telephone\n闹钟|alarm clock\n台灯|table lamp\n椅子|cozy chair\n沙发|small sofa\n床|cozy bed\n靠垫|cushion\n茶壶|teapot\n水壶|kettle\n烤面包机|toaster\n搅拌机|kitchen mixer\n冰箱|refrigerator\n洗衣机|washing machine\n缝纫机|sewing machine\n工具箱|toolbox\n吉他|guitar\n钢琴|small piano\n鼓|drum\n小提琴|violin\n耳机|headphones\n麦克风|microphone\n游戏手柄|game controller\n拼图块|broad puzzle piece\n骰子|dice pair\n多米诺骨牌|domino tile\n风筝|kite\n气球|balloon\n雨伞|umbrella\n太阳镜|sunglasses\n礼帽|top hat\n靴子|boot\n手套|mitten\n袜子|sock\n衬衫|shirt\n连衣裙|dress\n王冠|crown\n爱心|heart\n星星|star\n云朵|cloud\n雨滴|large raindrop\n对话框|blank speech bubble\n魔方|puzzle cube\n地球仪|globe\n地图|folded map\n奖杯|trophy\n奖牌|medal\n铃铛|bell\n礼物盒|gift box\n购物袋|broad shopping bag\n野餐篮|picnic basket\n洒水壶|watering can\n花盆|flower pot\n马克杯|mug\n玻璃罐|glass jar\n香水瓶|perfume bottle\n宝箱|treasure chest\n手提箱|suitcase\n钱包|wallet\n手提包|handbag\n午餐盒|lunch box\n鸟屋|birdhouse\n邮箱|mailbox\n公园长椅|park bench\n街灯|street lamp\n电话亭|telephone booth\n邮筒|post box\n牛奶盒|milk carton\n面包盒|bread box\n糖果罐|candy jar\n饼干盒|cookie tin\n咖啡壶|coffee pot\n冰淇淋车|ice cream truck\n"
+ },
+ "profile_sets": {
+  "pets": [
+   [
+    "经典自然款",
+    "with balanced species-accurate proportions and a calm natural pose"
+   ],
+   [
+    "圆润幼年款",
+    "with cute baby proportions, a rounded body and a gentle expression"
+   ],
+   [
+    "正面观察款",
+    "in a clean front-facing presentation with friendly naturally proportioned eyes"
+   ],
+   [
+    "侧身展示款",
+    "in a gentle three-quarter pose that keeps the complete silhouette readable"
+   ],
+   [
+    "安静休息款",
+    "resting in a calm low pose with the body gathered into a rounded mass"
+   ],
+   [
+    "暖色治愈款",
+    "with a warm comforting coat palette and softly layered surface shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified contours and restrained surface detail"
+   ],
+   [
+    "开心友好款",
+    "with a bright friendly expression and naturally proportioned facial features"
+   ],
+   [
+    "软糯抱枕款",
+    "with extra-plump toy proportions and a soft rounded body"
+   ],
+   [
+    "软糯趴卧款",
+    "resting in a relaxed prone pose with the body gathered into one soft pillow shape"
+   ]
+  ],
+  "fantasy": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ],
+  "ocean": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ],
+  "festive": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ],
+  "nature_cosmos": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ],
+  "retro_trend": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ],
+  "shaped_objects": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ]
+ },
+ "palettes": [
+  "warm caramel, cream and soft cocoa",
+  "coral, sea-glass and pearl white",
+  "sage green, oatmeal and warm grey",
+  "dusty rose, blush and ivory",
+  "graphite, mist grey and soft silver",
+  "honey gold, apricot and cocoa",
+  "lavender, buttercream and pale lilac",
+  "teal, apricot and warm sand",
+  "midnight blue, silver and cloud white",
+  "cherry red, blush and ivory",
+  "moss green, sandstone and cream",
+  "sky blue, cloud white and pale yellow",
+  "terracotta, cream and muted olive",
+  "forest green, copper and oatmeal",
+  "plum, rose and soft gold",
+  "lemon yellow, charcoal and warm white"
+ ],
+ "compositions": [
+  "a clean centered product portrait with generous breathing room",
+  "a gentle three-quarter view that keeps the full silhouette readable",
+  "a balanced symmetrical composition with softly layered depth",
+  "a calm asymmetric composition that remains visually centered"
+ ],
+ "surfaces": [
+  "smooth short plush fabric with crisp printed detail and tonal stitching",
+  "soft velvet-touch plush with subtle embossed texture and clean seams"
+ ],
+ "safe_subject_rule": "PRODUCTION-SAFE SUBJECT-SHAPED PILLOW: the finished product must keep the subject's immediately recognizable outer silhouette, not a generic circle, oval, dome, semicircle, rounded rectangle or plain cushion. All ears, limbs, paws, tails, fins, wings, horns, handles and other features stay thick, closed and continuously fused to the main body, with no narrow tabs, thin spikes, detached pieces, unsupported islands or open cut-through holes.",
+ "safe_recipe_rule": "Use printed surface detail for small accents. The die-cut perimeter follows the recognizable subject shape, with narrow details fused into the body and no dangling cords, tassels, beads, rings, loops or separate attachments.",
+ "legacy_versions": [
+  {
+   "key": "J_sloth",
+   "file": "J_树懒",
+   "label": "J 树懒 · 热带阳光房",
+   "animal": "a THREE-TOED SLOTH: a shaggy brown-grey sloth with a pale cream face, dark eye patches, a small dark nose, long curved claws and a calm neutral muzzle",
+   "pose": "a relaxed CLINGING pose lying horizontally with long arms draped forward, seen straight on from the front, a wide low horizontal silhouette",
+   "ambience": "a bright tropical sunroom with monstera leaves, white iron framing and soft diffused daylight",
+   "scenes": [
+    "The pillow leans against the back rest of a white wicker sofa with a folded sage linen throw, a bright tropical sunroom with monstera leaves, white iron framing and soft diffused daylight. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a cane bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a wide white window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a hanging rattan chair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a teak bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with long wavy chestnut hair and a white HIGH-NECK knit sweater",
+     "sits on a sofa with the cushion resting in her lap",
+     "a soft OVAL face with a rounded jaw"
+    ],
+    [
+     "a fair-skinned adult woman with a short silver pixie cut and a navy CREW-NECK sweater",
+     "sits on a window seat with the cushion hugged to her chest",
+     "a SQUARE jaw with angular cheekbones"
+    ]
+   ]
+  },
+  {
+   "key": "K_raccoon",
+   "file": "K_浣熊",
+   "label": "K 浣熊 · 复古书房",
+   "animal": "a RACCOON: a plump grey-furred raccoon with a black bandit mask across the eyes, a pointed cream muzzle, small rounded ears and a bushy tail with bold black rings",
+   "pose": "a ROUND SEATED pose with the ringed tail curled beside the body, seen straight on from the front, a compact rounded silhouette",
+   "ambience": "a warm vintage study with dark oak bookshelves, aged brass and a leather armchair",
+   "scenes": [
+    "The pillow leans against the back rest of a worn leather sofa with a folded tartan throw, a warm vintage study with dark oak bookshelves, aged brass and a leather armchair. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on an oak sleigh bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a deep oak window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a leather wingback chair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a carved oak chest with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with curly auburn hair with light freckles and a beige CREW-NECK wool jumper",
+     "sits on an armchair with the cushion on her knees",
+     "a ROUND face with full soft cheeks"
+    ],
+    [
+     "a fair-skinned adult woman with straight black hair in a low bun and a checked shirt BUTTONED TO THE COLLAR",
+     "sits on a bench with the cushion in her lap",
+     "a LONG NARROW face with high cheekbones"
+    ]
+   ]
+  },
+  {
+   "key": "L_alpaca",
+   "file": "L_羊驼",
+   "label": "L 羊驼 · 山间羊毛工坊",
+   "animal": "an ALPACA: a fluffy cream alpaca with a long slender neck, a naturally rounded alpaca face, short upright ears, natural-sized dark eyes and a dense curly fleece",
+   "pose": "an UPRIGHT STANDING pose on all four legs with the long neck held high, seen straight on from the front, a tall narrow vertical silhouette",
+   "ambience": "an Andean mountain weaving studio with raw wool baskets, adobe walls and warm afternoon light",
+   "scenes": [
+    "The pillow leans against the back rest of a rustic wool-draped sofa with a folded handwoven blanket, an Andean mountain weaving studio with raw wool baskets, adobe walls and warm afternoon light. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a low adobe bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a thick adobe window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a wooden spindle chair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a rough loom bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with honey-blonde braided hair and a pale-blue HIGH-NECK blouse",
+     "sits on a daybed with the cushion against her shoulder",
+     "a HEART-SHAPED face with a pointed chin"
+    ],
+    [
+     "a fair-skinned adult woman with short chestnut curls and an olive-green CREW-NECK cardigan",
+     "sits on a floor cushion with the cushion resting on her knees",
+     "a DIAMOND face with a narrow forehead"
+    ]
+   ]
+  },
+  {
+   "key": "M_treefrog",
+   "file": "M_树蛙",
+   "label": "M 树蛙 · 雨后苔庭",
+   "animal": "a GREEN TREE FROG: a smooth bright jade-green frog with gold eyes with natural eye-to-head proportions, a calm closed-mouth expression, long suction-cup toes and a pale cream belly",
+   "pose": "a CROUCHED SITTING pose with the legs folded and the front feet tucked in, seen straight on from the front, a low wide rounded silhouette",
+   "ambience": "a mossy rain-washed courtyard with wet stone, ferns and soft overcast daylight",
+   "scenes": [
+    "The pillow leans against the back rest of a weathered teak garden sofa with a folded sage linen cloth, a mossy rain-washed courtyard with wet stone, ferns and soft overcast daylight. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a linen daybed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a stone window ledge beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a bamboo armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a mossy stone bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with a sleek dark-brown bob and a charcoal TURTLENECK",
+     "sits on a sofa with the cushion resting in her lap",
+     "a broad OVAL face with a strong chin"
+    ],
+    [
+     "a fair-skinned adult woman with wavy ash-blonde shoulder-length hair and a cream HIGH-NECK linen blouse",
+     "sits on a window seat with the cushion hugged to her chest",
+     "a petite SQUARE face with a flat jaw"
+    ]
+   ]
+  },
+  {
+   "key": "N_polarcub",
+   "file": "N_北极熊幼崽",
+   "label": "N 北极熊幼崽 · 雪松木屋",
+   "animal": "a POLAR BEAR CUB: a round fluffy creamy-white cub with a small black nose, natural dark eyes, tiny rounded ears and thick plump paws",
+   "pose": "a relaxed BELLY-DOWN pose lying flat with the head up and front paws forward, seen straight on from the front, a wide low horizontal silhouette",
+   "ambience": "a snowy pine cabin interior with pale timber, wool rugs and soft cool window light",
+   "scenes": [
+    "The pillow leans against the back rest of a pale pine sofa with a folded ivory wool throw, a snowy pine cabin interior with pale timber, wool rugs and soft cool window light. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a timber bed with wool blankets with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a wide pine window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a sheepskin armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a carved pine bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with tight black curls and a burgundy CREW-NECK knit",
+     "sits on an armchair with the cushion on her knees",
+     "a wide ROUND face with a short chin"
+    ],
+    [
+     "a fair-skinned adult woman with a flaxen-blonde blunt fringe and a sage BUTTONED-COLLAR shirt",
+     "sits on a bench with the cushion in her lap",
+     "a long RECTANGULAR face"
+    ]
+   ]
+  },
+  {
+   "key": "O_shiba",
+   "file": "O_柴犬",
+   "label": "O 柴犬 · 东京町屋",
+   "animal": "a SHIBA INU: a compact red-sesame dog with pointed upright triangular ears, a cream muzzle and chest, dark almond eyes, a black nose and a tightly curled tail",
+   "pose": "a neat SITTING pose with the ears fully upright and the front legs straight, seen straight on from the front, a compact upright silhouette",
+   "ambience": "a calm Tokyo machiya townhouse with tatami, pale cedar and shoji screens in soft morning light",
+   "scenes": [
+    "The pillow leans against the back rest of a low cedar sofa with a folded indigo linen cloth, a calm Tokyo machiya townhouse with tatami, pale cedar and shoji screens in soft morning light. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a tatami futon bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a cedar window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a floor armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a low wooden bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with long straight platinum hair and a soft grey MOCK-NECK top",
+     "sits on a daybed with the cushion against her shoulder",
+     "a HEART face with wide temples"
+    ],
+    [
+     "a fair-skinned adult woman with a warm-brown messy bun and a camel HIGH-NECK sweater",
+     "sits on a floor cushion with the cushion resting on her knees",
+     "a DIAMOND face with sharp cheekbones"
+    ]
+   ]
+  },
+  {
+   "key": "P_tortoise",
+   "file": "P_陆龟",
+   "label": "P 陆龟 · 地中海庭院",
+   "animal": "a TORTOISE: a domed golden-brown shell with dark hexagonal scutes, a gentle wrinkled head, calm dark eyes and sturdy scaly front legs",
+   "pose": "a LOW WALKING pose with the head forward and all four legs visible, seen straight on from the front, a wide low horizontal silhouette",
+   "ambience": "a Mediterranean terrace with terracotta pots, olive branches and warm late-afternoon light",
+   "scenes": [
+    "The pillow leans against the back rest of a wrought-iron garden sofa with a folded ochre linen throw, a Mediterranean terrace with terracotta pots, olive branches and warm late-afternoon light. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a linen-draped wrought bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a stone window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a terracotta-tiled armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a tiled garden bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with soft red waves and a forest-green CREW-NECK jumper",
+     "sits on a sofa with the cushion resting in her lap",
+     "a soft OVAL face with high forehead"
+    ],
+    [
+     "a fair-skinned adult woman with a cropped espresso-brown cut and a white BUTTONED-COLLAR blouse",
+     "sits on a window seat with the cushion hugged to her chest",
+     "a compact SQUARE face"
+    ]
+   ]
+  },
+  {
+   "key": "Q_flamingo",
+   "file": "Q_火烈鸟",
+   "label": "Q 火烈鸟 · 粉调海滨",
+   "animal": "a FLAMINGO: a slender pink bird with a long S-curved neck, a small pale head with a black-tipped downcurved beak, soft rosy feathers and long thin legs",
+   "pose": "a STANDING pose on one long leg with the neck curved into an S, seen straight on from the front, a tall narrow vertical silhouette",
+   "ambience": "a soft blush-pink seaside villa with whitewashed walls, linen curtains and bright coastal daylight",
+   "scenes": [
+    "The pillow leans against the back rest of a white linen sofa with a folded blush linen throw, a soft blush-pink seaside villa with whitewashed walls, linen curtains and bright coastal daylight. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a whitewashed iron bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a wide coastal window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a pale rattan armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a driftwood bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with long honey-brown waves and a dusty-rose MOCK-NECK knit",
+     "sits on an armchair with the cushion on her knees",
+     "a full ROUND face with round jaw"
+    ],
+    [
+     "a fair-skinned adult woman with silver-grey waves past the shoulders and a slate-blue TURTLENECK",
+     "sits on a bench with the cushion in her lap",
+     "an elongated OVAL face"
+    ]
+   ]
+  },
+  {
+   "key": "R_koala",
+   "file": "R_考拉",
+   "label": "R 考拉 · 桉林木屋",
+   "animal": "a KOALA: a round fluffy grey koala with large fuzzy round ears, a big dark oval nose, calm dark eyes and a cream chest, hugging a small eucalyptus sprig",
+   "pose": "a ROUND CLINGING pose sitting hugged into a ball with the sprig held at the chest, seen straight on from the front, a compact almost circular silhouette",
+   "ambience": "an Australian eucalyptus timber cabin with pale gum wood, dried leaves and warm dappled light",
+   "scenes": [
+    "The pillow leans against the back rest of a pale gum-wood sofa with a folded eucalyptus-green throw, an Australian eucalyptus timber cabin with pale gum wood, dried leaves and warm dappled light. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a linen-covered bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a wide gum-wood window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a timber armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a slab wood bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with a dark auburn braid and an oatmeal CREW-NECK cardigan",
+     "sits on a daybed with the cushion against her shoulder",
+     "a HEART face with a narrow chin"
+    ],
+    [
+     "a fair-skinned adult woman with short sun-bleached blonde curls and a mustard HIGH-NECK blouse",
+     "sits on a floor cushion with the cushion resting on her knees",
+     "a DIAMOND face with a small forehead"
+    ]
+   ]
+  },
+  {
+   "key": "S_bee",
+   "file": "S_小蜜蜂",
+   "label": "S 小蜜蜂 · 乡野花园",
+   "animal": "a BUMBLEBEE: a plump round fuzzy bee with bold golden-yellow and black bands, small translucent wings, fine antennae, natural compound eyes and a subtle insect-like face",
+   "pose": "a ROUND SEATED pose sitting squarely, almost circular, seen straight on from the front, a compact rounded silhouette",
+   "ambience": "a country cottage flower garden room with floral linens, painted wood and soft morning sunlight",
+   "scenes": [
+    "The pillow leans against the back rest of a floral linen sofa with a folded buttercup linen throw, a country cottage flower garden room with floral linens, painted wood and soft morning sunlight. No people, no hands.",
+    "The pillow is propped against two sleeping pillows on a painted iron bed with a rumpled linen duvet. No people, no hands.",
+    "The pillow lies flat on a wide cottage window seat beside a folded throw, blurred view beyond. No people, no hands.",
+    "The pillow is tucked into a wicker armchair with a pale cushion, warm light. No people, no hands.",
+    "The pillow rests on a painted garden bench with a folded blanket. No people, no hands."
+   ],
+   "women": [
+    [
+     "a fair-skinned adult woman with straight raven hair with a side part and a black TURTLENECK",
+     "sits on a sofa with the cushion resting in her lap",
+     "a long OVAL face with defined jaw"
+    ],
+    [
+     "a fair-skinned adult woman with a chestnut ponytail and a light-denim BUTTONED-COLLAR shirt",
+     "sits on a window seat with the cushion hugged to her chest",
+     "a broad SQUARE face with soft edges"
+    ]
+   ]
+  }
+ ],
+ "ambiences": [
+  "a warm contemporary home interior with natural textures and soft diffused daylight",
+  "a bright tropical sunroom with monstera leaves and white iron framing",
+  "a calm Scandinavian bedroom with pale wood and linen bedding",
+  "a cosy reading nook with a woven basket and a knitted throw",
+  "a sunlit studio corner with a plain plaster wall and a ceramic vase",
+  "a bright modern living room with a linen sofa and a large window",
+  "a soft pastel nursery corner with a low wooden shelf",
+  "an airy loft with exposed brick, a wool rug and a paper lamp"
+ ],
+ "woman_profiles": [
+  {
+   "woman": "a fair-skinned adult woman aged 25, long straight blonde hair",
+   "place": "sits on a pale oak bench near a bright window",
+   "face": "an oval face"
+  },
+  {
+   "woman": "a fair-skinned adult woman aged 27, short dark curly hair",
+   "place": "stands by a white plaster wall in soft morning light",
+   "face": "a heart-shaped face"
+  },
+  {
+   "woman": "a fair-skinned adult woman aged 24, shoulder-length auburn waves",
+   "place": "sits on a linen armchair in a sunlit room",
+   "face": "a softly square jaw"
+  },
+  {
+   "woman": "a fair-skinned adult woman aged 29, dark hair in a loose low ponytail",
+   "place": "stands beside a white-framed window in a bright apartment",
+   "face": "a slim angular face"
+  },
+  {
+   "woman": "a fair-skinned adult woman aged 26, honey blonde hair in a low bun",
+   "place": "sits on a pale grey sofa in a minimal living room",
+   "face": "a gentle oval face with high cheekbones"
+  },
+  {
+   "woman": "a fair-skinned adult woman aged 30, light brown hair worn down",
+   "place": "stands against a pale beige wall in soft daylight",
+   "face": "a softly rounded face"
+  }
+ ]
+}

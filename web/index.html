@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一键出图</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --panel:#ffffff; --ink:#1c2330; --muted:#6b7480;
+    --line:#e3e6ec; --accent:#2f6df6; --accent-ink:#fff;
+    --ok:#1f9d55; --err:#d64545; --warn:#b7791f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+       background:var(--bg);color:var(--ink)}
+  header{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 24px;
+         display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:18px;font-weight:650}
+  header .sub{color:var(--muted);font-size:13px}
+  main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:14px;font-weight:650;letter-spacing:.02em}
+  .card.collapsible h2{cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;margin-bottom:0}
+  .card.collapsible h2 .chev{color:var(--muted);font-size:12px;transition:transform .2s ease}
+  .card.collapsible.collapsed h2 .chev{transform:rotate(-90deg)}
+  .card.collapsible .collapse-body{display:block;margin-top:12px}
+  .card.collapsible.collapsed .collapse-body{display:none}
+  label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+  select,input,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;
+        font:inherit;background:#fff;color:var(--ink)}
+  select:focus,input:focus,textarea:focus{outline:2px solid rgba(47,109,246,.25);border-color:var(--accent)}
+  button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:7px;
+         padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px;width:100%}
+  button.ghost{background:#eef1f6;color:var(--ink);width:auto;padding:6px 12px;font-weight:500;margin-top:0}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+  .chk input{width:auto;margin:0}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .status{font-size:13px;padding:8px 10px;border-radius:7px;background:#eef1f6;margin-top:12px;
+          white-space:pre-wrap;word-break:break-all}
+  .status.ok{background:#e8f6ee;color:var(--ok)}
+  .status.err{background:#fdecec;color:var(--err)}
+  .log{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);max-height:170px;
+       overflow:auto;background:#fafbfc;border:1px solid var(--line);border-radius:7px;padding:8px;margin-top:10px}
+  pre.prompt{font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;
+       background:#fafbfc;border:1px solid var(--line);border-radius:7px;padding:10px;max-height:300px;overflow:auto;margin:0}
+  .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .tabs button{width:auto;margin:0;background:#eef1f6;color:var(--ink);font-weight:500;padding:5px 11px}
+  .tabs button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+  .shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .shot img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#fff;cursor:zoom-in}
+  .shot .cap{font-size:11px;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line);
+             overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .grp h3{margin:0 0 4px;font-size:14px}
+  .grp .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#e8f6ee;color:var(--ok)}
+  .badge.bad{background:#fdecec;color:var(--err)}
+  .lightbox{position:fixed;inset:0;background:rgba(20,24,33,.86);display:flex;align-items:center;
+            justify-content:center;z-index:999;cursor:zoom-out;animation:lbFade .15s ease}
+  .lightbox[hidden]{display:none}
+  .lightbox img{max-width:92vw;max-height:92vh;object-fit:contain;background:#fff;
+                box-shadow:0 12px 44px rgba(0,0,0,.55);border-radius:6px}
+  .lightbox-close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.18);color:#fff;
+                  border:0;border-radius:50%;width:40px;height:40px;font-size:24px;line-height:1;cursor:pointer}
+  .lightbox-close:hover{background:rgba(255,255,255,.34)}
+  @keyframes lbFade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>一键出图</h1>
+  <span class="sub">异形抱枕商品图 · 两阶段生图 · 本地合成尺寸图/正反面图</span>
+</header>
+
+<main>
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>生成设置</h2>
+      <label for="group">主题分组</label>
+      <select id="group"><option value="">随机</option></select>
+
+      <div class="row">
+        <div>
+          <label for="groups">组数</label>
+          <input id="groups" type="number" value="1" min="1" max="20">
+        </div>
+        <div>
+          <label for="count">每组张数</label>
+          <input id="count" type="number" value="9" min="7" max="10">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="seed">随机种子</label>
+          <input id="seed" type="number" placeholder="留空随机">
+        </div>
+        <div>
+          <label for="sizecm">最长边(cm)</label>
+          <input id="sizecm" type="number" value="40" min="10" max="120">
+        </div>
+      </div>
+
+      <label for="category">品类</label>
+      <select id="category">
+        <option value="pillow-shape">异形抱枕</option>
+        <option value="backdrop-gen">背景布</option>
+        <option value="socks">袜子</option>
+      </select>
+
+      <label>提示词增强（默认=源码原版）</label>
+      <div class="chk"><input type="checkbox" id="upFullBleed"><label for="upFullBleed" style="margin:0">全幅印花（去白边）</label></div>
+      <div class="chk"><input type="checkbox" id="upSubject"><label for="upSubject" style="margin:0">动物即抱枕（零白边）</label></div>
+      <div class="chk"><input type="checkbox" id="upSmooth"><label for="upSmooth" style="margin:0">平滑轮廓（禁锯齿）</label></div>
+
+      <button id="run">开始生成</button>
+      <button class="ghost" id="prev" style="width:100%;margin-top:8px">预览提示词</button>
+      <div class="status" id="status">就绪</div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card collapsible collapsed" id="apiCard">
+      <h2>接口设置<span class="chev">▾</span></h2>
+      <div class="collapse-body">
+      <label for="cfgBase">API Base（例：https://host/v1）</label>
+      <input id="cfgBase" type="text" placeholder="https://your-relay.example.com/v1">
+      <label for="cfgKey">API Key</label>
+      <input id="cfgKey" type="password" placeholder="sk-...">
+      <label for="cfgModel">模型</label>
+      <input id="cfgModel" type="text" placeholder="gpt-image-1">
+      <label for="cfgProxy">HTTP 代理（可选，图片 CDN 连不上时填）</label>
+      <input id="cfgProxy" type="text" placeholder="http://127.0.0.1:7890">
+      <label for="cfgResp">图片返回方式（b64_json 免下载，推荐）</label>
+      <select id="cfgResp">
+        <option value="b64_json">b64_json（随 JSON 返回，无需连 CDN）</option>
+        <option value="url">url（再下载图片）</option>
+      </select>
+      <label for="cfgUpload">独立上传地址（可选，免 Key 上传参考图）</label>
+      <input id="cfgUpload" type="text" placeholder="https://uploads.example.com">
+      <label for="cfgRes">分辨率 / 比例（可选，部分网关使用）</label>
+      <div class="row">
+        <input id="cfgRes" type="text" placeholder="分辨率 1k/2k/4k" style="width:48%">
+        <input id="cfgRatio" type="text" placeholder="比例 3:4" style="width:48%">
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+        <div class="chk"><input type="checkbox" id="cfgAiTitle"><label for="cfgAiTitle" style="margin:0">AI 生成标题（视觉模型看图起标题，失败自动回退模板标题）</label></div>
+        <label for="cfgTitleModel" style="margin-top:8px">标题模型：需视觉/多模态聊天模型（默认 gpt-4o）。不能填 gpt-image-*、dall-e 等图像生成模型</label>
+        <input id="cfgTitleModel" type="text" placeholder="gpt-4o">
+        <label for="cfgOutput" style="margin-top:8px">图片保存根目录（默认 app 同目录 output，可点右侧选择或手动填写）</label>
+        <div class="row" style="align-items:center;gap:8px">
+          <input id="cfgOutput" type="text" placeholder="留空则用 app 同目录 output" style="flex:1">
+          <button class="ghost" id="btnChooseDir" type="button" style="width:auto;flex:0 0 auto;margin-top:0;white-space:nowrap">选择目录…</button>
+        </div>
+      </div>
+      <div class="row">
+        <button class="ghost" id="btnSave" style="width:100%">保存到 config.json</button>
+        <button class="ghost" id="btnTest" style="width:100%">测试连接</button>
+      </div>
+      <div class="status" id="cfgStatus">未加载</div>
+      <div class="hint">Base 填 API 根地址即可，程序会自动补 <code>/v1</code> 并去掉误粘的
+        <code>/chat/completions</code> 之类后缀。测试连接只发 GET 请求，不消耗额度。<br>
+        默认用 <code>b64_json</code>：图片字节直接随 JSON 返回，不再连接图片 CDN，可从根上避开
+        「下载图片失败 / Connection reset by peer」。若网关不支持，改回 <code>url</code> 并按需填代理。<br>
+        若网关把公开上传放在独立主机，填「独立上传地址」，参考图会免 Key 上传后以 URL 传给编辑接口。</div>
+      <label for="cfgImgUrl">图片地址（可选，用于单独测试 CDN 可达性）</label>
+      <input id="cfgImgUrl" type="text" placeholder="https://cdn.example.com/xxx.png">
+      <div class="row">
+        <button class="ghost" id="btnTestImg" style="width:100%">测试图片地址</button>
+      </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>提示词预览</h2>
+      <div class="tabs" id="tabs"></div>
+      <pre class="prompt" id="prompt">点击「预览提示词」查看完整内容。</pre>
+    </div>
+    <div class="card">
+      <h2>生成结果</h2>
+      <div id="results"><div class="hint">尚未生成。</div></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lbClose" aria-label="关闭">×</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let previewData = null;
+// const BASE = "/xrai";
+const BASE = "";
+function upgrades(){
+  const f=[];
+  if($('upFullBleed').checked) f.push('full_bleed');
+  if($('upSubject').checked) f.push('subject_is_pillow');
+  if($('upSmooth').checked) f.push('smooth_contour');
+  return f;
+}
+
+function setStatus(text, cls){
+  const el=$('status');
+  el.textContent=text;
+  el.className='status'+(cls?' '+cls:'');
+}
+
+async function loadGroups(){
+  try{
+    const r=await fetch(`${BASE}/api/groups`);
+    const j=await r.json();
+    const sel=$('group');
+    (j.groups||[]).forEach(g=>{
+      const o=document.createElement('option');
+      o.value=g.key; o.textContent=g.no+'. '+g.label;
+      sel.appendChild(o);
+    });
+  }catch(e){}
+}
+
+function setCfgStatus(text, cls){
+  const el=$('cfgStatus');
+  el.textContent=text;
+  el.className='status'+(cls?' '+cls:'');
+}
+
+async function loadConfig(){
+  try{
+    const r=await fetch(`${BASE}/api/config`);
+    const j=await r.json();
+    const b=j.backend||{};
+    if(b.base) $('cfgBase').value=b.base;
+    if(b.model) $('cfgModel').value=b.model;
+    if(b.proxy) $('cfgProxy').value=b.proxy;
+    if(b.response_format) $('cfgResp').value=b.response_format;
+    if(b.upload_base) $('cfgUpload').value=b.upload_base;
+    if(b.resolution) $('cfgRes').value=b.resolution;
+    if(b.aspect_ratio) $('cfgRatio').value=b.aspect_ratio;
+    if(b.title_model) $('cfgTitleModel').value=b.title_model;
+    $('cfgAiTitle').checked=!!b.ai_title;
+    if(b.output_root) $('cfgOutput').value=b.output_root;
+    if(b.resolved_base && b.resolved_base!==b.base){
+      setCfgStatus('当前后端: '+b.kind+'\n实际请求根地址: '+b.resolved_base,'ok');
+    }else if(b.kind){
+      setCfgStatus('当前后端: '+b.kind+(b.api_key_set?'（已配置 Key）':'（未配置 Key）'));
+    }else{
+      setCfgStatus('当前后端: '+b.kind+'（离线 mock，不调用任何 API）');
+    }
+  }catch(e){ setCfgStatus('读取配置失败: '+e.message,'err'); }
+}
+
+function cfgBody(){
+  return {base:$('cfgBase').value.trim(), api_key:$('cfgKey').value,
+          model:$('cfgModel').value.trim(), proxy:$('cfgProxy').value.trim(),
+          response_format:$('cfgResp').value, upload_base:$('cfgUpload').value.trim(),
+          resolution:$('cfgRes').value.trim(), aspect_ratio:$('cfgRatio').value.trim(),
+          title_model:$('cfgTitleModel').value.trim(), ai_title:$('cfgAiTitle').checked,
+          output_root:$('cfgOutput').value.trim()};
+}
+
+async function chooseOutputDir(){
+  try{
+    if(window.pywebview && window.pywebview.api){
+      const r=await window.pywebview.api.choose_dir();
+      if(r){ $('cfgOutput').value=r;
+        setCfgStatus('已选择保存根目录: '+r+'\n点击「保存到 config.json」后生效并持久化。','ok'); }
+    }else{
+      setCfgStatus('当前为浏览器模式，无法弹原生目录框，请手动填写路径。','err');
+    }
+  }catch(e){ setCfgStatus('选择目录失败: '+e.message,'err'); }
+}
+
+async function saveConfig(){
+  const body=cfgBody();
+  setCfgStatus('保存中…');
+  try{
+    const r=await fetch(`${BASE}/api/backend/save`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(j.error){ setCfgStatus('保存失败: '+j.error,'err'); return; }
+    $('cfgKey').value='';
+    setCfgStatus('已保存到: '+(j.path||'config.json')+
+                 '\n保存根目录: '+(j.output_root||'(app 同目录 output)')+
+                 '\n实际请求地址: '+(j.resolved_base||j.base),'ok');
+  }catch(e){ setCfgStatus('保存失败: '+e.message,'err'); }
+}
+
+async function testConfig(){
+  const body=cfgBody();
+  setCfgStatus('测试中…');
+  try{
+    const r=await fetch(`${BASE}/api/backend/test`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(j.error){ setCfgStatus('测试失败: '+j.error,'err'); return; }
+    const lines=[];
+    lines.push('Base 根地址: '+(j.base||''));
+    lines.push('生成端点  : '+(j.generations_url||''));
+    lines.push('返回方式  : '+(j.response_format||''));
+    if(j.uploads_url) lines.push('上传端点  : '+(j.uploads_url||''));
+    lines.push('网络      : '+(j.network||''));
+    (j.results||[]).forEach(x=>{
+      lines.push(x.label+'  ['+x.url+'] -> '+(x.status||'失败')+' '+(x.detail||''));
+    });
+    setCfgStatus(lines.join('\n'), j.ok?'ok':'err');
+  }catch(e){ setCfgStatus('测试失败: '+e.message,'err'); }
+}
+
+async function testImageUrl(){
+  const url=$('cfgImgUrl').value.trim();
+  if(!url){ setCfgStatus('请先填写图片地址','err'); return; }
+  const body=cfgBody(); body.url=url;
+  setCfgStatus('测试图片地址中…');
+  try{
+    const r=await fetch(`${BASE}/api/backend/test-image`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(j.error){ setCfgStatus('测试失败: '+j.error,'err'); return; }
+    const lines=[];
+    lines.push('图片地址: '+(j.url||''));
+    lines.push('结果    : '+(j.ok?'可下载':'不可下载'));
+    lines.push('状态    : '+(j.status||'网络错误'));
+    if(j.detail) lines.push('说明    : '+j.detail);
+    setCfgStatus(lines.join('\n'), j.ok?'ok':'err');
+  }catch(e){ setCfgStatus('测试失败: '+e.message,'err'); }
+}
+
+async function doPreview(){
+  setStatus('正在生成提示词…');
+  const body={group:$('group').value||null, seed:$('seed').value||null,
+              count:parseInt($('count').value,10), upgrade:upgrades()};
+  try{
+    const r=await fetch(`${BASE}/api/preview`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(j.error){ setStatus(j.error,'err'); return; }
+    previewData=j;
+    const tabs=$('tabs'); tabs.innerHTML='';
+    const entries=[['standard','标准图 standard.png']].concat(
+      Object.keys(j.scenes||{}).map(k=>[k,k]));
+    entries.forEach(([key,label],i)=>{
+      const b=document.createElement('button');
+      b.textContent=label; b.className=(i===0?'on':'');
+      b.onclick=()=>{
+        [...tabs.children].forEach(c=>c.classList.remove('on'));
+        b.classList.add('on');
+        $('prompt').textContent = key==='standard'
+          ? j.standard_prompt
+          : (j.scenes[key]||'');
+      };
+      tabs.appendChild(b);
+    });
+    $('prompt').textContent=j.standard_prompt;
+    setStatus('提示词已生成（'+(j.standard_prompt||'').length+' 字符）','ok');
+  }catch(e){ setStatus('预览失败: '+e.message,'err'); }
+}
+
+async function doRun(){
+  const body={group:$('group').value||null, seed:$('seed').value||null,
+              count:parseInt($('count').value,10), groups:parseInt($('groups').value,10),
+              size_cm:parseInt($('sizecm').value,10), category:$('category').value,
+              upgrade:upgrades(), ai_title:$('cfgAiTitle').checked,
+              title_model:$('cfgTitleModel').value.trim()};
+  $('run').disabled=true;
+  setStatus('已提交，正在生成…');
+  $('log').textContent='';
+  $('results').innerHTML='<div class="hint">正在生成，图片将逐张显示…</div>';
+  try{
+    const r=await fetch(`${BASE}/api/generate`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(j.error){ setStatus(j.error,'err'); $('run').disabled=false; return; }
+    poll(j.job_id);
+  }catch(e){
+    setStatus('提交失败: '+e.message,'err');
+    $('run').disabled=false;
+  }
+}
+
+function poll(jobId){
+  const t=setInterval(async()=>{
+    try{
+      const r=await fetch(`${BASE}/api/job/`+jobId);
+      const j=await r.json();
+      $('log').textContent=(j.log||[]).join('\n');
+      $('log').scrollTop=$('log').scrollHeight;
+      render(j);
+      if(j.status==='running'){
+        setStatus('生成中… '+j.done+'/'+j.total);
+      }else if(j.status==='done'){
+        clearInterval(t);
+        setStatus('完成','ok');
+        $('run').disabled=false;
+      }else{
+        clearInterval(t);
+        setStatus('失败: '+(j.error||'未知错误'),'err');
+        $('run').disabled=false;
+      }
+    }catch(e){
+      clearInterval(t); setStatus('查询失败: '+e.message,'err'); $('run').disabled=false;
+    }
+  },700);
+}
+
+function render(job){
+  const box=$('results');
+  const groups=job.groups||[];
+  if(!groups.length) return;
+  const hint=box.querySelector('.hint');
+  if(hint) hint.remove();
+  groups.forEach(g=>{
+    let div=box.querySelector('.grp[data-index="'+g.index+'"]');
+    if(!div){
+      div=document.createElement('div');
+      div.className='grp';
+      div.dataset.index=g.index;
+      div.innerHTML='<div class="grp-head"></div><div class="shots"></div>';
+      box.appendChild(div);
+    }
+    const errs=Object.keys(g.errors||{}).length;
+    const done=job.status==='done';
+    const badge=errs
+      ? (' <span class="badge bad">'+errs+' 张失败</span>')
+      : (' <span class="badge">'+(done?'全部成功':'进行中')+'</span>');
+    div.querySelector('.grp-head').innerHTML=
+      '<h3>第'+String(g.index).padStart(2,'0')+'组</h3>'+
+      '<div class="meta">'+(g.label||'生成中…')+badge+'</div>';
+    // Reconcile by URL: keep existing <img> nodes (no re-fetch), only add
+    // newly produced images and drop stale slot-named ones after rename.
+    const shots=div.querySelector('.shots');
+    const want=g.images||[];
+    const have={};
+    [...shots.children].forEach(c=>{ have[c.dataset.url]=c; });
+    Object.keys(have).forEach(u=>{ if(want.indexOf(u)===-1) have[u].remove(); });
+    want.forEach(src=>{
+      if(have[src]) return;
+      const s=document.createElement('div');
+      s.className='shot'; s.dataset.url=src;
+      const img=document.createElement('img');
+      img.src=src; img.loading='lazy';
+      const cap=document.createElement('div');
+      cap.className='cap';
+      cap.textContent=src.split('/').pop();
+      s.appendChild(img); s.appendChild(cap);
+      shots.appendChild(s);
+    });
+  });
+}
+
+$('prev').onclick=doPreview;
+$('run').onclick=doRun;
+$('btnSave').onclick=saveConfig;
+$('btnChooseDir').onclick=chooseOutputDir;
+$('btnTest').onclick=testConfig;
+$('btnTestImg').onclick=testImageUrl;
+loadGroups();
+loadConfig();
+$('apiCard').querySelector('h2').addEventListener('click',
+  ()=>$('apiCard').classList.toggle('collapsed'));
+
+// 图片点击放大（灯箱）：事件委托，缩略图为动态生成
+function openLightbox(src){
+  $('lbImg').src=src;
+  $('lightbox').hidden=false;
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  $('lightbox').hidden=true;
+  $('lbImg').src='';
+  document.body.style.overflow='';
+}
+$('results').addEventListener('click', e=>{
+  const img=e.target.closest('.shot img');
+  if(img) openLightbox(img.src);
+});
+$('lightbox').addEventListener('click', e=>{
+  if(e.target.id==='lightbox' || e.target.id==='lbClose') closeLightbox();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && !$('lightbox').hidden) closeLightbox();
+});
+</script>
+</body>
+</html>

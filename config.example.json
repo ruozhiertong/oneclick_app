@@ -1,0 +1,39 @@
+{
+  "_说明": "复制为 config.json 后按需修改。api_key 属于敏感信息，请勿提交到版本库。",
+
+  "backend": {
+    "kind": "openai-compat",
+    "_base": "填 API 根地址（例 https://your-relay.example.com/v1）。程序会自动去掉误粘的 /chat/completions、/images/generations 后缀，并补全版本段，因此直接粘完整地址也能用。",
+    "base": "https://your-relay.example.com/v1",
+    "api_key": "sk-xxxxxxxxxxxxxxxx",
+    "model": "gpt-image-1",
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "timeout": 300,
+    "_endpoint": "可选。自定义生图端点，默认 /images/generations。填绝对 URL 也可以。",
+    "endpoint": "",
+    "_proxy": "可选。HTTP 代理，如 http://127.0.0.1:7890。生图 API 走直连没问题，但图片 CDN 是另一台机器；若报「下载图片失败 / Connection reset by peer」，在这里填代理。",
+    "proxy": "",
+    "_use_env_proxy": "默认 true：同时尊重系统/环境变量里的 HTTP_PROXY、HTTPS_PROXY、NO_PROXY。",
+    "use_env_proxy": true,
+    "_insecure": "默认 false。仅在企业 MITM 代理导致证书校验失败时改为 true。",
+    "insecure": false,
+    "_download_retries": "图片下载失败时的重试次数（每次会换用不同的 HTTP 传输栈）。",
+    "download_retries": 3,
+    "_response_format": "默认 b64_json：图片字节直接随 JSON 返回，不再连接图片 CDN，可彻底避开 macOS 上的 Connection reset by peer。若网关忽略此字段仍返回 url，程序会自动改用下载；也支持的填 \"url\"。",
+    "response_format": "b64_json",
+    "_upload_base": "可选。独立的公开上传地址（如 https://uploads.example.com）。配置后，参考图先免 Key 上传到该主机的 /v1/images/uploads，把返回的公开 URL 放进 edits 的 images 数组。留空则沿用把图片直接 multipart 传到生图地址的方式。",
+    "upload_base": "",
+    "_resolution": "可选。分辨率档位 1k/2k/4k（部分网关如 Banana 模型使用）。留空则不发送。",
+    "resolution": "",
+    "_aspect_ratio": "可选。画面比例，如 3:4 / 16:9（部分网关使用）。留空则不发送。",
+    "aspect_ratio": "",
+    "_ai_title": "可选。true 时用视觉模型看图生成商品标题（复用上方 base/api_key/proxy，调 /chat/completions）。失败自动回退模板标题，不影响出图。",
+    "ai_title": false,
+    "_title_model": "标题用的视觉/聊天模型名，默认 gpt-4o。需网关支持 /chat/completions 视觉接口。",
+    "title_model": "gpt-4o"
+  },
+
+  "output_root": "./output"
+}

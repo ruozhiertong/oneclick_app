@@ -1,0 +1,6 @@
+pillow>=9.0
+numpy>=1.20
+opencv-python>=4.5
+
+# 桌面窗口版（python gui.py / python app.py gui）需要；网页版 serve 不需要：
+# pywebview>=4.4
