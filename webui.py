@@ -10,12 +10,14 @@ Serves the single page in web/ and a small JSON API:
   POST /api/generate                start a generation job
   GET  /api/job/<id>                job status
   GET  /api/files/<batch>/<path>    serve a produced image
+  POST /api/open-dir                open the image output dir in the file manager
 """
 
 import json
 import logging
 import mimetypes
 import os
+import subprocess
 import threading
 import traceback
 import uuid
@@ -55,6 +57,28 @@ def log(job, text):
     job["log"].append(text)
     job["log"] = job["log"][-60:]
     logger.info("[job %s] %s", job.get("id", "?"), text)
+
+
+def open_in_file_manager(path):
+    """在系统文件管理器中打开目录。"""
+    path = str(path)
+    if sys.platform.startswith("win"):
+        os.startfile(path)  # type: ignore[attr-defined]
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", path])
+    else:
+        subprocess.Popen(["xdg-open", path])
+
+
+def open_output_dir(output_root=None):
+    """在文件管理器中打开图片保存根目录（不存在则创建），返回该路径。
+
+    桌面壳（gui.py）直接调用本函数，浏览器模式走 POST /api/open-dir。
+    """
+    target = Path(output_root or (HERE / "output")).resolve()
+    target.mkdir(parents=True, exist_ok=True)
+    open_in_file_manager(target)
+    return str(target)
 
 
 def _backend_info(config):
@@ -181,6 +205,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._test_image(self._body())
             if path == "/api/backend/save":
                 return self._save_backend(self._body())
+            if path == "/api/open-dir":
+                return self._open_dir(self._body())
             return self._json({"error": "not found"}, 404)
         except Exception as exc:
             traceback.print_exc()
@@ -331,6 +357,14 @@ class Handler(BaseHTTPRequestHandler):
             "network": backend.transport.describe(),
         })
 
+    def _open_dir(self, body):
+        """浏览器模式下由服务代为打开图片保存根目录（桌面壳走原生接口）。"""
+        try:
+            target = open_output_dir(self.server.app_config.get("output_root"))
+        except Exception as exc:
+            return self._json({"ok": False, "error": str(exc)}, 500)
+        return self._json({"ok": True, "path": target})
+
     def _serve_file(self, rel):
         root = (Path(self.server.app_config.get("output_root") or (HERE / "output")).resolve())
         target = (root / rel).resolve()
@@ -393,7 +427,7 @@ class Handler(BaseHTTPRequestHandler):
                     with JOBS_LOCK:
                         j = JOBS.get(job_id)
                         if j:
-                            log(j, "AI 标题: " + (text or "")[:80])
+                            log(j, "AI 标题: " + (text or "").strip())
                     return text
                 return tp
 

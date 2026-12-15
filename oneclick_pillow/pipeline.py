@@ -338,11 +338,17 @@ class Pipeline:
         # anything goes wrong -> deterministic template title keeps the run
         # complete and 标题.txt always written.
         if title:
-            final_title = titles.clean_title(title)
+            final_title = titles.fit_title(titles.clean_title(title), category)
         elif self.title_provider:
             try:
-                final_title = titles.clean_title(
+                cleaned = titles.clean_title(
                     self.title_provider(theme, std_path, category))
+                final_title = titles.fit_title(cleaned, category)
+                if final_title != cleaned:
+                    self._emit(len(completed), self.count,
+                               "AI 标题超长（%d 字符），已按分句裁剪到 %d 字符内"
+                               % (titles.title_units(cleaned),
+                                  titles.PILLOW_TITLE_MAX_CHARS))
             except Exception as exc:
                 log.error("AI 标题生成失败，回退模板标题: %s", exc)
                 self._emit(len(completed), self.count,
@@ -354,6 +360,9 @@ class Pipeline:
             final_title = titles.fallback_title(theme, category)
         ok, message = titles.validate(final_title, category)
         if not ok:
+            log.warning("标题不可用（%s），回退模板标题: %s", message, final_title)
+            self._emit(len(completed), self.count,
+                       "标题不可用（%s），已回退模板标题" % message)
             fallback = titles.fallback_title(theme, category)
             final_title = fallback
             ok, message = titles.validate(final_title, category)

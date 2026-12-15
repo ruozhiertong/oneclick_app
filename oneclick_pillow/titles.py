@@ -9,7 +9,7 @@ by whatever means is available (vision model, manual entry, template).
 import re
 
 PILLOW_TITLE_SYSTEM = "你是资深亚马逊与Temu电商运营专家。只输出一条中文商品标题，不要解释、序号、引号或换行。"
-PILLOW_TITLE_MAX_CHARS = 125
+PILLOW_TITLE_MAX_CHARS = 160
 PILLOW_TITLE_PREFIX = "1PC 2D FLAT "
 PILLOW_TITLE_END = "2D平面款"
 SOCKS_TITLE_PREFIX = "1Pair 2D FLAT "
@@ -127,6 +127,54 @@ def validate(title, category="pillow-shape"):
         if "袜子" not in title:
             return False, "标题必须包含「袜子」"
     return True, "OK (%d 字符)" % units
+
+
+_TITLE_PREFIX = {
+    "pillow-shape": PILLOW_TITLE_PREFIX,
+    "socks": SOCKS_TITLE_PREFIX,
+    "backdrop-gen": BACKDROP_TITLE_PREFIX,
+}
+_TITLE_SUFFIX = {
+    "pillow-shape": PILLOW_TITLE_END,
+    "socks": SOCKS_TITLE_END,
+}
+
+
+def fit_title(title, category="pillow-shape"):
+    """Trim an over-long title at clause boundaries, keeping required shell.
+
+    The vision model regularly overshoots to 126-140 characters; rejecting
+    the whole title silently swapped it for the template title, so the file
+    no longer matched the "AI 标题" log line. Here the head clause and the
+    required suffix words are always kept, and the middle clauses are added
+    in order while they still fit.
+    """
+    category = str(category or "pillow-shape").strip().lower()
+    title = clean_title(title)
+    if title_units(title) <= PILLOW_TITLE_MAX_CHARS:
+        return title
+    prefix = _TITLE_PREFIX.get(category, "")
+    suffix = _TITLE_SUFFIX.get(category, "")
+    if prefix and not title.startswith(prefix):
+        return title
+    body = title[len(prefix):]
+    if suffix and body.endswith(suffix):
+        body = body[:-len(suffix)]
+    body = re.sub(r"[，,。；;：:\s]+$", "", body)
+    segments = [x.strip() for x in re.split(r"[，,]", body) if x.strip()]
+    kept = []
+    for segment in segments:
+        candidate = prefix + "，".join(kept + [segment])
+        if suffix:
+            candidate += "，" + suffix
+        if title_units(candidate) <= PILLOW_TITLE_MAX_CHARS:
+            kept.append(segment)
+    if not kept:
+        return title
+    fitted = prefix + "，".join(kept)
+    if suffix:
+        fitted += "，" + suffix
+    return fitted
 
 
 def fallback_title(theme, category="pillow-shape"):

@@ -78,6 +78,15 @@ class _Api:
     纯浏览器模式（python app.py serve）没有该对象，前端会回退为手动输入。
     """
 
+    def __init__(self, server=None):
+        # 持有 HTTP 服务对象，读取其运行中的 app_config：
+        # 网页里保存新根目录后 app_config 会即时更新，这里不会拿到旧值。
+        self.server = server
+
+    def _output_root(self):
+        cfg = getattr(self.server, "app_config", None) or {}
+        return cfg.get("output_root")
+
     def choose_dir(self):
         import webview
         if not webview.windows:
@@ -85,6 +94,11 @@ class _Api:
         # FOLDER_DIALOG 弹系统目录选择框，返回选中目录路径元组；取消则空。
         res = webview.windows[0].create_file_dialog(webview.FOLDER_DIALOG)
         return res[0] if res else ""
+
+    def open_output_dir(self):
+        """直接在本机打开图片保存根目录，不经 HTTP 请求，返回目录路径。"""
+        import webui
+        return webui.open_output_dir(self._output_root())
 
 
 def run(config=None, config_path=None):
@@ -127,7 +141,8 @@ def run(config=None, config_path=None):
 
     # 原生窗口（系统 WebView）加载页面；webview.start() 阻塞到窗口关闭。
     webview.create_window("一键出图", "http://127.0.0.1:%d/" % port,
-                          width=1280, height=880, js_api=_Api())
+                          width=1280, height=880,
+                          js_api=_Api(httpd))
     try:
         webview.start()
     finally:

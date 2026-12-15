@@ -55,6 +55,8 @@
   .shot img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#fff;cursor:zoom-in}
   .shot .cap{font-size:11px;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line);
              overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .res-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .res-head h2{margin:0}
   .grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
   .grp h3{margin:0 0 4px;font-size:14px}
   .grp .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -183,7 +185,10 @@
       <pre class="prompt" id="prompt">点击「预览提示词」查看完整内容。</pre>
     </div>
     <div class="card">
-      <h2>生成结果</h2>
+      <div class="res-head">
+        <h2>生成结果</h2>
+        <button class="ghost" id="btnOpenDir" type="button">打开保存目录</button>
+      </div>
       <div id="results"><div class="hint">尚未生成。</div></div>
     </div>
   </div>
@@ -198,6 +203,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 let previewData = null;
+let currentBatch = '';
 // const BASE = "/xrai";
 const BASE = "";
 function upgrades(){
@@ -379,6 +385,7 @@ async function doRun(){
       headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const j=await r.json();
     if(j.error){ setStatus(j.error,'err'); $('run').disabled=false; return; }
+    currentBatch=j.batch||'';
     poll(j.job_id);
   }catch(e){
     setStatus('提交失败: '+e.message,'err');
@@ -413,6 +420,7 @@ function poll(jobId){
 
 function render(job){
   const box=$('results');
+  if(job.batch) currentBatch=job.batch;
   const groups=job.groups||[];
   if(!groups.length) return;
   const hint=box.querySelector('.hint');
@@ -456,8 +464,28 @@ function render(job){
   });
 }
 
+async function openOutputDir(){
+  // 桌面壳有原生通道，直接本机打开，无需请求；浏览器模式才回退到本地服务代开。
+  try{
+    if(window.pywebview && window.pywebview.api && window.pywebview.api.open_output_dir){
+      const p=await window.pywebview.api.open_output_dir();
+      setStatus('已打开图片保存根目录: '+(p||''),'ok');
+      return;
+    }
+  }catch(e){ setStatus('打开目录失败: '+e.message,'err'); return; }
+  setStatus('正在打开图片保存根目录…');
+  try{
+    const r=await fetch(`${BASE}/api/open-dir`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:'{}'});
+    const j=await r.json();
+    if(j.error || j.ok===false){ setStatus('打开目录失败: '+(j.error||'未知错误'),'err'); return; }
+    setStatus('已打开图片保存根目录: '+j.path,'ok');
+  }catch(e){ setStatus('打开目录失败: '+e.message,'err'); }
+}
+
 $('prev').onclick=doPreview;
 $('run').onclick=doRun;
+$('btnOpenDir').onclick=openOutputDir;
 $('btnSave').onclick=saveConfig;
 $('btnChooseDir').onclick=chooseOutputDir;
 $('btnTest').onclick=testConfig;
