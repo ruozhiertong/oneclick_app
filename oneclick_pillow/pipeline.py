@@ -327,8 +327,23 @@ class Pipeline:
             self._emit(0, self.count, "恢复上次已完成的 %d 个槽位" % len(restored))
         self._emit(0, self.count, "随机选中：%s" % theme.get("label", ""))
 
-        std_path = self._standard_image(out_dir, theme, completed)
-        std_bytes = std_path.read_bytes()
+        try:
+            std_path = self._standard_image(out_dir, theme, completed)
+            std_bytes = std_path.read_bytes()
+        except Exception as exc:
+            log.error("标准图生成失败，该组跳过: %s", exc)
+            self.errors["standard"] = str(exc)[:220]
+            self._emit(0, self.count, "标准图失败，本组跳过: %s" % str(exc)[:300])
+            return {
+                "out_dir": str(out_dir),
+                "title": "",
+                "batch": batch,
+                "slots": sorted(completed),
+                "errors": dict(self.errors),
+                "files": sorted(p.name for p in out_dir.glob("*.png")),
+                "failed": True,
+                "stage": "standard",
+            }
 
         completed = self._render_scenes(out_dir, theme, std_bytes, completed)
         completed = self._compose_local(out_dir, std_path, completed)
