@@ -55,8 +55,8 @@
   .shot img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#fff;cursor:zoom-in}
   .shot .cap{font-size:11px;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line);
              overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .res-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-  .res-head h2{margin:0}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .card-head h2{margin:0}
   .grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
   .grp h3{margin:0 0 4px;font-size:14px}
   .grp .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -122,6 +122,7 @@
       <div class="chk"><input type="checkbox" id="upSmooth"><label for="upSmooth" style="margin:0">平滑轮廓（禁锯齿）</label></div>
 
       <button id="run">开始生成</button>
+      <button class="ghost" id="stop" style="width:100%;margin-top:8px" disabled>停止生成</button>
       <button class="ghost" id="prev" style="width:100%;margin-top:8px">预览提示词</button>
       <div class="status" id="status">就绪</div>
       <div class="log" id="log"></div>
@@ -180,12 +181,15 @@
       </div>
     </div>
     <div class="card">
-      <h2>提示词预览</h2>
+      <div class="card-head">
+        <h2>提示词预览</h2>
+        <button class="ghost" id="btnCopyPrompt" type="button">复制提示词</button>
+      </div>
       <div class="tabs" id="tabs"></div>
       <pre class="prompt" id="prompt">点击「预览提示词」查看完整内容。</pre>
     </div>
     <div class="card">
-      <div class="res-head">
+      <div class="card-head">
         <h2>生成结果</h2>
         <button class="ghost" id="btnOpenDir" type="button">打开保存目录</button>
       </div>
@@ -203,7 +207,8 @@
 <script>
 const $ = (id) => document.getElementById(id);
 let previewData = null;
-let currentBatch = '';
+// 已点「停止生成」：等当前组跑完，期间轮询不再覆盖提示文案
+let stopping = false;
 // const BASE = "/xrai";
 const BASE = "";
 function upgrades(){
@@ -377,6 +382,8 @@ async function doRun(){
               upgrade:upgrades(), ai_title:$('cfgAiTitle').checked,
               title_model:$('cfgTitleModel').value.trim()};
   $('run').disabled=true;
+  $('stop').disabled=false;
+  stopping=false;
   setStatus('已提交，正在生成…');
   $('log').textContent='';
   $('results').innerHTML='<div class="hint">正在生成，图片将逐张显示…</div>';
@@ -384,13 +391,55 @@ async function doRun(){
     const r=await fetch(`${BASE}/api/generate`,{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const j=await r.json();
-    if(j.error){ setStatus(j.error,'err'); $('run').disabled=false; return; }
-    currentBatch=j.batch||'';
+    if(j.error){ setStatus(j.error,'err'); $('run').disabled=false; $('stop').disabled=true; return; }
     poll(j.job_id);
   }catch(e){
     setStatus('提交失败: '+e.message,'err');
-    $('run').disabled=false;
+    $('run').disabled=false; $('stop').disabled=true;
   }
+}
+
+async function copyPrompt(){
+  const btn=$('btnCopyPrompt');
+  const text=$('prompt').textContent||'';
+  if(!text.trim()){ setStatus('提示词为空，请先点「预览提示词」','err'); return; }
+  let ok=false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(text);
+      ok=true;
+    }
+  }catch(e){ /* 桌面壳可能拒绝 Clipboard API，走下面的兜底 */ }
+  if(!ok){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text;
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok=document.execCommand('copy');
+      ta.remove();
+    }catch(e){ ok=false; }
+  }
+  if(ok){
+    btn.textContent='已复制';
+  }else{
+    btn.textContent='复制失败';
+    setStatus('复制失败，可手动选中提示词复制','err');
+  }
+  setTimeout(()=>{ btn.textContent='复制提示词'; }, 1200);
+}
+
+async function doStop(){
+  $('stop').disabled=true;
+  stopping=true;
+  setStatus('正在停止：等当前组生成完成后结束…');
+  try{
+    const r=await fetch(`${BASE}/api/jobs/stop`,{method:'POST',
+      headers:{'Content-Type':'application/json'},body:'{}'});
+    const j=await r.json();
+    if(!(j.stopped||[]).length){ stopping=false; setStatus('当前没有正在运行的任务'); }
+  }catch(e){ stopping=false; setStatus('停止失败: '+e.message,'err'); $('stop').disabled=false; }
 }
 
 function poll(jobId){
@@ -402,25 +451,36 @@ function poll(jobId){
       $('log').scrollTop=$('log').scrollHeight;
       render(j);
       if(j.status==='running'){
-        setStatus('生成中… '+j.done+'/'+j.total);
+        setStatus(stopping ? '正在停止：等当前组生成完成后结束…'
+                           : '生成中… '+j.done+'/'+j.total);
       }else if(j.status==='done'){
         clearInterval(t);
+        stopping=false;
         setStatus('完成','ok');
         $('run').disabled=false;
+        $('stop').disabled=true;
+      }else if(j.status==='stopped'){
+        clearInterval(t);
+        stopping=false;
+        setStatus('已停止：所见图片均已保留在输出目录');
+        $('run').disabled=false;
+        $('stop').disabled=true;
       }else{
         clearInterval(t);
+        stopping=false;
         setStatus('失败: '+(j.error||'未知错误'),'err');
         $('run').disabled=false;
+        $('stop').disabled=true;
       }
     }catch(e){
-      clearInterval(t); setStatus('查询失败: '+e.message,'err'); $('run').disabled=false;
+      clearInterval(t); setStatus('查询失败: '+e.message,'err');
+      $('run').disabled=false; $('stop').disabled=true;
     }
   },700);
 }
 
 function render(job){
   const box=$('results');
-  if(job.batch) currentBatch=job.batch;
   const groups=job.groups||[];
   if(!groups.length) return;
   const hint=box.querySelector('.hint');
@@ -435,10 +495,11 @@ function render(job){
       box.appendChild(div);
     }
     const errs=Object.keys(g.errors||{}).length;
-    const done=job.status==='done';
+    const state=job.status==='done' ? '全部成功'
+              : job.status==='stopped' ? '已停止' : '进行中';
     const badge=errs
       ? (' <span class="badge bad">'+errs+' 张失败</span>')
-      : (' <span class="badge">'+(done?'全部成功':'进行中')+'</span>');
+      : (' <span class="badge">'+state+'</span>');
     div.querySelector('.grp-head').innerHTML=
       '<h3>第'+String(g.index).padStart(2,'0')+'组</h3>'+
       '<div class="meta">'+(g.label||'生成中…')+badge+'</div>';
@@ -485,6 +546,8 @@ async function openOutputDir(){
 
 $('prev').onclick=doPreview;
 $('run').onclick=doRun;
+$('stop').onclick=doStop;
+$('btnCopyPrompt').onclick=copyPrompt;
 $('btnOpenDir').onclick=openOutputDir;
 $('btnSave').onclick=saveConfig;
 $('btnChooseDir').onclick=chooseOutputDir;

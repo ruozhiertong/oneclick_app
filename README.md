@@ -42,7 +42,7 @@ python app.py serve --port 8765
 |---|---|
 | `python app.py run` | 生成商品图 |
 | `python app.py prompt` | 只打印提示词，不出图（`--json` 可导出） |
-| `python app.py groups` | 列出 7 个主题分组 |
+| `python app.py groups` | 列出 12 个主题分组 |
 | `python app.py title` | 打印标题生成提示词 |
 | `python app.py doctor` | **检查 API 配置与连通性（只发 GET，不消耗额度）** |
 | `python app.py serve` | 启动本地网页界面 |
@@ -138,7 +138,7 @@ python app.py run --config config.json --proxy http://127.0.0.1:7890 --groups 1
 `run` 常用参数：
 
 ```bash
---group pets          # 主题分组（pets/fantasy/ocean/festive/nature_cosmos/retro_trend/shaped_objects）
+--group pets          # 主题分组（pets/fantasy/ocean/festive/nature_cosmos/retro_trend/shaped_objects/fruits_food/flowers_plants/dinosaurs/insects/music_instruments）
 --groups 3            # 生成几组
 --count 9             # 每组张数 7-10
 --seed 42             # 随机种子，相同种子结果完全可复现
@@ -229,7 +229,7 @@ oneclick_app/
 ├── config.example.json       配置模板
 ├── oneclick_pillow/
 │   ├── prompt_data.py        从源码 AST 提取的提示词常量（自动生成，勿手改）
-│   ├── theme_data.json       主题库数据（7 分组 × 100 主体 × 10 风格）
+│   ├── theme_data.json       主题库数据（12 分组 × 主体 × 10 风格）
 │   ├── prompts.py            提示词拼装（复刻 pillow_gen.py）
 │   ├── themes.py             主题选择与轮廓分配
 │   ├── backends.py           图像后端（4 种）

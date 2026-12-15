@@ -10,6 +10,7 @@ Serves the single page in web/ and a small JSON API:
   POST /api/generate                start a generation job
   GET  /api/job/<id>                job status
   GET  /api/files/<batch>/<path>    serve a produced image
+  POST /api/jobs/stop               stop all running jobs
   POST /api/open-dir                open the image output dir in the file manager
 """
 
@@ -207,6 +208,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._save_backend(self._body())
             if path == "/api/open-dir":
                 return self._open_dir(self._body())
+            if path == "/api/jobs/stop":
+                return self._stop_jobs()
             return self._json({"error": "not found"}, 404)
         except Exception as exc:
             traceback.print_exc()
@@ -357,6 +360,17 @@ class Handler(BaseHTTPRequestHandler):
             "network": backend.transport.describe(),
         })
 
+    def _stop_jobs(self):
+        """停止所有正在运行的任务：置停止标记，由各任务在自己的可中断点结束。"""
+        stopped = []
+        with JOBS_LOCK:
+            for job_id, job in JOBS.items():
+                if job.get("status") == "running" and not job.get("stop"):
+                    job["stop"] = True
+                    log(job, "收到停止请求：当前组生成完成后停止")
+                    stopped.append(job_id)
+        return self._json({"ok": True, "stopped": stopped})
+
     def _open_dir(self, body):
         """浏览器模式下由服务代为打开图片保存根目录（桌面壳走原生接口）。"""
         try:
@@ -442,8 +456,13 @@ class Handler(BaseHTTPRequestHandler):
         with JOBS_LOCK:
             JOBS[job_id] = {
                 "id": job_id, "status": "running", "done": 0, "total": count * group_count,
-                "batch": batch, "log": [], "groups": [], "error": "",
+                "batch": batch, "log": [], "groups": [], "error": "", "stop": False,
             }
+
+        def stop_requested():
+            with JOBS_LOCK:
+                job = JOBS.get(job_id)
+                return bool(job and job.get("stop"))
 
         def worker():
             logger.info("任务 %s 开始: batch=%s 组数=%d 每组=%d 输出=%s",
@@ -451,6 +470,15 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 index_rows = []
                 for index, theme in enumerate(theme_rows, start=1):
+                    # 停止只在组边界生效：正在生成的这一组一定跑完。
+                    if stop_requested():
+                        title_tool.write_batch_index(base_dir, index_rows)
+                        with JOBS_LOCK:
+                            job = JOBS[job_id]
+                            job["status"] = "stopped"
+                            job["error"] = "已停止生成"
+                            log(job, "已停止：当前组已完成，已生成的图片全部保留")
+                        return
                     folder = pipeline.group_dir_name(index, theme.get("label", "款"))
                     gdir = base_dir / folder
                     gdir.mkdir(parents=True, exist_ok=True)

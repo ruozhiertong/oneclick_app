@@ -136,7 +136,7 @@ def main():
                 data=_json.dumps({"group": "pets", "seed": 5}).encode(),
                 headers={"Content-Type": "application/json"}, method="POST")
             preview = _json.load(urllib.request.urlopen(req, timeout=10))
-            ok = (page.status == 200 and len(groups_json["groups"]) == 7
+            ok = (page.status == 200 and len(groups_json["groups"]) == 12
                   and len(preview["standard_prompt"]) > 1000)
             step("Web 界面与 API", ok,
                  "%d 个分组 / 提示词 %d 字符" % (len(groups_json["groups"]),
