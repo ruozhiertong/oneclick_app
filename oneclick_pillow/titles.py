@@ -177,6 +177,37 @@ def fit_title(title, category="pillow-shape"):
     return fitted
 
 
+def pick_title(text, category="pillow-shape"):
+    """Pick the real title line out of a noisy multi-line model reply.
+
+    The vision model sometimes "thinks" first — e.g. `s="1PC 2D FLAT …"` plus
+    a bit of Python to count characters — and only puts the final title on
+    the last line. clean_title() keeps the first line, so those replies were
+    rejected by validate() and silently replaced with the template title.
+    Prefer the last line that carries the required prefix; otherwise fall
+    back to the first non-empty line.
+    """
+    raw = str(text or "").strip()
+    if not raw:
+        return ""
+    category = str(category or "pillow-shape").strip().lower()
+    prefix = _TITLE_PREFIX.get(category, "")
+    candidates = []
+    for row in raw.splitlines():
+        row = row.strip()
+        if not row:
+            continue
+        row = row.strip("`'\"“”‘’").strip()
+        # 去掉模型写的 s="…" / title=… / 标题:… 之类前缀与引号
+        row = re.sub(r"^(?:title|s|text)\s*=\s*", "", row, flags=re.I).strip()
+        row = re.sub(r"^(?:标题\s*[:：]\s*|\d+[.、]\s*)", "", row).strip()
+        candidates.append(row.strip("`'\"“”‘’").strip())
+    for row in reversed(candidates):
+        if prefix and row.lower().startswith(prefix.lower()):
+            return row
+    return candidates[0] if candidates else ""
+
+
 def fallback_title(theme, category="pillow-shape"):
     """Build a valid title from the theme alone.
 

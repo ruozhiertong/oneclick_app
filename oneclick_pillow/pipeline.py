@@ -342,7 +342,8 @@ class Pipeline:
         elif self.title_provider:
             try:
                 cleaned = titles.clean_title(
-                    self.title_provider(theme, std_path, category))
+                    titles.pick_title(self.title_provider(theme, std_path, category),
+                                      category))
                 final_title = titles.fit_title(cleaned, category)
                 if final_title != cleaned:
                     self._emit(len(completed), self.count,
