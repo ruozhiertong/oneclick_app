@@ -18,6 +18,7 @@ import json
 import logging
 import mimetypes
 import os
+import random
 import subprocess
 import threading
 import traceback
@@ -58,6 +59,20 @@ def log(job, text):
     job["log"].append(text)
     job["log"] = job["log"][-60:]
     logger.info("[job %s] %s", job.get("id", "?"), text)
+
+
+def _fresh_batch_id(root):
+    """挑一个尚未存在的批次号。
+
+    自动批次号只精确到分钟，同一分钟内再次生成会命中上一批的目录，
+    断点续做逻辑会直接复用旧图，表现为「怎么生成都一样」。这里顺延
+    批次序号，保证每次自动任务都写进全新目录、真正重新随机。
+    """
+    day, _, index = pipeline.batch_id().rpartition("_")
+    n = int(index)
+    while (Path(root) / ("%s_%03d" % (day, n))).exists():
+        n += 1
+    return "%s_%03d" % (day, n)
 
 
 def open_in_file_manager(path):
@@ -410,9 +425,18 @@ class Handler(BaseHTTPRequestHandler):
         count = int(body.get("count") or 9)
         group_count = int(body.get("groups") or 1)
         upgrades = prompts.Upgrades.from_flags(body.get("upgrade") or [])
-        batch = body.get("batch") or pipeline.batch_id()
 
         config = dict(self.server.app_config)
+        root = Path(config.get("output_root") or (HERE / "output")).resolve()
+
+        # 未指定种子时抽一个随机种子：每次生成都不同，并写进任务日志，
+        # 想复现时把该数字填回「随机种子」即可。
+        seed_auto = seed is None
+        if seed_auto:
+            seed = random.randrange(1 << 30)
+        # 未指定批次时用全新批次目录，避免复用上一次的 .completed.json。
+        batch = body.get("batch") or _fresh_batch_id(root)
+
         try:
             backend = _make_backend(config)
         except ImageError as exc:
@@ -452,7 +476,7 @@ class Handler(BaseHTTPRequestHandler):
                       for i in range(group_count)]
 
         job_id = uuid.uuid4().hex[:12]
-        base_dir = Path(config.get("output_root") or (HERE / "output")).resolve() / batch
+        base_dir = root / batch
         with JOBS_LOCK:
             JOBS[job_id] = {
                 "id": job_id, "status": "running", "done": 0, "total": count * group_count,
@@ -467,6 +491,11 @@ class Handler(BaseHTTPRequestHandler):
         def worker():
             logger.info("任务 %s 开始: batch=%s 组数=%d 每组=%d 输出=%s",
                         job_id, batch, group_count, count, base_dir)
+            if seed_auto:
+                with JOBS_LOCK:
+                    job = JOBS.get(job_id)
+                    if job:
+                        log(job, "未指定种子，本次随机种子: %d（可填回「随机种子」复现）" % seed)
             try:
                 index_rows = []
                 for index, theme in enumerate(theme_rows, start=1):

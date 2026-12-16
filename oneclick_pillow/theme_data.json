@@ -83,6 +83,62 @@
    "label": "12 音乐乐器",
    "kind": "object_shape",
    "safety": "Keep the instrument generic and recognizable, with no brand logos, no readable sheet music and no thin strings that would need to be cut out."
+  },
+  {
+   "key": "wildlife",
+   "no": 13,
+   "label": "13 野生动物",
+   "kind": "animal",
+   "safety": "Keep wild animal anatomy recognizable and biologically coherent, with a complete body fused into one broad plush shape; no gore and no hunting equipment."
+  },
+  {
+   "key": "birds",
+   "no": 14,
+   "label": "14 鸟类飞禽",
+   "kind": "animal",
+   "safety": "Keep bird anatomy recognizable with folded wings and tail fused into one broad plush shape; thin legs, beaks and crests stay printed rather than cut out."
+  },
+  {
+   "key": "reptiles",
+   "no": 15,
+   "label": "15 爬行两栖",
+   "kind": "animal",
+   "safety": "Keep reptile and amphibian anatomy recognizable with limbs and tail fused into one broad plush shape; no spikes, no fangs and no venomous warning colors."
+  },
+  {
+   "key": "vehicles",
+   "no": 16,
+   "label": "16 交通工具",
+   "kind": "object_shape",
+   "safety": "Keep the vehicle generic and recognizable, without brand marks, readable text or license plates; antennas, mirrors and rails stay printed rather than cut out."
+  },
+  {
+   "key": "home_living",
+   "no": 17,
+   "label": "17 家居好物",
+   "kind": "object_shape",
+   "safety": "Keep the household object broad and physically plausible as a sewn pillow; no brand logos, no readable labels and no fragile thin handles cut out."
+  },
+  {
+   "key": "sports_outdoor",
+   "no": 18,
+   "label": "18 运动户外",
+   "kind": "object_shape",
+   "safety": "Keep the sports or outdoor gear generic and recognizable, without brand marks, readable numbers or team logos; thin straps and ropes stay printed rather than cut out."
+  },
+  {
+   "key": "space_tech",
+   "no": 19,
+   "label": "19 太空科技",
+   "kind": "object_shape",
+   "safety": "Keep the tech or space object generic and recognizable, without brand marks or readable screens; thin antennas and cables stay printed rather than cut out."
+  },
+  {
+   "key": "desserts",
+   "no": 20,
+   "label": "20 甜点饮品",
+   "kind": "object_shape",
+   "safety": "Keep the dessert or drink clean, appetizing and readable as one broad decorative shape, with no packaging, no brand marks and no readable text."
   }
  ],
  "subject_banks": {
@@ -97,7 +153,15 @@
   "flowers_plants": "\n向日葵|sunflower\n玫瑰|rose bloom\n郁金香|tulip\n樱花枝|cherry blossom branch\n荷花|lotus flower\n牡丹|peony bloom\n百合|lily flower\n满天星|baby's breath sprig\n蒲公英|dandelion head\n薰衣草|lavender sprig\n仙人掌|cactus\n多肉植物|succulent rosette\n龟背竹叶|monstera leaf\n绿萝|pothos vine\n竹子|bamboo stalk\n松果|pine cone\n枫叶|maple leaf\n银杏叶|ginkgo leaf\n四叶草|four-leaf clover\n睡莲|water lily\n绣球花|hydrangea bloom\n小雏菊|daisy flower\n康乃馨|carnation bloom\n铃兰花|lily of the valley\n茉莉花|jasmine flower\n山茶花|camellia bloom\n兰花|orchid bloom\n梅花枝|plum blossom branch\n玉兰花|magnolia bloom\n桂花枝|osmanthus sprig\n棕榈叶|palm leaf\n蕨类叶|fern frond\n芦荟|aloe vera plant\n尤加利叶|eucalyptus branch\n莲蓬|lotus seed pod\n橡果|acorn\n麦穗|wheat ear\n橄榄枝|olive branch\n藤蔓|hanging vines\n苔藓球|moss ball\n树桩|tree stump\n蘑菇伞|mushroom cap\n鸢尾花|iris flower\n风信子|hyacinth bloom\n紫藤|wisteria cluster\n彼岸花|red spider lily\n香蒲|cat tail reed\n紫罗兰|violet flower",
   "dinosaurs": "\n霸王龙|Tyrannosaurus rex\n三角龙|Triceratops\n剑龙|Stegosaurus\n腕龙|Brachiosaurus\n迅猛龙|Velociraptor\n副栉龙|Parasaurolophus\n甲龙|Ankylosaurus\n翼龙|Pteranodon\n蛇颈龙|Plesiosaur\n沧龙|Mosasaurus\n角鼻龙|Ceratosaurus\n肿头龙|Pachycephalosaurus\n窃蛋龙|Oviraptor\n迷惑龙|Apatosaurus\n棘龙|Spinosaurus\n鸭嘴龙|Hadrosaur\n始祖鸟|Archaeopteryx\n鱼龙|Ichthyosaur\n双脊龙|Dilophosaurus\n恐爪龙|Deinonychus\n食肉牛龙|Carnotaurus\n美颌龙|Compsognathus\n原角龙|Protoceratops\n似鸟龙|Ornithomimus\n长颈龙|long-neck sauropod\n三角龙宝宝|baby Triceratops\n剑龙宝宝|baby Stegosaurus\n霸王龙宝宝|baby Tyrannosaurus\n腕龙宝宝|baby Brachiosaurus\n甲龙宝宝|baby Ankylosaurus\n翼龙宝宝|baby Pteranodon\n破壳恐龙宝宝|hatching baby dinosaur\n恐龙蛋巢|dinosaur egg nest\n恐龙骨架|dinosaur skeleton",
   "insects": "\n瓢虫|ladybug\n蝴蝶|butterfly\n蜜蜂|honeybee\n蜻蜓|dragonfly\n蚂蚁|ant\n独角仙|rhinoceros beetle\n天牛|longhorn beetle\n螳螂|praying mantis\n蝉|cicada\n萤火虫|firefly\n蚱蜢|grasshopper\n毛毛虫|caterpillar\n蚕宝宝|silkworm\n锹形虫|stag beetle\n蟋蟀|cricket\n竹节虫|stick insect\n叶虫|leaf insect\n豆娘|damselfly\n飞蛾|moth\n跳蛛|jumping spider\n捕鸟蛛|tarantula\n潮虫|pill bug\n马陆|millipede\n蚯蚓|earthworm\n蜗牛|garden snail",
-  "music_instruments": "\n吉他|acoustic guitar\n电吉他|electric guitar\n尤克里里|ukulele\n小提琴|violin\n大提琴|cello\n钢琴|grand piano\n电子琴|electronic keyboard\n手风琴|accordion\n口琴|harmonica\n长笛|flute\n萨克斯|saxophone\n小号|trumpet\n长号|trombone\n圆号|french horn\n单簧管|clarinet\n双簧管|oboe\n架子鼓|drum kit\n非洲鼓|djembe drum\n铃鼓|tambourine\n木琴|xylophone\n马林巴|marimba\n竖琴|harp\n班卓琴|banjo\n曼陀林|mandolin\n二胡|erhu\n琵琶|pipa lute\n古筝|guzheng\n竹笛|bamboo flute\n锣|gong\n三角铁|triangle instrument\n沙锤|maracas\n陶笛|ocarina\n合成器|synthesizer\n音乐盒|music box\n口风琴|melodica\n竖笛|recorder\n卡祖笛|kazoo\n麦克风|microphone\n手碟|handpan\n塔布拉鼓|tabla drum"
+  "music_instruments": "\n吉他|acoustic guitar\n电吉他|electric guitar\n尤克里里|ukulele\n小提琴|violin\n大提琴|cello\n钢琴|grand piano\n电子琴|electronic keyboard\n手风琴|accordion\n口琴|harmonica\n长笛|flute\n萨克斯|saxophone\n小号|trumpet\n长号|trombone\n圆号|french horn\n单簧管|clarinet\n双簧管|oboe\n架子鼓|drum kit\n非洲鼓|djembe drum\n铃鼓|tambourine\n木琴|xylophone\n马林巴|marimba\n竖琴|harp\n班卓琴|banjo\n曼陀林|mandolin\n二胡|erhu\n琵琶|pipa lute\n古筝|guzheng\n竹笛|bamboo flute\n锣|gong\n三角铁|triangle instrument\n沙锤|maracas\n陶笛|ocarina\n合成器|synthesizer\n音乐盒|music box\n口风琴|melodica\n竖笛|recorder\n卡祖笛|kazoo\n麦克风|microphone\n手碟|handpan\n塔布拉鼓|tabla drum",
+  "wildlife": "\n非洲象|African elephant\n亚洲象|Asian elephant\n狮子|lion\n母狮|lioness\n老虎|tiger\n白虎|white tiger\n豹|leopard\n猎豹|cheetah\n雪豹|snow leopard\n云豹|clouded leopard\n黑豹|black panther\n猞猁|lynx\n美洲狮|cougar\n美洲豹|jaguar\n薮猫|serval\n灰狼|grey wolf\n北极狼|arctic wolf\n郊狼|coyote\n红狐|red fox\n北极狐|arctic fox\n耳廓狐|fennec fox\n豺|dhole\n棕熊|brown bear\n北极熊|polar bear\n黑熊|black bear\n马来熊|sun bear\n大熊猫|giant panda\n小熊猫|red panda\n浣熊|raccoon\n蜜獾|honey badger\n獾|badger\n水獭|river otter\n海獭|sea otter\n貂|pine marten\n黄鼠狼|weasel\n刺猬|hedgehog\n松鼠|red squirrel\n花栗鼠|chipmunk\n河狸|beaver\n旱獭|marmot\n草原犬鼠|prairie dog\n野兔|hare\n穴兔|wild rabbit\n鼹鼠|mole\n穿山甲|pangolin\n犰狳|armadillo\n食蚁兽|anteater\n树懒|sloth\n豪猪|porcupine\n鹿|deer\n梅花鹿|sika deer\n麋鹿|elk\n驼鹿|moose\n驯鹿|reindeer\n马鹿|red deer\n狍子|roe deer\n羚羊|antelope\n瞪羚|gazelle\n藏羚羊|Tibetan antelope\n盘羊|argali sheep\n岩羊|blue sheep\n羚牛|takin\n角马|wildebeest\n斑马|zebra\n长颈鹿|giraffe\n犀牛|rhinoceros\n河马|hippopotamus\n疣猪|warthog\n野猪|wild boar\n骆驼|camel\n单峰骆驼|dromedary camel\n羊驼|alpaca\n美洲驼|llama\n原驼|guanaco\n野牦牛|wild yak\n野驴|wild ass\n普氏野马|Przewalski's horse\n貘|tapir\n猴子|monkey\n猕猴|macaque\n金丝猴|golden snub-nosed monkey\n长鼻猴|proboscis monkey\n狒狒|baboon\n山魈|mandrill\n环尾狐猴|ring-tailed lemur\n猩猩|orangutan\n大猩猩|gorilla\n黑猩猩|chimpanzee\n长臂猿|gibbon\n考拉|koala\n袋鼠|kangaroo\n袋熊|wombat\n鸭嘴兽|platypus\n猫鼬|meerkat\n獴|mongoose\n鬣狗|hyena\n非洲野犬|African wild dog\n果蝠|fruit bat\n灰熊|grizzly bear\n非洲水牛|African buffalo\n",
+  "birds": "\n孔雀|peacock\n白孔雀|white peacock\n猫头鹰|owl\n雪鸮|snowy owl\n雕鸮|eagle owl\n鹦鹉|parrot\n金刚鹦鹉|macaw\n虎皮鹦鹉|budgerigar\n凤头鹦鹉|cockatoo\n玄凤鹦鹉|cockatiel\n巨嘴鸟|toucan\n火烈鸟|flamingo\n天鹅|swan\n黑天鹅|black swan\n疣鼻天鹅|mute swan\n丹顶鹤|red-crowned crane\n灰鹤|grey crane\n白鹭|egret\n苍鹭|heron\n鹈鹕|pelican\n海鸥|seagull\n燕鸥|tern\n信天翁|albatross\n企鹅|penguin\n帝企鹅|emperor penguin\n小蓝企鹅|little blue penguin\n翠鸟|kingfisher\n啄木鸟|woodpecker\n蜂鸟|hummingbird\n知更鸟|robin\n夜莺|nightingale\n黄鹂|oriole\n喜鹊|magpie\n灰喜鹊|azure-winged magpie\n蓝鹊|blue magpie\n乌鸦|crow\n渡鸦|raven\n麻雀|sparrow\n山雀|great tit\n金丝雀|canary\n金翅雀|goldfinch\n文鸟|munia\n鹌鹑|quail\n雉鸡|pheasant\n雷鸟|ptarmigan\n鹧鸪|partridge\n白鹇|silver pheasant\n红腹锦鸡|golden pheasant\n鸽子|dove\n珠颈斑鸠|spotted dove\n燕子|barn swallow\n雨燕|swift\n金雕|golden eagle\n白头海雕|bald eagle\n角雕|harpy eagle\n隼|falcon\n游隼|peregrine falcon\n红隼|kestrel\n秃鹫|vulture\n蛇鹫|secretary bird\n鸵鸟|ostrich\n鸸鹋|emu\n鹳|stork\n朱鹮|crested ibis\n白鹮|white ibis\n鹬|sandpiper\n海鹦|puffin\n军舰鸟|frigatebird\n鲣鸟|booby\n鸬鹚|cormorant\n潜鸟|loon\n绿头鸭|mallard duck\n鸳鸯|mandarin duck\n大雁|wild goose\n琴鸟|lyrebird\n极乐鸟|bird of paradise\n园丁鸟|bowerbird\n织巢鸟|weaver bird\n太阳鸟|sunbird\n犀鸟|hornbill\n戴胜|hoopoe\n鹪鹩|wren\n鹎|bulbul\n绣眼鸟|white-eye\n梅花雀|waxbill\n锡嘴雀|hawfinch\n交嘴雀|crossbill\n太平鸟|waxwing\n伯劳|shrike\n星鸦|nutcracker\n松鸦|jay\n蓝松鸦|blue jay\n夜鹰|nightjar\n鹗|osprey\n鹰|hawk\n苍鹰|goshawk\n雀鹰|sparrowhawk\n凤头䴙䴘|great crested grebe\n骨顶鸡|coot\n秧鸡|rail\n",
+  "reptiles": "\n变色龙|chameleon\n高冠变色龙|veiled chameleon\n豹纹变色龙|panther chameleon\n变色龙宝宝|baby chameleon\n绿鬣蜥|green iguana\n海鬣蜥|marine iguana\n蜥蜴|lizard\n蜥蜴宝宝|baby lizard\n壁虎|gecko\n豹纹守宫|leopard gecko\n睫角守宫|crested gecko\n肥尾守宫|fat-tailed gecko\n日行守宫|day gecko\n石龙子|skink\n蓝舌石龙子|blue-tongued skink\n蓝尾石龙子|blue-tailed skink\n巨蜥|monitor lizard\n科莫多巨蜥|Komodo dragon\n鳄蜥|crocodile lizard\n飞蜥|flying dragon lizard\n角蜥|horned lizard\n伞蜥|frilled lizard\n水龙蜥|water dragon lizard\n鬃狮蜥|bearded dragon\n王者蜥|uromastyx\n刺尾蜥|spiny-tailed lizard\n泰加蜥|tegu lizard\n吉拉毒蜥|Gila monster\n珠蜥|beaded lizard\n蛇|snake\n蛇宝宝|baby snake\n玉米蛇|corn snake\n球蟒|ball python\n缅甸蟒|Burmese python\n网纹蟒|reticulated python\n眼镜蛇|cobra\n眼镜王蛇|king cobra\n响尾蛇|rattlesnake\n环蛇|krait\n蝰蛇|viper\n蝮蛇|pit viper\n竹叶青|green pit viper\n牛奶蛇|milk snake\n王蛇|king snake\n黑王蛇|Mexican black kingsnake\n束带蛇|garter snake\n鼠蛇|rat snake\n猪鼻蛇|hognose snake\n绿树蟒|green tree python\n藤蛇|vine snake\n树蚺|tree boa\n红尾蚺|red-tailed boa\n绿水蚺|green anaconda\n海蛇|sea snake\n猫眼蛇|cat-eyed snake\n鳄鱼|crocodile\n鳄鱼宝宝|baby crocodile\n尼罗鳄|Nile crocodile\n湾鳄|saltwater crocodile\n短吻鳄|alligator\n扬子鳄|Chinese alligator\n凯门鳄|caiman\n恒河鳄|gharial\n乌龟|turtle\n乌龟宝宝|baby turtle\n陆龟|tortoise\n象龟|giant tortoise\n加拉帕戈斯象龟|Galapagos tortoise\n亚达伯拉象龟|Aldabra tortoise\n辐射陆龟|radiated tortoise\n苏卡达陆龟|sulcata tortoise\n赫曼陆龟|Hermann's tortoise\n缅甸陆龟|Burmese tortoise\n印度星龟|star tortoise\n巴西龟|red-eared slider turtle\n草龟|pond turtle\n蛇颈龟|snake-necked turtle\n玛塔龟|mata mata turtle\n鳄龟|alligator snapping turtle\n鳖|softshell turtle\n海龟|sea turtle\n青蛙|frog\n青蛙宝宝|baby frog\n蝌蚪|tadpole\n树蛙|tree frog\n红眼树蛙|red-eyed tree frog\n玻璃蛙|glass frog\n箭毒蛙|dart frog\n角蛙|horned frog\n牛蛙|bullfrog\n蟾蜍|toad\n角蟾|horned toad\n蝾螈|salamander\n火蝾螈|fire salamander\n红腹蝾螈|red-bellied newt\n六角恐龙|axolotl\n娃娃鱼|giant salamander\n大鲵|Chinese giant salamander\n小鲵|Asiatic salamander\n蚓螈|caecilian\n",
+  "vehicles": "\n红色小汽车|red compact car\n越野车|off-road SUV\n皮卡车|pickup truck\n复古老爷车|vintage classic car\n敞篷跑车|convertible sports car\n跑车|sports car\n赛车|race car\n双层巴士|double-decker bus\n城市公交车|city bus\n校车|school bus\n有轨电车|tram\n地铁列车|subway train\n高速列车|high-speed train\n蒸汽火车|steam locomotive\n货运火车|freight train\n单轨列车|monorail train\n消防车|fire engine\n救护车|ambulance\n警车|police car\n环卫车|street sweeper truck\n水泥搅拌车|cement mixer truck\n起重机|construction crane\n挖掘机|excavator\n推土机|bulldozer\n压路机|road roller\n拖拉机|tractor\n联合收割机|combine harvester\n叉车|forklift\n卡车|truck\n集装箱卡车|container truck\n油罐车|tanker truck\n拖车|tow truck\n房车|camper van\n露营拖车|camping trailer\n吉普车|jeep\n沙漠越野车|dune buggy\n卡丁车|go-kart\n摩托车|motorcycle\n复古摩托|vintage motorcycle\n踏板车|scooter\n电动滑板车|electric scooter\n自行车|bicycle\n复古自行车|vintage bicycle\n山地自行车|mountain bike\n公路自行车|road bike\n三轮车|tricycle\n婴儿推车|baby stroller\n轮椅|wheelchair\n滑板|skateboard\n长板|longboard\n轮滑鞋|roller skates\n雪地摩托|snowmobile\n雪橇|sled\n狗拉雪橇|dog sled\n马车|horse-drawn carriage\n观光马车|tour carriage\n热气球|hot air balloon\n飞艇|airship\n小型螺旋桨飞机|small propeller plane\n客机|passenger airplane\n直升机|helicopter\n喷气式飞机|jet plane\n滑翔机|glider\n水上飞机|seaplane\n无人机|drone\n双翼飞机|biplane\n特技飞机|stunt plane\n动力滑翔伞|paramotor\n滑翔伞|paraglider\n降落伞|parachute\n缆车|cable car\n观光索道|gondola lift\n山地缆车|ski lift\n火箭|rocket\n航天飞机|space shuttle\n宇宙飞船|spaceship\n人造卫星|satellite\n月球车|moon rover\n帆船|sailboat\n游艇|yacht\n快艇|speedboat\n渔船|fishing boat\n划艇|rowboat\n独木舟|canoe\n皮划艇|kayak\n潜水艇|submarine\n邮轮|cruise ship\n渡轮|ferry\n拖船|tugboat\n气垫船|hovercraft\n木筏|raft\n龙舟|dragon boat\n贡多拉|gondola boat\n竹筏|bamboo raft\n蒸汽船|steamboat\n消防船|fireboat\n救生艇|lifeboat\n破冰船|icebreaker ship\n货轮|cargo ship\n集装箱船|container ship\n",
+  "home_living": "\n单人沙发|single armchair\n双人沙发|two-seat sofa\n懒人沙发|bean bag chair\n摇椅|rocking chair\n木椅|wooden chair\n餐椅|dining chair\n长凳|wooden bench\n秋千椅|hanging swing chair\n吊床|hammock\n圆茶几|round coffee table\n边几|side table\n书桌|writing desk\n床头柜|nightstand\n书架|bookshelf\n衣柜|wardrobe\n鞋柜|shoe cabinet\n梳妆台|vanity table\n落地灯|floor lamp\n台灯|table lamp\n吊灯|pendant lamp\n壁灯|wall sconce\n烛台|candlestick holder\n香薰蜡烛|scented candle\n花瓶|flower vase\n玻璃花瓶|glass vase\n陶瓷花瓶|ceramic vase\n挂钟|wall clock\n闹钟|alarm clock\n沙漏|hourglass\n相框|picture frame\n落地镜|standing mirror\n化妆镜|vanity mirror\n屏风|folding screen\n地毯|area rug\n圆形地毯|round rug\n靠垫|cushion\n抱枕|throw pillow\n毛毯|knitted blanket\n编织篮|woven basket\n收纳箱|storage box\n收纳筐|storage basket\n托盘|serving tray\n茶具套装|tea set\n茶杯|tea cup\n咖啡杯|coffee mug\n水壶|kettle\n茶壶|teapot\n保温杯|thermos bottle\n玻璃水杯|glass tumbler\n餐盘|dinner plate\n汤碗|soup bowl\n陶瓷碗|ceramic bowl\n餐垫|placemat\n餐具套装|cutlery set\n咖啡机|coffee machine\n烤面包机|toaster\n小烤箱|small oven\n电饭锅|rice cooker\n果汁机|blender\n打蛋器|whisk\n平底锅|frying pan\n汤锅|cooking pot\n砧板|cutting board\n厨房秤|kitchen scale\n调味罐|spice jar\n搅拌碗|mixing bowl\n保鲜盒|food container\n沥水架|dish rack\n垃圾桶|trash bin\n扫帚|broom\n鸡毛掸|feather duster\n熨斗|clothes iron\n缝纫机|sewing machine\n针线盒|sewing kit\n鞋刷|shoe brush\n雨伞架|umbrella stand\n挂钩|wall hook\n衣架|clothes hanger\n晾衣架|drying rack\n洗衣篮|laundry basket\n毛巾|folded towel\n浴巾|bath towel\n浴室垫|bath mat\n洗漱杯|toothbrush cup\n肥皂盒|soap dish\n香皂|bar of soap\n洗发水瓶|shampoo bottle\n护肤品瓶|skincare bottle\n香水瓶|perfume bottle\n化妆刷|makeup brush\n梳子|comb\n木质梳|wooden comb\n首饰盒|jewelry box\n八音盒|music box\n小夜灯|night light\n风铃|wind chime\n装饰挂画|wall art canvas\n盆栽绿植|potted plant\n多肉盆栽|succulent pot\n干花花束|dried flower bouquet\n",
+  "sports_outdoor": "\n足球|soccer ball\n篮球|basketball\n排球|volleyball\n橄榄球|rugby ball\n棒球|baseball\n棒球手套|baseball glove\n网球|tennis ball\n网球拍|tennis racket\n羽毛球|badminton shuttlecock\n羽毛球拍|badminton racket\n乒乓球|table tennis ball\n乒乓球拍|table tennis paddle\n高尔夫球杆|golf club\n高尔夫球|golf ball\n保龄球|bowling ball\n台球|billiard ball\n台球杆|billiard cue\n飞盘|frisbee\n呼啦圈|hula hoop\n跳绳|jump rope\n哑铃|dumbbell\n杠铃|barbell\n壶铃|kettlebell\n瑜伽垫|yoga mat\n瑜伽砖|yoga block\n泡沫轴|foam roller\n健身球|exercise ball\n拳击手套|boxing gloves\n沙袋|punching bag\n运动头盔|sports helmet\n护膝|knee pads\n泳镜|swimming goggles\n泳帽|swim cap\n游泳圈|swim ring\n救生衣|life vest\n潜水镜|diving mask\n脚蹼|swim fins\n冲浪板|surfboard\n滑雪板|snowboard\n双板滑雪板|skis\n滑雪杖|ski poles\n冰刀鞋|ice skates\n攀岩鞋|climbing shoes\n登山杖|trekking poles\n登山包|hiking backpack\n双肩背包|backpack\n运动水壶|sports bottle\n帐篷|tent\n露营灯|camping lantern\n睡袋|sleeping bag\n折叠椅|folding camping chair\n野餐篮|picnic basket\n野餐垫|picnic blanket\n保温箱|cooler box\n烧烤炉|barbecue grill\n取火工具包|fire starter kit\n指南针|compass\n望远镜|binoculars\n折叠地图|folded map\n头灯|headlamp\n手电筒|flashlight\n多功能刀|multi-tool knife\n攀岩绳|climbing rope\n登山扣|carabiner\n安全绳|safety harness\n折叠水桶|collapsible bucket\n鱼竿|fishing rod\n渔轮|fishing reel\n渔网|fishing net\n鱼篓|fishing creel\n浮标|fishing float\n风筝|kite\n蹦床|trampoline\n平衡车|balance bike\n独轮车|unicycle\n冰壶|curling stone\n冰球|hockey puck\n冰球杆|hockey stick\n击剑面罩|fencing mask\n射箭靶|archery target\n反曲弓|recurve bow\n箭筒|quiver\n马鞍|horse saddle\n骑行头盔|cycling helmet\n骑行手套|cycling gloves\n自行车打气筒|bike pump\n运动手表|sports watch\n秒表|stopwatch\n哨子|whistle\n奖牌|medal\n奖杯|trophy\n记分牌|scoreboard\n篮球架|basketball hoop\n足球门|soccer goal\n网球网|tennis net\n羽毛球网|badminton net\n沙滩球|beach ball\n飞镖盘|dartboard\n跳箱|plyo box\n护腕|wrist wraps\n",
+  "space_tech": "\n宇航员头盔|astronaut helmet\n宇航服|spacesuit\n太空舱|capsule cabin\n空间站|space station\n卫星模型|model satellite\n火星车|Mars rover\n太阳能板|solar panel\n天文望远镜|astronomical telescope\n天文台|observatory dome\n星球仪|planet globe\n地球仪|world globe\n月球模型|moon model\n土星模型|Saturn model planet\n木星模型|Jupiter model planet\n行星模型套装|planet model set\n星座盘|star chart\n星系模型|spiral galaxy model\n流星挂饰|shooting star ornament\n陨石碎片|meteorite fragment\n黑洞模型|black hole model\n星云装饰画|nebula artwork\n银河模型|Milky Way model\n彗星模型|comet model\n星尘瓶|stardust jar\n小行星模型|asteroid model\n太空手套|space gloves\n太空靴|space boots\n氧气罐|oxygen tank\n任务控制台|mission control panel\n太空电脑|space computer terminal\n卫星天线|satellite dish antenna\n雷达天线|radar dish\n空间探测器|space probe\n机械臂|robotic arm\n机器人|robot\n小机器人|mini robot\n机器狗|robot dog\n机械宠物|robotic pet\n电路板|circuit board\n芯片|microchip\n硬盘|hard drive\n键盘|keyboard\n电脑鼠标|computer mouse\n显示器|computer monitor\n笔记本电脑|laptop computer\n游戏手柄|game controller\n头戴耳机|headphones\n音箱|speaker\n相机|camera\n老式相机|vintage camera\n摄像机|camcorder\n收音机|radio\n复古电视|retro television\n遥控器|remote control\n智能手表|smart watch\n智能手机|smartphone\n平板电脑|tablet computer\n充电宝|power bank\n数据线|USB cable\n充电器|charger plug\n电池|battery\n灯泡|light bulb\n机械齿轮|gear mechanism\n螺丝与螺母|bolt and nut\n扳手|wrench\n螺丝刀|screwdriver\n电钻|power drill\n焊枪|welding torch\n3D 打印机|3D printer\n显微镜|microscope\n试管|test tube\n烧瓶|laboratory flask\n量筒|measuring cylinder\n显微镜切片|microscope slide\n培养皿|petri dish\n实验台|science lab bench\n机械钟|mechanical clock\n手摇发电机|hand-crank generator\n风力发电机|wind turbine model\n太阳能小车|solar toy car\n马蹄形磁铁|horseshoe magnet\n电流表|analog meter\n示波器|oscilloscope\n计算器|calculator\n打字机|typewriter\n软盘|floppy disk\n复古游戏机|retro game console\n街机|arcade cabinet\n火箭模型|model rocket\n飞机模型|model airplane\n宇航员摆件|astronaut figurine\n星球灯|planet lamp\n月球灯|moon lamp\n星空投影灯|star projector\n星座吊饰|constellation mobile\n太空贴纸|space stickers\n宇航员背包|astronaut backpack\n全息投影仪|hologram projector\n太空食品包|space food pack\n星座图册|star atlas\n",
+  "desserts": "\n草莓蛋糕|strawberry cake\n巧克力蛋糕|chocolate cake\n奶油蛋糕|cream cake\n芝士蛋糕|cheesecake\n提拉米苏|tiramisu\n慕斯蛋糕|mousse cake\n纸杯蛋糕|cupcake\n甜甜圈|donut\n马卡龙|macaron\n奶油泡芙|cream puff\n蛋挞|egg tart\n布丁|pudding\n焦糖布丁|caramel pudding\n果冻杯|jelly cup\n冰淇淋杯|ice cream cup\n冰淇淋甜筒|ice cream cone\n冰棒|popsicle\n刨冰|shaved ice bowl\n华夫饼|waffle\n松饼塔|pancake stack\n可丽饼|crepe\n舒芙蕾|souffle\n拿破仑酥|napoleon pastry\n可颂|croissant\n丹麦面包|Danish pastry\n吐司|toast slices\n贝果|bagel\n肉桂卷|cinnamon roll\n曲奇饼干|cookie\n巧克力曲奇|chocolate chip cookie\n威化饼干|wafer cookie\n夹心饼干|sandwich cookie\n蛋卷|egg roll biscuit\n麻薯|mochi\n大福|daifuku\n铜锣烧|dorayaki\n糯米糍|glutinous rice ball\n绿豆糕|mung bean cake\n月饼|mooncake\n蛋黄酥|salted egg pastry\n红豆饼|red bean pastry\n泡芙塔|croquembouche\n巧克力棒|chocolate bar\n巧克力松露球|chocolate truffle\n巧克力礼盒|chocolate gift box\n棉花糖|marshmallow\n棒棒糖|lollipop\n软糖|gummy candy\n水果糖|fruit candy\n牛轧糖|nougat candy\n太妃糖|toffee\n焦糖苹果|candy apple\n糖霜饼干|iced cookie\n草莓塔|strawberry tart\n蓝莓塔|blueberry tart\n柠檬塔|lemon tart\n水果挞|fruit tart\n苹果派|apple pie\n樱桃派|cherry pie\n南瓜派|pumpkin pie\n千层蛋糕|layer cake\n瑞士卷|swiss roll\n树桩蛋糕|log cake\n生日蛋糕|birthday cake\n婚礼蛋糕|wedding cake\n彩虹蛋糕|rainbow cake\n心形蛋糕|heart-shaped cake\n迷你蛋糕|mini cake\n咖啡|coffee cup\n拿铁|latte cup\n卡布奇诺|cappuccino\n摩卡|mocha cup\n热巧克力|hot chocolate\n奶茶|bubble tea\n珍珠奶茶|pearl milk tea\n水果茶|fruit tea glass\n柠檬水|lemonade glass\n苏打水|soda glass\n奶昔|milkshake\n沙冰|smoothie\n果汁|juice glass\n椰子水|coconut drink\n冰淇淋苏打|ice cream soda\n红茶|black tea cup\n绿茶|green tea cup\n花草茶|herbal tea cup\n抹茶拿铁|matcha latte\n茶叶罐|tea tin\n咖啡豆袋|coffee bean bag\n咖啡杯碟|coffee cup and saucer\n甜品架|dessert stand\n蛋糕架|cake stand\n蛋糕切片|cake slice\n面包篮|bread basket\n糖罐|sugar bowl\n奶油罐|cream jar\n冰淇淋球|ice cream scoop dish\n甜品礼盒|dessert gift box\n焦糖爆米花|caramel popcorn\n爆米花桶|popcorn bucket\n"
  },
  "profile_sets": {
   "pets": [
@@ -602,6 +666,406 @@
    [
     "鲜活立体款",
     "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ]
+  ],
+  "wildlife": [
+   [
+    "经典自然款",
+    "with balanced species-accurate proportions and a calm natural pose"
+   ],
+   [
+    "圆润幼年款",
+    "with cute baby proportions, a rounded body and a gentle expression"
+   ],
+   [
+    "正面观察款",
+    "in a clean front-facing presentation with friendly naturally proportioned eyes"
+   ],
+   [
+    "侧身展示款",
+    "in a gentle three-quarter pose that keeps the complete silhouette readable"
+   ],
+   [
+    "安静休息款",
+    "resting in a calm low pose with the body gathered into a rounded mass"
+   ],
+   [
+    "暖色治愈款",
+    "with a warm comforting coat palette and softly layered surface shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified contours and restrained surface detail"
+   ],
+   [
+    "开心友好款",
+    "with a bright friendly expression and naturally proportioned facial features"
+   ],
+   [
+    "软糯抱枕款",
+    "with extra-plump toy proportions and a soft rounded body"
+   ],
+   [
+    "软糯趴卧款",
+    "resting in a relaxed prone pose with the body gathered into one soft pillow shape"
+   ],
+   [
+    "灵动跳跃款",
+    "in a lively playful pose with natural movement and a readable silhouette"
+   ],
+   [
+    "毛绒质感款",
+    "with a soft plush-like surface and gentle fluffy fur texture"
+   ]
+  ],
+  "birds": [
+   [
+    "经典自然款",
+    "with balanced species-accurate proportions and a calm natural pose"
+   ],
+   [
+    "圆润幼年款",
+    "with cute baby proportions, a rounded body and a gentle expression"
+   ],
+   [
+    "正面观察款",
+    "in a clean front-facing presentation with friendly naturally proportioned eyes"
+   ],
+   [
+    "侧身展示款",
+    "in a gentle three-quarter pose that keeps the complete silhouette readable"
+   ],
+   [
+    "安静休息款",
+    "resting in a calm low pose with the body gathered into a rounded mass"
+   ],
+   [
+    "暖色治愈款",
+    "with a warm comforting coat palette and softly layered surface shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified contours and restrained surface detail"
+   ],
+   [
+    "开心友好款",
+    "with a bright friendly expression and naturally proportioned facial features"
+   ],
+   [
+    "软糯抱枕款",
+    "with extra-plump toy proportions and a soft rounded body"
+   ],
+   [
+    "软糯趴卧款",
+    "resting in a relaxed prone pose with the body gathered into one soft pillow shape"
+   ],
+   [
+    "灵动跳跃款",
+    "in a lively playful pose with natural movement and a readable silhouette"
+   ],
+   [
+    "毛绒质感款",
+    "with a soft plush-like surface and gentle fluffy fur texture"
+   ]
+  ],
+  "reptiles": [
+   [
+    "经典自然款",
+    "with balanced species-accurate proportions and a calm natural pose"
+   ],
+   [
+    "圆润幼年款",
+    "with cute baby proportions, a rounded body and a gentle expression"
+   ],
+   [
+    "正面观察款",
+    "in a clean front-facing presentation with friendly naturally proportioned eyes"
+   ],
+   [
+    "侧身展示款",
+    "in a gentle three-quarter pose that keeps the complete silhouette readable"
+   ],
+   [
+    "安静休息款",
+    "resting in a calm low pose with the body gathered into a rounded mass"
+   ],
+   [
+    "暖色治愈款",
+    "with a warm comforting coat palette and softly layered surface shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified contours and restrained surface detail"
+   ],
+   [
+    "开心友好款",
+    "with a bright friendly expression and naturally proportioned facial features"
+   ],
+   [
+    "软糯抱枕款",
+    "with extra-plump toy proportions and a soft rounded body"
+   ],
+   [
+    "软糯趴卧款",
+    "resting in a relaxed prone pose with the body gathered into one soft pillow shape"
+   ],
+   [
+    "灵动跳跃款",
+    "in a lively playful pose with natural movement and a readable silhouette"
+   ],
+   [
+    "毛绒质感款",
+    "with a soft plush-like surface and gentle fluffy fur texture"
+   ]
+  ],
+  "vehicles": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ],
+   [
+    "柔和光影款",
+    "with soft diffused studio lighting and gentle gradient shadows"
+   ],
+   [
+    "细腻纹理款",
+    "with crisp material texture and carefully rendered surface detail"
+   ]
+  ],
+  "home_living": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ],
+   [
+    "柔和光影款",
+    "with soft diffused studio lighting and gentle gradient shadows"
+   ],
+   [
+    "细腻纹理款",
+    "with crisp material texture and carefully rendered surface detail"
+   ]
+  ],
+  "sports_outdoor": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ],
+   [
+    "柔和光影款",
+    "with soft diffused studio lighting and gentle gradient shadows"
+   ],
+   [
+    "细腻纹理款",
+    "with crisp material texture and carefully rendered surface detail"
+   ]
+  ],
+  "space_tech": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ],
+   [
+    "柔和光影款",
+    "with soft diffused studio lighting and gentle gradient shadows"
+   ],
+   [
+    "细腻纹理款",
+    "with crisp material texture and carefully rendered surface detail"
+   ]
+  ],
+  "desserts": [
+   [
+    "自然比例款",
+    "with accurate real-world proportions and a coherent recognizable structure"
+   ],
+   [
+    "真实材质款",
+    "with an authentic material surface, fine micro-texture and subtle natural detail"
+   ],
+   [
+    "精细工艺款",
+    "with precisely observed construction details and realistic surface variation"
+   ],
+   [
+    "正面陈列款",
+    "in a realistic straight-on product display view with the complete form readable"
+   ],
+   [
+    "侧面展示款",
+    "in a natural three-quarter product view with believable volume and depth"
+   ],
+   [
+    "自然光写实款",
+    "with soft natural daylight, true-to-life color and believable highlights"
+   ],
+   [
+    "典雅写实款",
+    "with restrained premium detail, accurate tonal values and a realistic finish"
+   ],
+   [
+    "博物馆细节款",
+    "with close-observed structural detail and a physically believable appearance"
+   ],
+   [
+    "产品级写实款",
+    "with a photorealistic commercial product finish and accurate material response"
+   ],
+   [
+    "鲜活立体款",
+    "with realistic three-dimensional volume, clean edges and authentic tactile texture"
+   ],
+   [
+    "柔和光影款",
+    "with soft diffused studio lighting and gentle gradient shadows"
+   ],
+   [
+    "细腻纹理款",
+    "with crisp material texture and carefully rendered surface detail"
    ]
   ]
  },

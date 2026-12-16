@@ -57,6 +57,9 @@
              overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
   .card-head h2{margin:0}
+  .card.collapsible .card-head{margin-bottom:0}
+  .card.collapsible .card-head h2{flex:1}
+  .card.collapsible h2 .chev{margin-left:6px}
   .grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
   .grp h3{margin:0 0 4px;font-size:14px}
   .grp .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
@@ -180,20 +183,24 @@
       </div>
       </div>
     </div>
-    <div class="card">
+    <div class="card collapsible" id="promptCard">
       <div class="card-head">
-        <h2>提示词预览</h2>
+        <h2>提示词预览<span class="chev">▾</span></h2>
         <button class="ghost" id="btnCopyPrompt" type="button">复制提示词</button>
       </div>
-      <div class="tabs" id="tabs"></div>
-      <pre class="prompt" id="prompt">点击「预览提示词」查看完整内容。</pre>
+      <div class="collapse-body">
+        <div class="tabs" id="tabs"></div>
+        <pre class="prompt" id="prompt">点击「预览提示词」查看完整内容。</pre>
+      </div>
     </div>
-    <div class="card">
+    <div class="card collapsible" id="resultsCard">
       <div class="card-head">
-        <h2>生成结果</h2>
+        <h2>生成结果<span class="chev">▾</span></h2>
         <button class="ghost" id="btnOpenDir" type="button">打开保存目录</button>
       </div>
-      <div id="results"><div class="hint">尚未生成。</div></div>
+      <div class="collapse-body">
+        <div id="results"><div class="hint">尚未生成。</div></div>
+      </div>
     </div>
   </div>
 </div>
@@ -555,8 +562,11 @@ $('btnTest').onclick=testConfig;
 $('btnTestImg').onclick=testImageUrl;
 loadGroups();
 loadConfig();
-$('apiCard').querySelector('h2').addEventListener('click',
-  ()=>$('apiCard').classList.toggle('collapsed'));
+['apiCard','promptCard','resultsCard'].forEach(id=>{
+  const card=$(id);
+  card.querySelector('h2').addEventListener('click',
+    ()=>card.classList.toggle('collapsed'));
+});
 
 // 图片点击放大（灯箱）：事件委托，缩略图为动态生成
 function openLightbox(src){
