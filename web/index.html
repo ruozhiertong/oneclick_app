@@ -355,7 +355,8 @@ async function testImageUrl(){
 async function doPreview(){
   setStatus('正在生成提示词…');
   const body={group:$('group').value||null, seed:$('seed').value||null,
-              count:parseInt($('count').value,10), upgrade:upgrades()};
+              count:parseInt($('count').value,10), upgrade:upgrades(),
+              size_cm:parseInt($('sizecm').value,10)};
   try{
     const r=await fetch(`${BASE}/api/preview`,{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});

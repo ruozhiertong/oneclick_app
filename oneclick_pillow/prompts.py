@@ -11,6 +11,8 @@ Every English string comes from prompt_data.py, which is extracted verbatim
 from the original source by tools/extract_prompt_data.py.
 """
 
+import random
+
 from . import prompt_data as D
 
 # ---------------------------------------------------------------------------
@@ -57,6 +59,88 @@ SMOOTH_CONTOUR_RULE = (
     "reads as one unbroken clean smooth curve from every angle, like a precisely laser-cut "
     "template. Keep this exact smooth contour in every image of the product group."
 )
+
+# Cosmetic-only micro variations appended to the standard prompt so that two
+# takes with the same theme never come back pixel-identical. Pose / light /
+# mood phrases are shared; colour and print-style phrases are split by subject
+# kind because the object lock forbids illustration, storybook and poster
+# treatments that the animal (natural-history) lock allows.
+_SALT_POSE = (
+    "head turned about four degrees to the left, eyes looking slightly toward the camera",
+    "head turned about four degrees to the right with a calmer, more neutral expression",
+    "a touch more fill light from the front-right, softening the shadow under the chin",
+    "a marginally deeper contact shadow directly beneath the pillow",
+    "about two percent more white margin above the head, the subject sitting a hair lower",
+    "a slightly finer twill weave with a softer matte sheen",
+    "a marginally warmer white balance while the studio background stays neutral white",
+    "the seam stitch one shade deeper than the adjacent print colour",
+    "ear tips rounded a little further for a softer silhouette",
+    "eyes slightly larger and rounder with a gentle pleased expression",
+    "a slightly longer, softer faux-fur pile that still follows the same print",
+    "the subject framed about two percent smaller inside the same square canvas",
+    "a marginally cooler, cleaner white background from the same seamless studio",
+    "one extra soft highlight along the upper contour, as if from the same key light",
+    "a subtly stronger fabric compression where the pillow meets the floor",
+    "the muzzle a touch softer and the cheek fur a little fluffier",
+)
+
+_SALT_MOOD = (
+    "an overall calmer, cosier mood with the same product framing",
+    "a brighter, airier studio mood while the background stays seamless white",
+    "a soft morning-light mood without changing the studio setup",
+    "a crisper catalogue mood with slightly firmer shadows",
+    "a slightly dreamier mood with softer highlight roll-off",
+    "a quiet, premium boutique-shop mood with restrained styling",
+)
+
+_SALT_COLOUR_ANIMAL = (
+    "the print palette nudged slightly warmer, like sun-warmed clay, keeping the same hues",
+    "a marginally cooler print palette with a trace more blue in the shaded fur",
+    "print colours slightly more saturated while the studio background stays neutral white",
+    "print colours a little softer and more muted, with gentler contrast between tones",
+    "one accent tone in the print deepened toward rich terracotta",
+    "one accent tone in the print shifted toward deeper teal-green",
+    "the print highlights kept creamy rather than pure white, all shadows still clean",
+    "a slightly wider tonal range in the print, from soft warm highlights to cool shadows",
+)
+
+_SALT_PRINT_ANIMAL = (
+    "crisper, finer fur strokes in the print for a more detailed natural-history plate feel",
+    "a slightly softer watercolour-like print texture while every species detail stays readable",
+    "a gently vintage natural-history plate feel with subtle paper-like grain inside the artwork",
+    "a slightly more painterly print with soft brush-like shading, the pillow itself still a real photograph",
+    "a slightly bolder ink line around the eyes and nose, like a classic field-guide plate",
+)
+
+_SALT_PRINT_OBJECT = (
+    "a crisper, more finely detailed print with clean colour separations",
+    "a slightly more embossed, tactile print surface with visible ink depth",
+    "slightly richer ink coverage with a deeper, velvety print surface",
+    "a subtly linen-textured print where the ink follows the weave",
+)
+
+_SALT_LIGHT_OBJECT = (
+    "a marginally warmer colour temperature under the same neutral studio light",
+    "a slightly cooler, crisper studio light while the background stays neutral white",
+    "a hair more contrast in the contact shadow without changing the framing",
+)
+
+STANDARD_VARIATION_SALT = _SALT_POSE + _SALT_MOOD
+
+
+def variation_pool(kind=None):
+    """Salt phrases valid for a subject kind ('animal' / 'object_shape' / 'seasonal')."""
+    if kind == "animal":
+        return STANDARD_VARIATION_SALT + _SALT_COLOUR_ANIMAL + _SALT_PRINT_ANIMAL
+    if kind:
+        return STANDARD_VARIATION_SALT + _SALT_PRINT_OBJECT + _SALT_LIGHT_OBJECT
+    return STANDARD_VARIATION_SALT
+
+
+def pick_variation(kind=None, rng=None):
+    """Return one micro-variation phrase for a fresh standard-image take."""
+    picker = rng.choice if rng is not None else random.choice
+    return picker(variation_pool(kind))
 
 
 class Upgrades:
@@ -186,10 +270,12 @@ def outline_description(row):
 # Stage 1 — standard image prompt
 # ---------------------------------------------------------------------------
 
-def standard_prompt(theme, upgrades=None):
+def standard_prompt(theme, upgrades=None, variation=""):
     """Build the standard (white background) product prompt.
 
-    Port of pillow_gen.py:1540-1549.
+    Port of pillow_gen.py:1540-1549. ``variation`` is an optional cosmetic
+    phrase (see STANDARD_VARIATION_SALT) that makes each take different while
+    keeping every product lock intact.
     """
     upgrades = upgrades or Upgrades()
     kind = subject_kind(theme)
@@ -221,6 +307,11 @@ def standard_prompt(theme, upgrades=None):
         prompt += " " + SUBJECT_IS_THE_SILHOUETTE_RULE
     if upgrades.smooth_contour:
         prompt += " " + SMOOTH_CONTOUR_RULE
+    if variation:
+        prompt += (
+            " MICRO VARIATION FOR THIS TAKE (cosmetic only, every lock above still applies): "
+            + str(variation).strip() + "."
+        )
 
     return prompt
 
@@ -229,7 +320,128 @@ def standard_prompt(theme, upgrades=None):
 # Stage 2 — scene prompts
 # ---------------------------------------------------------------------------
 
-def _fast_scene_text(slot, text):
+def _size_label(size_cm=40):
+    """'40 cm / 16 inch' 形式的尺寸描述，跟随设置页的最长边。"""
+    size_cm = int(size_cm)
+    return "%d cm / %d inch" % (size_cm, int(round(size_cm / 2.54)))
+
+
+# Stage-2 scale language depends on the product size band: a 40 cm accent
+# cushion and a 100 cm body cushion cannot share the same "small in her arms"
+# wording, otherwise the prompt contradicts itself (small + 100 cm).
+_SCALE_SMALL_MAX_CM = 50
+_SCALE_LARGE_MIN_CM = 80
+
+
+def scale_band(size_cm=40):
+    """典型尺寸档位：small(<=50) / medium(51-79) / large(>=80)。"""
+    size = int(size_cm)
+    if size <= _SCALE_SMALL_MAX_CM:
+        return "small"
+    if size < _SCALE_LARGE_MIN_CM:
+        return "medium"
+    return "large"
+
+
+def _scale_rule(size_cm=40):
+    """TRUE-TO-SCALE 段：按尺寸档位给出不同的家具参照。"""
+    label = _size_label(size_cm)
+    band = scale_band(size_cm)
+    if band == "small":
+        return (
+            "TRUE-TO-SCALE SIZE IS CRITICAL: a real %s accent cushion must look small against "
+            "furniture, about one third of a sofa seat width, never a large back cushion and "
+            "never inflated to fill the frame. " % label
+        )
+    if band == "medium":
+        return (
+            "TRUE-TO-SCALE SIZE IS CRITICAL: a real %s cushion is a mid-size cushion, about half "
+            "of a sofa seat width, clearly smaller than a large back cushion and never inflated "
+            "to fill the frame. " % label
+        )
+    return (
+        "TRUE-TO-SCALE SIZE IS CRITICAL: a real %s cushion is a large cushion, roughly one full "
+        "sofa seat width or more, comparable to a large back cushion, and must still read as a "
+        "real sewn product rather than an inflated prop. " % label
+    )
+
+
+_REAL_SCALE_HEAD = (
+    "REAL-WORLD SCALE LOCK: this is a real sewn product whose longest side measures {label}. "
+    "Keep the whole scene at true physical scale and never rescale the world to flatter the "
+    "product. "
+)
+_REAL_SCALE_BODY = {
+    "small": (
+        "The cushion must read as a small accent cushion in an adult room: clearly smaller than a "
+        "sofa back cushion, occupying only a modest part of a sofa or armchair seat, sitting as one "
+        "small pillow among larger bedding pillows, and small in the woman's arms rather than a "
+        "body pillow. "
+    ),
+    "medium": (
+        "The cushion must read as a mid-size accent cushion: roughly half a sofa seat width, "
+        "clearly smaller than a large back cushion, carried with both arms rather than one hand, "
+        "and never inflated to fill the frame. "
+    ),
+    "large": (
+        "The cushion must read as a genuinely large cushion: roughly one full sofa seat width or "
+        "more, comparable to a large back cushion, spanning the woman's torso from chest to waist "
+        "when she holds it with both arms, and still a real sewn product rather than an oversized "
+        "prop or body pillow. "
+    ),
+}
+_REAL_SCALE_TAIL = (
+    "Never enlarge the pillow to fill the frame; never shrink, crop or push back the furniture, "
+    "room or person to make the pillow look bigger; and never use forced perspective, miniature "
+    "sets, oversized props, extreme wide angle or fisheye distortion. Place the cushion on the "
+    "same floor or seat plane as the furniture it touches, with a believable contact shadow, "
+    "correct occlusion and a consistent horizon, as if shot at a normal seated or standing eye "
+    "height with a 35-50 mm lens look. Its thickness, seams and filling must read like a {cm} cm "
+    "sewn pillow, never like a flat printed board. "
+)
+
+
+def _scale_lock(size_cm=40):
+    return (
+        _REAL_SCALE_HEAD.format(label=_size_label(size_cm))
+        + _REAL_SCALE_BODY[scale_band(size_cm)]
+        + _REAL_SCALE_TAIL.format(cm=int(size_cm))
+    )
+
+
+# The woman template ships with a fixed "must appear SMALL ... roughly the
+# width of her chest" sentence, valid only for accent-size cushions.
+_OLD_WOMAN_SCALE = (
+    "TRUE-TO-SCALE SIZE IS CRITICAL: this is a real 40 cm / 16 inch product - it must appear "
+    "SMALL relative to her adult torso, roughly the width of her chest, NOT oversized, NOT a "
+    "giant body pillow, NOT exaggerated; do not make the product look bigger than it is. "
+)
+
+
+def _apply_woman_scale(text, size_cm=40):
+    """按尺寸档位替换人物模板里的定尺寸句子，避免“100cm 却必须显小”的矛盾。"""
+    label = _size_label(size_cm)
+    band = scale_band(size_cm)
+    if band == "small":
+        new = _OLD_WOMAN_SCALE.replace("40 cm / 16 inch", label)
+    elif band == "medium":
+        new = (
+            "TRUE-TO-SCALE SIZE IS CRITICAL: this is a real %s product - it must appear "
+            "MEDIUM-SIZED against her adult torso, roughly the width of her shoulders, clearly "
+            "smaller than a body pillow, NOT exaggerated; do not make the product look bigger "
+            "than it is. " % label
+        )
+    else:
+        new = (
+            "TRUE-TO-SCALE SIZE IS CRITICAL: this is a real %s product - it is LARGE and must "
+            "span her torso from chest to waist when held in both arms, roughly as wide as her "
+            "shoulders or wider, comparable to a large back cushion, never shrunk into a small "
+            "hand pillow. " % label
+        )
+    return str(text).replace(_OLD_WOMAN_SCALE, new)
+
+
+def _fast_scene_text(slot, text, size_cm=40):
     """pillow_gen._fast_scene_text (pillow_gen.py:355-367)"""
     text = str(text or "")
     if slot not in ("04_woman", "05_woman"):
@@ -241,6 +453,25 @@ def _fast_scene_text(slot, text):
     pose_at = person_text.find(" She holds the shaped FABRIC PILLOW")
     if pose_at >= 0:
         person_text = person_text[:pose_at]
+
+    label = _size_label(size_cm)
+    band = scale_band(size_cm)
+    if band == "large":
+        hold = ("She holds the printed shaped pillow with both arms wrapped around it against her "
+                "fully covered torso, naturally and modestly. ")
+        size_tail = ("The real " + label + " cushion is large and must span her torso from chest "
+                     "to waist in both arms, never shrunk into a small hand pillow.")
+    elif band == "medium":
+        hold = ("She holds the printed shaped pillow in both arms against her fully covered chest, "
+                "naturally and modestly. ")
+        size_tail = ("The real " + label + " cushion is mid-sized against her adult torso and "
+                     "needs both arms, never a body pillow.")
+    else:
+        hold = ("She holds the printed shaped pillow in both forearms against her fully covered "
+                "chest, naturally and modestly. ")
+        size_tail = ("The real " + label + " cushion must look small relative to her adult torso, "
+                     "never a giant body pillow.")
+
     return (
         "ONE COMPLETELY DIFFERENT BEAUTIFUL YOUNG ADULT WOMAN (AGE 23-30), never the same face, "
         "hairstyle, body type or outfit as previous shots. HER SKIN TONE IS A HARD REQUIREMENT: "
@@ -251,14 +482,13 @@ def _fast_scene_text(slot, text):
         "look clearly young, fresh and beautiful, never middle-aged or elderly, with no grey "
         "hair, deep wrinkles or weathered skin. "
         + person_text.strip()
-        + " She holds the printed shaped pillow in both forearms against her fully covered "
-          "chest, naturally and modestly. Keep the whole printed face visible, sharp and "
-          "unobstructed. The real 40 cm / 16 inch cushion must look small relative to her adult "
-          "torso, never a giant body pillow."
+        + " " + hold
+        + "Keep the whole printed face visible, sharp and unobstructed. "
+        + size_tail
     )
 
 
-def shots_for(theme):
+def shots_for(theme, size_cm=40):
     """ai_shaped_3versions.shots_for (ai_shaped_3versions.py:201-210)
 
     The source stores `women` as 3-tuples (woman, place, face); dicts with the
@@ -281,16 +511,20 @@ def shots_for(theme):
         "01_scene": scenes[0] if len(scenes) > 0 else D.SCENE_LAYOUTS[0],
         "02_scene": scenes[1] if len(scenes) > 1 else D.SCENE_LAYOUTS[1],
         "03_size": None,
-        "04_woman": tmpl.format(woman=w1, place=p1, face=f1),
-        "05_woman": tmpl.format(woman=w2, place=p2, face=f2),
+        "04_woman": _apply_woman_scale(tmpl.format(woman=w1, place=p1, face=f1), size_cm),
+        "05_woman": _apply_woman_scale(tmpl.format(woman=w2, place=p2, face=f2), size_cm),
         "06_multiview": None,
         "07_scene": scenes[2] if len(scenes) > 2 else D.SCENE_LAYOUTS[2],
         "08_scene": scenes[3] if len(scenes) > 3 else D.SCENE_LAYOUTS[3],
     }
 
 
-def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None):
+def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None, size_cm=40):
     """Build scene prompts. Port of pillow_gen.py:1735-1757.
+
+    ``size_cm`` is the longest side configured on the settings page; it is
+    written into the scale rule and the woman prompts so the model renders the
+    cushion at the real product size instead of a fixed 40 cm.
 
     Returns (slots, {slot: prompt}).
     """
@@ -298,7 +532,7 @@ def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None):
     if count < 7 or count > 10:
         raise ValueError("每组张数只能是 7-10 张")
     slots = (D.SLOT_ORDER + D.EXTRA_SLOT_ORDER)[: count - 1]
-    shots = shots_for(theme)
+    shots = shots_for(theme, size_cm=size_cm)
 
     # The source overwrites theme scene texts with generic layouts (pillow_gen.py:1735-1740).
     if use_scene_layouts:
@@ -311,6 +545,8 @@ def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None):
 
     prefix = D.FAST_SCENE_PREFIX_TMPL.format(ambience=theme.get("ambience") or "")
     outline_key = str(theme.get("outline_key") or "group-lock")
+    scale_rule = _scale_rule(size_cm)
+    scale_lock = _scale_lock(size_cm)
 
     out = {}
     for slot in slots:
@@ -321,8 +557,9 @@ def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None):
             continue
         prompt = (
             prefix
-            + D.FAST_SCALE_RULE
-            + _fast_scene_text(slot, text)
+            + scale_rule
+            + scale_lock
+            + _fast_scene_text(slot, text, size_cm=size_cm)
             + " "
             + D.FAST_GROUP_SILHOUETTE_SCENE_RULE
             + " SILHOUETTE ID: " + outline_key + "."

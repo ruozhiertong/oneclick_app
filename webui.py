@@ -409,7 +409,10 @@ class Handler(BaseHTTPRequestHandler):
         theme = themes.random_theme(group_key=group, seed=seed)
         upgrades = prompts.Upgrades.from_flags(body.get("upgrade") or [])
         std = prompts.standard_prompt(theme, upgrades)
-        _slots, scenes = prompts.scene_prompts(theme, count=int(body.get("count") or 9), upgrades=upgrades)
+        _slots, scenes = prompts.scene_prompts(
+            theme, count=int(body.get("count") or 9), upgrades=upgrades,
+            size_cm=int(body.get("size_cm") or 40),
+        )
         return self._json({
             "label": theme.get("label"),
             "outline_key": theme.get("outline_key"),

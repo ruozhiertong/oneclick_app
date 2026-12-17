@@ -205,7 +205,10 @@ class Pipeline:
         ):
             self._emit(0, self.count, "复用已有标准图 standard.png", "standard.png")
             return std_path
-        prompt = prompts.standard_prompt(theme, self.upgrades)
+        # 每次真正出图都换一条微变化短语，保证同主题同提示词也不会得到同一张图；
+        # 完整提示词（含该短语）写入 standard_prompt.txt，便于复现。
+        variation = prompts.pick_variation(prompts.subject_kind(theme))
+        prompt = prompts.standard_prompt(theme, self.upgrades, variation=variation)
         (out_dir / "standard_prompt.txt").write_text(prompt, encoding="utf-8")
         self._emit(0, self.count, "生成标准图（印花基准）…")
         raw = self._call(prompt, None, "standard")
@@ -218,7 +221,8 @@ class Pipeline:
     # -- stage 2 ---------------------------------------------------------
     def _render_scenes(self, out_dir, theme, std_bytes, completed):
         slots, scene_prompts = prompts.scene_prompts(
-            theme, count=self.count, use_scene_layouts=True, upgrades=self.upgrades
+            theme, count=self.count, use_scene_layouts=True, upgrades=self.upgrades,
+            size_cm=self.size_cm,
         )
         jobs = []
         for slot in slots:

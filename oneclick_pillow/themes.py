@@ -9,12 +9,32 @@ always reproduces the same run.
 """
 
 import json
+import logging
 import os
 import random
 from pathlib import Path
 
+log = logging.getLogger("oneclick.themes")
+
 HERE = Path(__file__).resolve().parent
-DATA_PATH = HERE / "theme_data.json"
+BUNDLED_DATA_PATH = HERE / "theme_data.json"
+
+
+def resolve_data_path():
+    """优先读工作目录下的 theme_data.json，没有则用内置默认数据。
+
+    这样想改主题词库时不必动程序目录：把 theme_data.json 放在启动
+    程序的那个目录即可覆盖内置数据。
+    """
+    local = Path.cwd() / "theme_data.json"
+    if local.is_file():
+        return local
+    return BUNDLED_DATA_PATH
+
+
+DATA_PATH = resolve_data_path()
+log.info("主题数据: %s%s", DATA_PATH,
+         "" if DATA_PATH == BUNDLED_DATA_PATH else "（工作目录覆盖内置默认）")
 
 with DATA_PATH.open(encoding="utf-8") as _fh:
     _DATA = json.load(_fh)

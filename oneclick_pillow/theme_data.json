@@ -139,6 +139,34 @@
    "label": "20 甜点饮品",
    "kind": "object_shape",
    "safety": "Keep the dessert or drink clean, appetizing and readable as one broad decorative shape, with no packaging, no brand marks and no readable text."
+  },
+  {
+   "key": "funny_animals",
+   "no": 21,
+   "label": "21 搞笑动物",
+   "kind": "animal",
+   "safety": "Keep every expression friendly and comedic, never aggressive, distressed or grotesque, and keep the full body or a deliberate head-only design with no thin dangling limbs."
+  },
+  {
+   "key": "goofy_objects",
+   "no": 22,
+   "label": "22 搞怪物件",
+   "kind": "object_shape",
+   "safety": "Keep the object readable, production-safe and brand-free, with comically squashed or puffed shapes that stay thick, closed and free of thin protruding parts, text or logos."
+  },
+  {
+   "key": "novelty",
+   "no": 23,
+   "label": "23 新奇创意",
+   "kind": "object_shape",
+   "safety": "Keep the invention physically coherent and product-like, with no text, logo, brand mark or hazardous loose parts, and a silhouette thick enough to die-cut."
+  },
+  {
+   "key": "surreal",
+   "no": 24,
+   "label": "24 天马行空",
+   "kind": "object_shape",
+   "safety": "Keep the surreal scene as one readable object, without detached floating pieces, text, logos, distressed faces or elements that cannot be sewn into a closed pillow."
   }
  ],
  "subject_banks": {
@@ -161,7 +189,11 @@
   "home_living": "\n单人沙发|single armchair\n双人沙发|two-seat sofa\n懒人沙发|bean bag chair\n摇椅|rocking chair\n木椅|wooden chair\n餐椅|dining chair\n长凳|wooden bench\n秋千椅|hanging swing chair\n吊床|hammock\n圆茶几|round coffee table\n边几|side table\n书桌|writing desk\n床头柜|nightstand\n书架|bookshelf\n衣柜|wardrobe\n鞋柜|shoe cabinet\n梳妆台|vanity table\n落地灯|floor lamp\n台灯|table lamp\n吊灯|pendant lamp\n壁灯|wall sconce\n烛台|candlestick holder\n香薰蜡烛|scented candle\n花瓶|flower vase\n玻璃花瓶|glass vase\n陶瓷花瓶|ceramic vase\n挂钟|wall clock\n闹钟|alarm clock\n沙漏|hourglass\n相框|picture frame\n落地镜|standing mirror\n化妆镜|vanity mirror\n屏风|folding screen\n地毯|area rug\n圆形地毯|round rug\n靠垫|cushion\n抱枕|throw pillow\n毛毯|knitted blanket\n编织篮|woven basket\n收纳箱|storage box\n收纳筐|storage basket\n托盘|serving tray\n茶具套装|tea set\n茶杯|tea cup\n咖啡杯|coffee mug\n水壶|kettle\n茶壶|teapot\n保温杯|thermos bottle\n玻璃水杯|glass tumbler\n餐盘|dinner plate\n汤碗|soup bowl\n陶瓷碗|ceramic bowl\n餐垫|placemat\n餐具套装|cutlery set\n咖啡机|coffee machine\n烤面包机|toaster\n小烤箱|small oven\n电饭锅|rice cooker\n果汁机|blender\n打蛋器|whisk\n平底锅|frying pan\n汤锅|cooking pot\n砧板|cutting board\n厨房秤|kitchen scale\n调味罐|spice jar\n搅拌碗|mixing bowl\n保鲜盒|food container\n沥水架|dish rack\n垃圾桶|trash bin\n扫帚|broom\n鸡毛掸|feather duster\n熨斗|clothes iron\n缝纫机|sewing machine\n针线盒|sewing kit\n鞋刷|shoe brush\n雨伞架|umbrella stand\n挂钩|wall hook\n衣架|clothes hanger\n晾衣架|drying rack\n洗衣篮|laundry basket\n毛巾|folded towel\n浴巾|bath towel\n浴室垫|bath mat\n洗漱杯|toothbrush cup\n肥皂盒|soap dish\n香皂|bar of soap\n洗发水瓶|shampoo bottle\n护肤品瓶|skincare bottle\n香水瓶|perfume bottle\n化妆刷|makeup brush\n梳子|comb\n木质梳|wooden comb\n首饰盒|jewelry box\n八音盒|music box\n小夜灯|night light\n风铃|wind chime\n装饰挂画|wall art canvas\n盆栽绿植|potted plant\n多肉盆栽|succulent pot\n干花花束|dried flower bouquet\n",
   "sports_outdoor": "\n足球|soccer ball\n篮球|basketball\n排球|volleyball\n橄榄球|rugby ball\n棒球|baseball\n棒球手套|baseball glove\n网球|tennis ball\n网球拍|tennis racket\n羽毛球|badminton shuttlecock\n羽毛球拍|badminton racket\n乒乓球|table tennis ball\n乒乓球拍|table tennis paddle\n高尔夫球杆|golf club\n高尔夫球|golf ball\n保龄球|bowling ball\n台球|billiard ball\n台球杆|billiard cue\n飞盘|frisbee\n呼啦圈|hula hoop\n跳绳|jump rope\n哑铃|dumbbell\n杠铃|barbell\n壶铃|kettlebell\n瑜伽垫|yoga mat\n瑜伽砖|yoga block\n泡沫轴|foam roller\n健身球|exercise ball\n拳击手套|boxing gloves\n沙袋|punching bag\n运动头盔|sports helmet\n护膝|knee pads\n泳镜|swimming goggles\n泳帽|swim cap\n游泳圈|swim ring\n救生衣|life vest\n潜水镜|diving mask\n脚蹼|swim fins\n冲浪板|surfboard\n滑雪板|snowboard\n双板滑雪板|skis\n滑雪杖|ski poles\n冰刀鞋|ice skates\n攀岩鞋|climbing shoes\n登山杖|trekking poles\n登山包|hiking backpack\n双肩背包|backpack\n运动水壶|sports bottle\n帐篷|tent\n露营灯|camping lantern\n睡袋|sleeping bag\n折叠椅|folding camping chair\n野餐篮|picnic basket\n野餐垫|picnic blanket\n保温箱|cooler box\n烧烤炉|barbecue grill\n取火工具包|fire starter kit\n指南针|compass\n望远镜|binoculars\n折叠地图|folded map\n头灯|headlamp\n手电筒|flashlight\n多功能刀|multi-tool knife\n攀岩绳|climbing rope\n登山扣|carabiner\n安全绳|safety harness\n折叠水桶|collapsible bucket\n鱼竿|fishing rod\n渔轮|fishing reel\n渔网|fishing net\n鱼篓|fishing creel\n浮标|fishing float\n风筝|kite\n蹦床|trampoline\n平衡车|balance bike\n独轮车|unicycle\n冰壶|curling stone\n冰球|hockey puck\n冰球杆|hockey stick\n击剑面罩|fencing mask\n射箭靶|archery target\n反曲弓|recurve bow\n箭筒|quiver\n马鞍|horse saddle\n骑行头盔|cycling helmet\n骑行手套|cycling gloves\n自行车打气筒|bike pump\n运动手表|sports watch\n秒表|stopwatch\n哨子|whistle\n奖牌|medal\n奖杯|trophy\n记分牌|scoreboard\n篮球架|basketball hoop\n足球门|soccer goal\n网球网|tennis net\n羽毛球网|badminton net\n沙滩球|beach ball\n飞镖盘|dartboard\n跳箱|plyo box\n护腕|wrist wraps\n",
   "space_tech": "\n宇航员头盔|astronaut helmet\n宇航服|spacesuit\n太空舱|capsule cabin\n空间站|space station\n卫星模型|model satellite\n火星车|Mars rover\n太阳能板|solar panel\n天文望远镜|astronomical telescope\n天文台|observatory dome\n星球仪|planet globe\n地球仪|world globe\n月球模型|moon model\n土星模型|Saturn model planet\n木星模型|Jupiter model planet\n行星模型套装|planet model set\n星座盘|star chart\n星系模型|spiral galaxy model\n流星挂饰|shooting star ornament\n陨石碎片|meteorite fragment\n黑洞模型|black hole model\n星云装饰画|nebula artwork\n银河模型|Milky Way model\n彗星模型|comet model\n星尘瓶|stardust jar\n小行星模型|asteroid model\n太空手套|space gloves\n太空靴|space boots\n氧气罐|oxygen tank\n任务控制台|mission control panel\n太空电脑|space computer terminal\n卫星天线|satellite dish antenna\n雷达天线|radar dish\n空间探测器|space probe\n机械臂|robotic arm\n机器人|robot\n小机器人|mini robot\n机器狗|robot dog\n机械宠物|robotic pet\n电路板|circuit board\n芯片|microchip\n硬盘|hard drive\n键盘|keyboard\n电脑鼠标|computer mouse\n显示器|computer monitor\n笔记本电脑|laptop computer\n游戏手柄|game controller\n头戴耳机|headphones\n音箱|speaker\n相机|camera\n老式相机|vintage camera\n摄像机|camcorder\n收音机|radio\n复古电视|retro television\n遥控器|remote control\n智能手表|smart watch\n智能手机|smartphone\n平板电脑|tablet computer\n充电宝|power bank\n数据线|USB cable\n充电器|charger plug\n电池|battery\n灯泡|light bulb\n机械齿轮|gear mechanism\n螺丝与螺母|bolt and nut\n扳手|wrench\n螺丝刀|screwdriver\n电钻|power drill\n焊枪|welding torch\n3D 打印机|3D printer\n显微镜|microscope\n试管|test tube\n烧瓶|laboratory flask\n量筒|measuring cylinder\n显微镜切片|microscope slide\n培养皿|petri dish\n实验台|science lab bench\n机械钟|mechanical clock\n手摇发电机|hand-crank generator\n风力发电机|wind turbine model\n太阳能小车|solar toy car\n马蹄形磁铁|horseshoe magnet\n电流表|analog meter\n示波器|oscilloscope\n计算器|calculator\n打字机|typewriter\n软盘|floppy disk\n复古游戏机|retro game console\n街机|arcade cabinet\n火箭模型|model rocket\n飞机模型|model airplane\n宇航员摆件|astronaut figurine\n星球灯|planet lamp\n月球灯|moon lamp\n星空投影灯|star projector\n星座吊饰|constellation mobile\n太空贴纸|space stickers\n宇航员背包|astronaut backpack\n全息投影仪|hologram projector\n太空食品包|space food pack\n星座图册|star atlas\n",
-  "desserts": "\n草莓蛋糕|strawberry cake\n巧克力蛋糕|chocolate cake\n奶油蛋糕|cream cake\n芝士蛋糕|cheesecake\n提拉米苏|tiramisu\n慕斯蛋糕|mousse cake\n纸杯蛋糕|cupcake\n甜甜圈|donut\n马卡龙|macaron\n奶油泡芙|cream puff\n蛋挞|egg tart\n布丁|pudding\n焦糖布丁|caramel pudding\n果冻杯|jelly cup\n冰淇淋杯|ice cream cup\n冰淇淋甜筒|ice cream cone\n冰棒|popsicle\n刨冰|shaved ice bowl\n华夫饼|waffle\n松饼塔|pancake stack\n可丽饼|crepe\n舒芙蕾|souffle\n拿破仑酥|napoleon pastry\n可颂|croissant\n丹麦面包|Danish pastry\n吐司|toast slices\n贝果|bagel\n肉桂卷|cinnamon roll\n曲奇饼干|cookie\n巧克力曲奇|chocolate chip cookie\n威化饼干|wafer cookie\n夹心饼干|sandwich cookie\n蛋卷|egg roll biscuit\n麻薯|mochi\n大福|daifuku\n铜锣烧|dorayaki\n糯米糍|glutinous rice ball\n绿豆糕|mung bean cake\n月饼|mooncake\n蛋黄酥|salted egg pastry\n红豆饼|red bean pastry\n泡芙塔|croquembouche\n巧克力棒|chocolate bar\n巧克力松露球|chocolate truffle\n巧克力礼盒|chocolate gift box\n棉花糖|marshmallow\n棒棒糖|lollipop\n软糖|gummy candy\n水果糖|fruit candy\n牛轧糖|nougat candy\n太妃糖|toffee\n焦糖苹果|candy apple\n糖霜饼干|iced cookie\n草莓塔|strawberry tart\n蓝莓塔|blueberry tart\n柠檬塔|lemon tart\n水果挞|fruit tart\n苹果派|apple pie\n樱桃派|cherry pie\n南瓜派|pumpkin pie\n千层蛋糕|layer cake\n瑞士卷|swiss roll\n树桩蛋糕|log cake\n生日蛋糕|birthday cake\n婚礼蛋糕|wedding cake\n彩虹蛋糕|rainbow cake\n心形蛋糕|heart-shaped cake\n迷你蛋糕|mini cake\n咖啡|coffee cup\n拿铁|latte cup\n卡布奇诺|cappuccino\n摩卡|mocha cup\n热巧克力|hot chocolate\n奶茶|bubble tea\n珍珠奶茶|pearl milk tea\n水果茶|fruit tea glass\n柠檬水|lemonade glass\n苏打水|soda glass\n奶昔|milkshake\n沙冰|smoothie\n果汁|juice glass\n椰子水|coconut drink\n冰淇淋苏打|ice cream soda\n红茶|black tea cup\n绿茶|green tea cup\n花草茶|herbal tea cup\n抹茶拿铁|matcha latte\n茶叶罐|tea tin\n咖啡豆袋|coffee bean bag\n咖啡杯碟|coffee cup and saucer\n甜品架|dessert stand\n蛋糕架|cake stand\n蛋糕切片|cake slice\n面包篮|bread basket\n糖罐|sugar bowl\n奶油罐|cream jar\n冰淇淋球|ice cream scoop dish\n甜品礼盒|dessert gift box\n焦糖爆米花|caramel popcorn\n爆米花桶|popcorn bucket\n"
+  "desserts": "\n草莓蛋糕|strawberry cake\n巧克力蛋糕|chocolate cake\n奶油蛋糕|cream cake\n芝士蛋糕|cheesecake\n提拉米苏|tiramisu\n慕斯蛋糕|mousse cake\n纸杯蛋糕|cupcake\n甜甜圈|donut\n马卡龙|macaron\n奶油泡芙|cream puff\n蛋挞|egg tart\n布丁|pudding\n焦糖布丁|caramel pudding\n果冻杯|jelly cup\n冰淇淋杯|ice cream cup\n冰淇淋甜筒|ice cream cone\n冰棒|popsicle\n刨冰|shaved ice bowl\n华夫饼|waffle\n松饼塔|pancake stack\n可丽饼|crepe\n舒芙蕾|souffle\n拿破仑酥|napoleon pastry\n可颂|croissant\n丹麦面包|Danish pastry\n吐司|toast slices\n贝果|bagel\n肉桂卷|cinnamon roll\n曲奇饼干|cookie\n巧克力曲奇|chocolate chip cookie\n威化饼干|wafer cookie\n夹心饼干|sandwich cookie\n蛋卷|egg roll biscuit\n麻薯|mochi\n大福|daifuku\n铜锣烧|dorayaki\n糯米糍|glutinous rice ball\n绿豆糕|mung bean cake\n月饼|mooncake\n蛋黄酥|salted egg pastry\n红豆饼|red bean pastry\n泡芙塔|croquembouche\n巧克力棒|chocolate bar\n巧克力松露球|chocolate truffle\n巧克力礼盒|chocolate gift box\n棉花糖|marshmallow\n棒棒糖|lollipop\n软糖|gummy candy\n水果糖|fruit candy\n牛轧糖|nougat candy\n太妃糖|toffee\n焦糖苹果|candy apple\n糖霜饼干|iced cookie\n草莓塔|strawberry tart\n蓝莓塔|blueberry tart\n柠檬塔|lemon tart\n水果挞|fruit tart\n苹果派|apple pie\n樱桃派|cherry pie\n南瓜派|pumpkin pie\n千层蛋糕|layer cake\n瑞士卷|swiss roll\n树桩蛋糕|log cake\n生日蛋糕|birthday cake\n婚礼蛋糕|wedding cake\n彩虹蛋糕|rainbow cake\n心形蛋糕|heart-shaped cake\n迷你蛋糕|mini cake\n咖啡|coffee cup\n拿铁|latte cup\n卡布奇诺|cappuccino\n摩卡|mocha cup\n热巧克力|hot chocolate\n奶茶|bubble tea\n珍珠奶茶|pearl milk tea\n水果茶|fruit tea glass\n柠檬水|lemonade glass\n苏打水|soda glass\n奶昔|milkshake\n沙冰|smoothie\n果汁|juice glass\n椰子水|coconut drink\n冰淇淋苏打|ice cream soda\n红茶|black tea cup\n绿茶|green tea cup\n花草茶|herbal tea cup\n抹茶拿铁|matcha latte\n茶叶罐|tea tin\n咖啡豆袋|coffee bean bag\n咖啡杯碟|coffee cup and saucer\n甜品架|dessert stand\n蛋糕架|cake stand\n蛋糕切片|cake slice\n面包篮|bread basket\n糖罐|sugar bowl\n奶油罐|cream jar\n冰淇淋球|ice cream scoop dish\n甜品礼盒|dessert gift box\n焦糖爆米花|caramel popcorn\n爆米花桶|popcorn bucket\n",
+  "funny_animals": "打哈欠的树懒|yawning sloth\n大笑的熊猫|panda laughing out loud\n眯眼狂笑的柴犬|shiba inu squinting in laughter\n吐舌头的柯基|corgi sticking its tongue out\n一脸懵的水獭|bewildered otter\n假装严肃的橘猫|orange cat pretending to be serious\n偷吃蜂蜜的棕熊|brown bear caught eating honey\n睡眼惺忪的考拉|sleepy koala with half-closed eyes\n咧嘴傻笑的河马|hippo with a goofy grin\n喷水的小象|baby elephant spraying water\n打喷嚏的兔子|rabbit caught mid-sneeze\n歪头疑惑的金毛|golden retriever tilting its head in confusion\n笑出眼泪的狐狸|fox laughing until it cries\n张大嘴的鲸头鹳|shoebill with its beak wide open\n偷瞄的猫咪|cat peeking sideways\n摊成饼的猫|cat flopped flat like a pancake\n四脚朝天的仓鼠|hamster lying on its back\n抱着零食的松鼠|squirrel hugging a snack\n拼命摇头的小狗|puppy shaking its head energetically\n打嗝的小猪|piglet with a hiccup\n踮脚的企鹅|penguin standing on tiptoe\n眨单眼的海豹|seal winking\n得意的山羊|smug goat\n犯困的考拉|drowsy koala\n笑翻的浣熊|raccoon rolling over in laughter\n目瞪口呆的羊驼|alpaca staring wide-eyed\n撅嘴的羊驼|alpaca pouting\n傻乐的柴犬崽|puppy shiba grinning sillily\n贴窗的猫|cat pressed against a window\n打滚的小狗|puppy rolling on its back\n被吓一跳的猫|startled cat with an arched back\n挑眉的猫|cat raising one eyebrow\n掐腰的仓鼠|hamster with paws on its hips\n翻白眼的柴犬|shiba rolling its eyes\n鼓鼓的河豚|pufferfish puffed up\n吐泡泡的章鱼|octopus blowing bubbles\n抱头的猴子|monkey holding its head\n摊手的猴子|monkey shrugging\n捂脸的猴子|monkey covering its face\n比心的兔子|rabbit making a heart shape with its paws\n偷笑的猫|cat giggling quietly\n张大嘴的河马宝宝|baby hippo with its mouth wide open\n打鼾的小猪|snoring piglet\n伸懒腰的猫|cat stretching luxuriously\n站不稳的小鹿|wobbly fawn\n摔跤的熊猫|panda tumbling over\n抱腿的考拉|koala hugging its knees\n装死的负鼠|opossum playing dead\n发愣的企鹅|penguin with a stunned look\n傻笑的羊驼宝宝|baby alpaca with a silly smile\n舔鼻子的牛|cow licking its nose\n嚼草的绵羊|sheep chewing contentedly\n眨眼的猫头鹰|owl blinking\n挺胸的鹦鹉|parrot puffing its chest\n拍翅膀的鸭子|duck flapping its wings\n单脚站立的火烈鸟|flamingo standing on one leg\n歪嘴的鳄鱼|crocodile with a crooked grin\n眯眼的蜥蜴|lizard squinting\n鼓腮的青蛙|frog puffing its cheeks\n望天的乌龟|turtle looking upward\n打转的仓鼠|hamster spinning around\n抱自己的熊猫|panda hugging itself\n得意的狐狸|smug fox\n扭头的猫|cat looking over its shoulder\n趴着的水獭|otter lying on its belly\n仰头的海豹|seal looking up\n笑开花的柯基|corgi beaming with joy\n嚎叫的哈士奇|husky howling with laughter\n装酷的猫|cat acting cool\n卖萌的兔子|rabbit acting cute\n委屈的小狗|puppy with a sulky face\n惊讶的猫|surprised cat\n疑惑的小狗|confused puppy\n打呵欠的狐狸|fox yawning\n皱眉的猴子|monkey frowning comically\n鼓嘴的小鱼|fish puffing its mouth\n摆尾的鲸鱼|whale waving its tail\n挥鳍的海豚|dolphin waving a flipper\n张翅的猫头鹰|owl spreading its wings\n嗅花的兔子|rabbit sniffing a flower\n追尾巴的小狗|puppy chasing its tail\n打鼾的猫|cat snoring\n撑脸的猴子|monkey resting its chin on its paw\n装睡的猫|cat pretending to sleep\n眨眼的水獭|otter winking\n大笑的浣熊宝宝|baby raccoon laughing\n做鬼脸的猴子|monkey making a funny face\n歪头的猫头鹰|owl tilting its head\n发呆的绵羊|sheep standing blankly\n傻笑的猪|pig with a silly grin\n吐舌的哈士奇|husky with its tongue out\n吃惊的仓鼠|startled hamster\n兴奋的兔子|excited rabbit\n撒娇的猫|cat acting spoiled\n摊平的狐狸|fox flopped completely flat\n瞪眼的猫|cat with wide round eyes\n抿嘴的羊驼|alpaca pressing its lips together\n打滚的狐狸|fox rolling around\n蹦跳的小猪|happy pig mid-hop\n打瞌睡的熊猫|dozing panda",
+  "goofy_objects": "压扁的番茄|flattened tomato\n拉长的香蕉|stretched banana\n打结的领结|knotted bow tie\n融化的蜡笔|melting crayon\n歪嘴的马克杯|wonky lopsided mug\n压扁的闹钟|squashed alarm clock\n扭成麻花的吸管|twisted drinking straw\n冒泡的水壶|bubbling kettle\n长胖的甜甜圈|extra-puffy donut\n站不住的铅笔|toppling pencil\n弯掉的叉子|bent fork\n翻倒的花盆|toppled flower pot\n胀气的面包|puffed-up bread loaf\n软塌的沙发|sagging sofa\n歪脖子的台灯|tilted desk lamp\n卷边的书|dog-eared book\n打旋的陀螺|spinning top\n倒置的雨伞|upside-down umbrella\n打结的毛线球|knotted yarn ball\n凹陷的锡罐|dented tin can\n打滑的肥皂|slippery soap bar\n抖动的果冻|wobbling jelly\n膨胀的棉花糖|ballooning marshmallow\n歪倒的蛋糕|leaning layer cake\n打滚的橙子|rolling orange\n拉长的口香糖|stretched chewing gum\n翘起的拖鞋|flipped slipper\n打结的围巾|knotted scarf\n转圈的唱片|spinning vinyl record\n冒泡的爆米花|popping popcorn\n塌陷的布丁|collapsed pudding\n歪戴的礼帽|tilted top hat\n飘起的纸飞机|soaring paper plane\n立不住的鸡蛋|wobbling egg\n摇摆的沙漏|swaying hourglass\n打旋的纸风车|spinning pinwheel\n鼓起的救生圈|inflated swim ring\n漏气的泳池浮圈|deflating pool float\n翻页的日历|calendar mid-flip\n打转的雨伞|spinning umbrella\n压皱的纸杯|crushed paper cup\n拉丝的奶酪|stretchy melted cheese\n鼓包的枕头|overstuffed pillow\n歪斜的积木塔|leaning block tower\n打旋的咖啡杯|spinning coffee cup\n冒泡的汽水瓶|fizzing soda bottle\n吸住硬币的磁铁|magnet holding a coin\n打旋的灯泡|swinging light bulb\n变胖的篮球|overinflated basketball\n冒气的汽水罐|fizzing soda can\n滚动的西瓜|rolling watermelon\n摇摆的不倒翁|wobbling roly-poly toy\n扭成圈的弹簧|coiled chunky spring\n歪倒的书堆|toppling stack of books\n胀开的爆米花桶|overflowing popcorn bucket\n打滑的香蕉皮|banana peel mid-slip\n腾空的纸箱|floating cardboard box\n膨胀的救生衣|puffed life vest\n翻面的煎蛋|flipped fried egg\n打卷的培根|curled bacon strip\n晃动的奶瓶|wobbling milk bottle\n歪头的拖把|tilted mop\n打旋的雨靴|spinning rain boot\n挤扁的牙膏|squeezed toothpaste tube\n歪倒的果汁杯|tipped juice glass\n打结的领带|knotted necktie\n胀气的泳帽|puffed swim cap\n变形的键盘|warped keyboard\n打嗝的保温杯|burbling thermos\n弹起的瓶盖|popping bottle cap\n打旋的餐盘|spinning dinner plate\n歪掉的遮阳帽|slanted sun hat\n冒热气的汤碗|steaming soup bowl\n翻倒的墨水瓶|tipped ink bottle\n弯掉的喇叭|bent horn\n打旋的唱片机|spinning turntable\n歪倒的饼干罐|crooked cookie jar\n打结的围裙|knotted apron\n鼓起的背包|bulging backpack\n滑走的香皂|sliding soap bar\n冒泡的奶茶杯|bubbling bubble-tea cup\n变形的花洒|warped shower head\n歪倒的笔筒|tipping pen cup\n打旋的伞架|spinning umbrella stand\n膨胀的靠垫|puffed cushion\n砰砰的爆米花锅|popping popcorn pan\n打旋的转盘电话|spinning rotary phone\n变形的眼镜框|bent eyeglass frame\n歪掉的积木车|wobbly toy car\n打旋的风扇|spinning desk fan\n挤歪的牙膏管|squished toothpaste tube\n鼓包的水壶|bulging kettle\n翻倒的糖罐|tipped sugar jar\n打旋的咖啡磨|spinning coffee grinder\n变形的水桶|dented bucket\n歪斜的纸杯塔|leaning cup tower\n打旋的留声机|spinning gramophone\n膨胀的坐垫|inflated seat cushion\n打滑的滑板|sliding skateboard\n歪倒的花瓶|leaning vase",
+  "novelty": "仙人掌台灯|cactus desk lamp\n云朵加湿器|cloud humidifier\n鲸鱼书架|whale bookshelf\n蘑菇音箱|mushroom speaker\n火箭邮筒|rocket mailbox\n冰淇淋路灯|ice-cream street lamp\n沙发船|sofa boat\n蘑菇雨伞|mushroom umbrella\n书本飞船|book airship\n蜗牛壳小屋|snail-shell cottage\n鲸鱼热气球|whale hot-air balloon\n月亮秋千|moon swing\n星星风铃|star wind chime\n贝壳收音机|seashell radio\n云朵棉花糖机|cloud cotton-candy maker\n望远镜台灯|telescope lamp\n星球单人沙发|planet armchair\n折纸台灯|origami lamp\n铅笔小屋|pencil house\n甜甜圈游泳圈|donut swim ring\n猫咪收音机|cat-eared radio\n树叶雨伞|leaf umbrella\n树枝衣架|branch coat rack\n石头音箱|stone speaker\n水滴吊灯|water-drop pendant lamp\n蛋壳花盆|eggshell planter\n树桩茶几|tree-stump coffee table\n鸟巢吊椅|nest hanging chair\n落叶拖鞋|leaf slippers\n松果夜灯|pinecone night light\n云朵浴缸|cloud bathtub\n彩虹滑梯|rainbow slide\n月亮床头灯|moon bedside lamp\n星星地毯|star rug\n雪人冰箱|snowman fridge\n糖果存钱罐|candy-shaped piggy bank\n蘑菇收纳凳|mushroom storage stool\n蜂巢置物架|honeycomb shelf\n花瓣果盘|petal fruit bowl\n树枝书架|branch bookshelf\n星球仪台灯|globe lamp\n潜水艇闹钟|submarine alarm clock\n风车衣架|pinwheel coat rack\n热气球收纳篮|hot-air-balloon basket\n书本收纳盒|book-shaped storage box\n唱片茶几|vinyl-record coffee table\n相机存钱罐|camera piggy bank\n鲸鱼音箱|whale speaker\n云朵收纳篮|cloud storage basket\n月亮挂钟|moon wall clock\n星球吊灯|planet pendant light\n冰淇淋台灯|ice-cream lamp\n糖果衣帽架|candy coat rack\n饼干托盘|cookie tray\n面包沙发|bread sofa\n奶酪书架|cheese bookshelf\n咖啡杯台灯|coffee-cup lamp\n茶壶音箱|teapot speaker\n果冻台灯|jelly lamp\n泡泡椅|bubble chair\n气球吊灯|balloon pendant light\n风铃门帘|wind-chime curtain\n折扇屏风|folding-fan screen\n纸鹤吊灯|paper-crane pendant light\n灯笼书架|lantern bookshelf\n雨滴风铃|raindrop wind chime\n冰块台灯|ice-cube lamp\n雪球音箱|snow-globe speaker\n极光投影灯|aurora projector lamp\n星轨地毯|star-trail rug\n云梯书架|cloud-ladder shelf\n蘑菇台灯|mushroom lamp\n苔藓地毯|moss rug\n石阶书架|stone-step shelf\n竹节笔筒|bamboo pen holder\n木纹音箱|wood-grain speaker\n鹅卵石坐垫|pebble cushion\n海星抱枕|starfish pillow\n贝壳台灯|seashell lamp\n珊瑚衣架|coral coat rack\n水母吊灯|jellyfish pendant light\n海葵收纳篮|anemone basket\n鲸尾挂钩|whale-tail hook\n帆船书架|sailboat bookshelf\n灯塔台灯|lighthouse lamp\n船锚门挡|anchor doorstop\n罗盘挂钟|compass wall clock\n望远镜书架|telescope bookshelf\n太空舱猫窝|space-capsule cat bed\n陨石茶几|meteorite coffee table\n星云台灯|nebula lamp\n月球收纳罐|moon storage jar\n卫星音箱|satellite speaker\n飞碟果盘|flying-saucer fruit bowl\n火箭书架|rocket bookshelf\n太空舱座椅|space-capsule chair\n宇航员存钱罐|astronaut piggy bank\n星图地毯|star-map rug\n银河挂钟|galaxy wall clock\n极光窗帘|aurora curtain",
+  "surreal": "漂浮的茶杯岛|floating teacup island\n长翅膀的钢琴|winged grand piano\n鲸鱼形状的云|whale-shaped cloud\n倒挂的小屋|upside-down cottage\n蘑菇星球|mushroom planet\n会飞的鲸鱼|flying whale\n月亮上的灯塔|lighthouse on the moon\n书页做的鸟|bird made of book pages\n云朵大象|cloud elephant\n星星瀑布|star waterfall\n彩虹桥小屋|rainbow-bridge cottage\n漂浮的树屋|floating treehouse\n沙漠里的鲸鱼|whale in the desert\n森林里的飞船|spaceship in the forest\n天空中的鱼群|school of fish in the sky\n茶壶小屋|teapot cottage\n蘑菇热气球|mushroom hot-air balloon\n月亮船|moon boat\n星球沙漏|planet hourglass\n梦境旋转木马|dream carousel\n云上城堡|castle above the clouds\n漂浮的书本|floating books\n星尘狐狸|stardust fox\n银河鲸鱼|galaxy whale\n极光森林|aurora forest\n水晶洞穴|crystal cavern\n云朵绵羊|cloud sheep\n彩虹蜗牛|rainbow snail\n发光蘑菇森林|glowing mushroom forest\n漂浮的灯塔|floating lighthouse\n天空之镜|sky mirror\n星球花园|planet garden\n月亮秋千屋|moon-swing cottage\n云海列车|train above the clouds\n糖果星球|candy planet\n巧克力山脉|chocolate mountains\n棉花糖云海|marshmallow clouds\n果冻海洋|jelly ocean\n气泡城堡|bubble castle\n飞舞的灯笼|dancing lanterns\n星辰之树|tree of stars\n银河旋涡|galaxy swirl\n漂浮的钢琴岛|floating piano island\n梦境之门|door of dreams\n时间沙漏塔|hourglass tower\n天空鲸鱼群|sky whales\n月亮兔子|moon rabbit\n太阳狮子|sun lion\n星星海龟|star turtle\n云朵鲸鱼宝宝|baby cloud whale\n极光鹿|aurora deer\n水晶鹿|crystal deer\n梦境飞马|dream pegasus\n银河蝴蝶|galaxy butterfly\n星尘水母|stardust jellyfish\n漂浮的城堡花园|floating castle garden\n云上天梯|stairway to the clouds\n月亮港口|moon harbor\n星球图书馆|planet library\n星际邮局|interstellar post office\n太空花园|space garden\n陨石温泉|meteorite hot spring\n极光瀑布|aurora waterfall\n星光沙漠|starlight desert\n雪原灯塔|snowfield lighthouse\n冰晶城堡|ice-crystal castle\n雾中森林|forest in the mist\n云端牧场|cloud ranch\n天空水族馆|sky aquarium\n漂浮的花园岛|floating garden island\n月亮邮筒|moon mailbox\n星河列车|star-river train\n时间之树|tree of time\n梦境鲸鱼|dream whale\n幻想城堡|fantasy castle\n星尘城堡|stardust castle\n云端秋千|cloud swing\n银河灯塔|galaxy lighthouse\n星空帐篷|starry tent\n云朵音乐厅|cloud concert hall\n月亮温室|moon greenhouse\n星球风车|planet windmill\n星轨钟塔|star-trail clock tower\n极光风车|aurora windmill\n漂浮的咖啡馆|floating cafe\n云端面包店|bakery above the clouds\n星河小舟|boat on a star river\n月光瀑布|moonlight waterfall\n梦境树屋|dream treehouse\n星星喷泉|star fountain\n月亮花田|moon flower field\n漂浮的钟楼|floating clock tower\n星际灯塔|interstellar lighthouse\n银河拱门|galaxy arch\n星空图书馆|starry library\n云海灯塔|cloud-sea lighthouse\n梦幻星球|dreamy planet\n月光码头|moonlight pier\n星际花园|interstellar garden\n星云城堡|nebula castle"
  },
  "profile_sets": {
   "pets": [
@@ -1067,6 +1099,206 @@
     "细腻纹理款",
     "with crisp material texture and carefully rendered surface detail"
    ]
+  ],
+  "funny_animals": [
+   [
+    "开心大笑款",
+    "with a cheerful open-mouth grin and bright sparkling eyes"
+   ],
+   [
+    "睡眼惺忪款",
+    "with a sleepy half-closed eye and a lolling tongue"
+   ],
+   [
+    "惊讶瞪眼款",
+    "with a surprised wide-eyed expression and raised brows"
+   ],
+   [
+    "得意挑眉款",
+    "with a smug sideways smirk and one lifted paw"
+   ],
+   [
+    "傻乐露齿款",
+    "with a goofy toothy smile and squinting eyes"
+   ],
+   [
+    "仰头大笑款",
+    "mid-laugh with its head thrown back"
+   ],
+   [
+    "歪头疑惑款",
+    "with a puzzled head tilt and one ear flopped over"
+   ],
+   [
+    "好奇圆眼款",
+    "with round curious eyes and a tiny open mouth"
+   ],
+   [
+    "满足眯眼款",
+    "with a contented closed-eye smile"
+   ],
+   [
+    "鼓腮撅嘴款",
+    "with an exaggerated pout and puffed cheeks"
+   ],
+   [
+    "夸张惊讶款",
+    "with a dramatic gasp and its mouth wide open"
+   ],
+   [
+    "眨眼吐舌款",
+    "with a cheeky wink and tongue poking out"
+   ]
+  ],
+  "goofy_objects": [
+   [
+    "压扁歪斜款",
+    "with a comically squashed, lopsided silhouette"
+   ],
+   [
+    "拉长比例款",
+    "stretched slightly taller than its natural proportions"
+   ],
+   [
+    "过度充气款",
+    "puffed up as if over-inflated with air"
+   ],
+   [
+    "俏皮倾斜款",
+    "tilted at a playful angle as if about to topple"
+   ],
+   [
+    "单侧凹陷款",
+    "with one side comically dented inward"
+   ],
+   [
+    "果冻晃动款",
+    "wobbling mid-motion with soft jelly-like deformation"
+   ],
+   [
+    "圆胖夸张款",
+    "with an exaggeratedly round, pudgy form"
+   ],
+   [
+    "顶部压平款",
+    "slightly flattened as if pressed from above"
+   ],
+   [
+    "慵懒倚靠款",
+    "leaning lazily to one side"
+   ],
+   [
+    "弹跳腾空款",
+    "with a springy bounce captured mid-hop"
+   ],
+   [
+    "圆润软边款",
+    "with softened rounded edges and a cheeky tilt"
+   ],
+   [
+    "哈哈镜变形款",
+    "distorted as if reflected in a funhouse mirror"
+   ]
+  ],
+  "novelty": [
+   [
+    "哑光马卡龙款",
+    "in a clean matte pastel finish"
+   ],
+   [
+    "亮釉陶瓷款",
+    "with a glossy ceramic glaze and soft highlights"
+   ],
+   [
+    "原木织物款",
+    "in warm natural wood and woven fabric"
+   ],
+   [
+    "拉丝金属款",
+    "with brushed metal accents and soft plastic parts"
+   ],
+   [
+    "毛毡缝线款",
+    "in plush felt with stitched details"
+   ],
+   [
+    "半透明树脂款",
+    "with translucent resin and a gentle inner glow"
+   ],
+   [
+    "圆角哑光塑料款",
+    "in smooth matte plastic with rounded edges"
+   ],
+   [
+    "软木亚麻款",
+    "with cork and linen textures"
+   ],
+   [
+    "珐琅撞色款",
+    "in glossy enamel with crisp colour blocks"
+   ],
+   [
+    "亲肤硅胶款",
+    "with a soft-touch silicone finish"
+   ],
+   [
+    "手绘陶瓷款",
+    "in hand-painted ceramic with visible brush texture"
+   ],
+   [
+    "石材黄铜款",
+    "with polished stone and warm brass details"
+   ]
+  ],
+  "surreal": [
+   [
+    "梦幻昼夜款",
+    "rendered as one cohesive dreamlike scene"
+   ],
+   [
+    "柔和画意款",
+    "with soft painterly light and gentle haze"
+   ],
+   [
+    "暮光发光款",
+    "in luminous twilight colours"
+   ],
+   [
+    "珠光虹彩款",
+    "with iridescent highlights and pearly surfaces"
+   ],
+   [
+    "深蓝夜空款",
+    "in deep night-sky blues with warm accents"
+   ],
+   [
+    "薄雾纵深款",
+    "with misty atmospheric depth"
+   ],
+   [
+    "黎明粉彩款",
+    "in pastel dawn tones"
+   ],
+   [
+    "宝石深色款",
+    "with deep jewel tones and glowing edges"
+   ],
+   [
+    "单色点缀款",
+    "in monochrome dream tones with one accent colour"
+   ],
+   [
+    "体积光款",
+    "with soft volumetric light beams"
+   ],
+   [
+    "暖色渐变款",
+    "in warm sunset gradients across the print"
+   ],
+   [
+    "冷月银辉款",
+    "with cool moonlight and silver highlights"
+   ]
   ]
  },
  "palettes": [
@@ -1379,7 +1611,23 @@
   "a sunlit studio corner with a plain plaster wall and a ceramic vase",
   "a bright modern living room with a linen sofa and a large window",
   "a soft pastel nursery corner with a low wooden shelf",
-  "an airy loft with exposed brick, a wool rug and a paper lamp"
+  "an airy loft with exposed brick, a wool rug and a paper lamp",
+  "a Japandi living room with light oak furniture, a low linen sofa and a rice-paper lamp",
+  "a warm Mediterranean living room with limewashed walls and restrained terracotta accents",
+  "an elegant modern apartment with herringbone wood flooring and soft neutral upholstery",
+  "a quiet coastal living room with pale blue-grey walls and breezy linen curtains",
+  "an earthy wabi-sabi interior with clay plaster walls and a simple stone side table",
+  "a mid-century modern living room with walnut furniture and muted woven upholstery",
+  "a minimalist warm-concrete interior balanced with natural wood and soft textiles",
+  "a boutique hotel suite with an upholstered headboard and crisp neutral bedding",
+  "a sunlit bay-window sitting area with a built-in bench and folded cotton throw",
+  "a cosy fireplace sitting room with a neutral wool rug and gentle ambient light",
+  "an autumn living room with warm amber daylight and restrained natural wood accents",
+  "a spring garden room with sheer curtains and a few broad-leafed potted plants",
+  "a bright summer sunroom with pale timber, white linen and soft reflected daylight",
+  "a tidy compact city apartment with light shelving and a comfortable neutral sofa",
+  "a relaxed family living room with a plain textured rug and a low wooden coffee table",
+  "a serene neutral bedroom with layered cotton bedding and a softly lit bedside table"
  ],
  "woman_profiles": [
   {
