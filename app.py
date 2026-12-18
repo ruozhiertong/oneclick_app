@@ -342,7 +342,7 @@ def cmd_gui(args):
 
     if args.config:
         config_path = Path(args.config)
-        gui.run(load_config(config_path), config_path)
+        gui.run(config_path)
     else:
         # 让 gui 按 冻结(PyInstaller)/开发 自动解析默认配置路径。
         gui.run()

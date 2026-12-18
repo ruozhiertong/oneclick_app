@@ -101,7 +101,7 @@ class _Api:
         return webui.open_output_dir(self._output_root())
 
 
-def run(config=None, config_path=None):
+def run(config_path=None):
     """启动内嵌 HTTP 服务 + 原生窗口，返回进程退出码。
 
     config 由调用方加载（见 app.py）；直接运行本文件时由 main() 加载。
@@ -121,14 +121,19 @@ def run(config=None, config_path=None):
 
     import webui
 
-    # 配置固定在 ~/.oneclick_app/config.json；首次使用从 bundle 复制初始配置。
-    if config is None:
-        from app import load_config
-        config_path = Path(config_path) if config_path else default_config_path()
-        _seed_config(config_path)
-        config = load_config(config_path)
+    # 配置优先级：显式路径 > 同目录 config.json > ~/.oneclick_app/config.json。
+    # 同目录指程序所在目录（开发时是脚本目录，打包后是 app 所在目录），
+    # 便于把配置跟随 app 一起分发；都不存在时回落到用户主目录并写入初始配置。
+    from app import load_config
+    if config_path:
+        config_path = Path(config_path)
+    else:
+        local_config = APP_DIR / "config.json"
+        config_path = local_config if local_config.is_file() else default_config_path()
+    _seed_config(config_path) # 首次使用从 bundle 复制初始配置
+    config = load_config(config_path)
+
     config = dict(config)
-    config_path = Path(config_path) if config_path else default_config_path()
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     APP_DIR.mkdir(parents=True, exist_ok=True)
     config.setdefault("output_root", str(APP_DIR / "output"))
