@@ -52,6 +52,17 @@ LEGACY_VERSIONS = _DATA["legacy_versions"]
 
 AMBIENCES = _DATA["ambiences"]
 WOMAN_PROFILES = _DATA["woman_profiles"]
+# Styles shared by every group: exaggerated / comedic / bold-colour variants.
+# Projects overriding theme_data.json may omit this key.
+PLAYFUL_PROFILES = _DATA.get("playful_profiles") or []
+# Palette and surface styles that work fine under the normal strict locks.
+EXTRA_PROFILES = _DATA.get("extra_profiles") or []
+
+
+def profiles_for(group_key):
+    """分组自带风格 + 全局搞怪风格 + 全局质感风格。"""
+    return (list(PROFILE_SETS.get(group_key) or [])
+            + list(PLAYFUL_PROFILES) + list(EXTRA_PROFILES))
 
 
 def _parse_bank(raw):
@@ -85,14 +96,17 @@ def build_theme(group_key, base_index, recipe_index, seed=0, outline_indices=Non
         raise ValueError("未知主题分组: %s" % group_key)
 
     pairs = subject_pairs(group_key)
-    profiles = PROFILE_SETS.get(group_key) or []
+    profiles = profiles_for(group_key)
     if not pairs or not profiles:
         raise ValueError("主题分组缺少素材: %s" % group_key)
 
     profile_index = int(base_index) % len(profiles)
     subject_index = int(base_index) // len(profiles) % len(pairs)
     label_zh, subject_en = pairs[subject_index]
-    profile_zh, profile_text = profiles[profile_index]
+    profile = profiles[profile_index]
+    profile_zh, profile_text = profile[0], profile[1]
+    playful = bool(group.get("playful")) or (
+        len(profile) > 2 and str(profile[2]) == "playful")
 
     subject = "a single recognizable %s, %s. %s %s" % (
         subject_en, profile_text, group.get("safety", ""), SAFE_SUBJECT_RULE
@@ -116,6 +130,7 @@ def build_theme(group_key, base_index, recipe_index, seed=0, outline_indices=Non
         "group_key": group_key,
         "group_label": group.get("label", ""),
         "kind": group.get("kind", "animal"),
+        "playful": playful,
         "variety_group": group.get("kind", "") if group.get("kind") in ("object_shape", "seasonal") else "",
         "subject": "%s %s" % (subject, recipe),
         "pose": composition,
@@ -164,7 +179,7 @@ def random_theme(group_key=None, seed=None):
     if not group_key:
         group_key = rng.choice([g["key"] for g in GROUPS])
     pairs = subject_pairs(group_key)
-    profiles = PROFILE_SETS.get(group_key) or []
+    profiles = profiles_for(group_key)
     base_index = rng.randrange(len(pairs) * len(profiles))
     recipe_index = rng.randrange(128)
     return build_theme(group_key, base_index, recipe_index, seed=seed if seed is not None else rng.randrange(1 << 30))

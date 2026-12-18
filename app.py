@@ -360,7 +360,7 @@ def main():
 
     p_run = sub.add_parser("run", help="生成商品图")
     p_run.add_argument("--out", default="./output", help="输出根目录")
-    p_run.add_argument("--group", help="主题分组: pets/fantasy/ocean/festive/nature_cosmos/retro_trend/shaped_objects/fruits_food/flowers_plants/dinosaurs/insects/music_instruments/wildlife/birds/reptiles/vehicles/home_living/sports_outdoor/space_tech/desserts/funny_animals/goofy_objects/novelty/surreal")
+    p_run.add_argument("--group", help="主题分组: pets/fantasy/ocean/festive/nature_cosmos/retro_trend/shaped_objects/fruits_food/flowers_plants/dinosaurs/insects/music_instruments/wildlife/birds/reptiles/vehicles/home_living/sports_outdoor/space_tech/desserts/funny_animals/goofy_objects/novelty/surreal/hype_beasts/meme_toys/desk_memes/viral_gadgets/funny_fusions")
     p_run.add_argument("--groups", type=int, default=1, help="生成几组")
     p_run.add_argument("--count", type=int, default=9, help="每组张数 (7-10)")
     p_run.add_argument("--size-cm", type=int, default=40, help="标注的最长边厘米数")

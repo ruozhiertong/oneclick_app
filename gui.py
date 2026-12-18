@@ -167,7 +167,7 @@ def run(config_path=None):
 
 def main():
     # 允许直接 `python gui.py` 启动；配置路径由 run() 按 冻结/开发 自动解析。
-    return run()
+    return run(APP_DIR / "config.json")
 
 
 if __name__ == "__main__":

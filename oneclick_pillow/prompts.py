@@ -60,6 +60,26 @@ SMOOTH_CONTOUR_RULE = (
     "template. Keep this exact smooth contour in every image of the product group."
 )
 
+# Style locks used when the theme picks one of the global "playful" profiles
+# (exaggerated / comedic / bold-colour). They keep the product photoreal and
+# production-safe while allowing the fun look the normal locks forbid.
+PLAYFUL_ANIMAL_LOCK = (
+    "PLAYFUL PRINT STYLE LOCK: a bold, funny print for a fun home-decor product. Keep the animal's "
+    "species (or both halves of a deliberate animal or food fusion) clearly recognizable, but "
+    "exaggerate it on purpose: extra-large bright expressive eyes, a wide open-mouth grin or laughing "
+    "face, lively comedic body language and a vivid high-saturation colour palette. Crisp thick "
+    "shapes, clean flat printed colour areas and confident contrast, still printed on one closed "
+    "fabric pillow. Never a licensed character, mascot costume, text, logo or watermark."
+)
+
+PLAYFUL_OBJECT_LOCK = (
+    "BOLD PLAYFUL PRINT STYLE LOCK: photoreal printed artwork for a shaped home-decor product with "
+    "deliberately exaggerated, comedic proportions and a vivid, high-saturation colourway. Keep the "
+    "object clearly readable as the real product with believable materials, crisp thick silhouette "
+    "shapes and clean flat printed colour blocks. Big friendly expressions are welcome where the "
+    "subject has a face. No licensed characters, no readable text, no brand marks."
+)
+
 # Cosmetic-only micro variations appended to the standard prompt so that two
 # takes with the same theme never come back pixel-identical. Pose / light /
 # mood phrases are shared; colour and print-style phrases are split by subject
@@ -293,7 +313,12 @@ def standard_prompt(theme, upgrades=None, variation=""):
 
     prompt += " " + outline_description(theme)
 
-    style_lock = style_lock_for_hint(creative_hint) if kind == "animal" else D.FAST_OBJECT_STYLE_LOCK
+    if theme.get("playful"):
+        style_lock = PLAYFUL_ANIMAL_LOCK if kind == "animal" else PLAYFUL_OBJECT_LOCK
+    elif kind == "animal":
+        style_lock = style_lock_for_hint(creative_hint)
+    else:
+        style_lock = D.FAST_OBJECT_STYLE_LOCK
     if creative_hint:
         prompt += (
             " USER CREATIVE DIRECTION for the printed motif and overall look: " + creative_hint

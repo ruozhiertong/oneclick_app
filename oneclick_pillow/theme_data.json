@@ -167,6 +167,42 @@
    "label": "24 天马行空",
    "kind": "object_shape",
    "safety": "Keep the surreal scene as one readable object, without detached floating pieces, text, logos, distressed faces or elements that cannot be sewn into a closed pillow."
+  },
+  {
+   "key": "hype_beasts",
+   "no": 25,
+   "label": "25 网红萌宠",
+   "kind": "animal",
+   "safety": "Keep the animal anatomy recognizable and biologically coherent, with the complete body fused into one broad plush shape; no gore, no costume and no copyrighted character likeness."
+  },
+  {
+   "key": "meme_toys",
+   "no": 26,
+   "label": "26 解压玩具",
+   "kind": "object_shape",
+   "safety": "Keep the novelty toy generic and recognizable as one broad sewn shape, without brand marks, readable text or thin detachable parts."
+  },
+  {
+   "key": "desk_memes",
+   "no": 27,
+   "label": "27 打工人桌面",
+   "kind": "object_shape",
+   "safety": "Keep the desk item realistic and physically plausible as a sewn pillow, without brand marks, readable text, legible screens or sharp thin parts."
+  },
+  {
+   "key": "viral_gadgets",
+   "no": 28,
+   "label": "28 网红小家电",
+   "kind": "object_shape",
+   "safety": "Keep the appliance realistic and recognizable, with no brand marks, no readable display text and no thin cords, blades or handles that would need to be cut out."
+  },
+  {
+   "key": "funny_fusions",
+   "no": 29,
+   "label": "29 搞笑融合动物",
+   "kind": "animal",
+   "playful": true,
+   "safety": "Keep the fusion one coherent creature whose two halves (animal plus animal, or animal plus food) are both clearly readable and fused into a single broad plush silhouette; friendly comedic expression, no gore, no third head, no text, no logos and no copyrighted character likeness."
   }
  ],
  "subject_banks": {
@@ -193,7 +229,13 @@
   "funny_animals": "打哈欠的树懒|yawning sloth\n大笑的熊猫|panda laughing out loud\n眯眼狂笑的柴犬|shiba inu squinting in laughter\n吐舌头的柯基|corgi sticking its tongue out\n一脸懵的水獭|bewildered otter\n假装严肃的橘猫|orange cat pretending to be serious\n偷吃蜂蜜的棕熊|brown bear caught eating honey\n睡眼惺忪的考拉|sleepy koala with half-closed eyes\n咧嘴傻笑的河马|hippo with a goofy grin\n喷水的小象|baby elephant spraying water\n打喷嚏的兔子|rabbit caught mid-sneeze\n歪头疑惑的金毛|golden retriever tilting its head in confusion\n笑出眼泪的狐狸|fox laughing until it cries\n张大嘴的鲸头鹳|shoebill with its beak wide open\n偷瞄的猫咪|cat peeking sideways\n摊成饼的猫|cat flopped flat like a pancake\n四脚朝天的仓鼠|hamster lying on its back\n抱着零食的松鼠|squirrel hugging a snack\n拼命摇头的小狗|puppy shaking its head energetically\n打嗝的小猪|piglet with a hiccup\n踮脚的企鹅|penguin standing on tiptoe\n眨单眼的海豹|seal winking\n得意的山羊|smug goat\n犯困的考拉|drowsy koala\n笑翻的浣熊|raccoon rolling over in laughter\n目瞪口呆的羊驼|alpaca staring wide-eyed\n撅嘴的羊驼|alpaca pouting\n傻乐的柴犬崽|puppy shiba grinning sillily\n贴窗的猫|cat pressed against a window\n打滚的小狗|puppy rolling on its back\n被吓一跳的猫|startled cat with an arched back\n挑眉的猫|cat raising one eyebrow\n掐腰的仓鼠|hamster with paws on its hips\n翻白眼的柴犬|shiba rolling its eyes\n鼓鼓的河豚|pufferfish puffed up\n吐泡泡的章鱼|octopus blowing bubbles\n抱头的猴子|monkey holding its head\n摊手的猴子|monkey shrugging\n捂脸的猴子|monkey covering its face\n比心的兔子|rabbit making a heart shape with its paws\n偷笑的猫|cat giggling quietly\n张大嘴的河马宝宝|baby hippo with its mouth wide open\n打鼾的小猪|snoring piglet\n伸懒腰的猫|cat stretching luxuriously\n站不稳的小鹿|wobbly fawn\n摔跤的熊猫|panda tumbling over\n抱腿的考拉|koala hugging its knees\n装死的负鼠|opossum playing dead\n发愣的企鹅|penguin with a stunned look\n傻笑的羊驼宝宝|baby alpaca with a silly smile\n舔鼻子的牛|cow licking its nose\n嚼草的绵羊|sheep chewing contentedly\n眨眼的猫头鹰|owl blinking\n挺胸的鹦鹉|parrot puffing its chest\n拍翅膀的鸭子|duck flapping its wings\n单脚站立的火烈鸟|flamingo standing on one leg\n歪嘴的鳄鱼|crocodile with a crooked grin\n眯眼的蜥蜴|lizard squinting\n鼓腮的青蛙|frog puffing its cheeks\n望天的乌龟|turtle looking upward\n打转的仓鼠|hamster spinning around\n抱自己的熊猫|panda hugging itself\n得意的狐狸|smug fox\n扭头的猫|cat looking over its shoulder\n趴着的水獭|otter lying on its belly\n仰头的海豹|seal looking up\n笑开花的柯基|corgi beaming with joy\n嚎叫的哈士奇|husky howling with laughter\n装酷的猫|cat acting cool\n卖萌的兔子|rabbit acting cute\n委屈的小狗|puppy with a sulky face\n惊讶的猫|surprised cat\n疑惑的小狗|confused puppy\n打呵欠的狐狸|fox yawning\n皱眉的猴子|monkey frowning comically\n鼓嘴的小鱼|fish puffing its mouth\n摆尾的鲸鱼|whale waving its tail\n挥鳍的海豚|dolphin waving a flipper\n张翅的猫头鹰|owl spreading its wings\n嗅花的兔子|rabbit sniffing a flower\n追尾巴的小狗|puppy chasing its tail\n打鼾的猫|cat snoring\n撑脸的猴子|monkey resting its chin on its paw\n装睡的猫|cat pretending to sleep\n眨眼的水獭|otter winking\n大笑的浣熊宝宝|baby raccoon laughing\n做鬼脸的猴子|monkey making a funny face\n歪头的猫头鹰|owl tilting its head\n发呆的绵羊|sheep standing blankly\n傻笑的猪|pig with a silly grin\n吐舌的哈士奇|husky with its tongue out\n吃惊的仓鼠|startled hamster\n兴奋的兔子|excited rabbit\n撒娇的猫|cat acting spoiled\n摊平的狐狸|fox flopped completely flat\n瞪眼的猫|cat with wide round eyes\n抿嘴的羊驼|alpaca pressing its lips together\n打滚的狐狸|fox rolling around\n蹦跳的小猪|happy pig mid-hop\n打瞌睡的熊猫|dozing panda",
   "goofy_objects": "压扁的番茄|flattened tomato\n拉长的香蕉|stretched banana\n打结的领结|knotted bow tie\n融化的蜡笔|melting crayon\n歪嘴的马克杯|wonky lopsided mug\n压扁的闹钟|squashed alarm clock\n扭成麻花的吸管|twisted drinking straw\n冒泡的水壶|bubbling kettle\n长胖的甜甜圈|extra-puffy donut\n站不住的铅笔|toppling pencil\n弯掉的叉子|bent fork\n翻倒的花盆|toppled flower pot\n胀气的面包|puffed-up bread loaf\n软塌的沙发|sagging sofa\n歪脖子的台灯|tilted desk lamp\n卷边的书|dog-eared book\n打旋的陀螺|spinning top\n倒置的雨伞|upside-down umbrella\n打结的毛线球|knotted yarn ball\n凹陷的锡罐|dented tin can\n打滑的肥皂|slippery soap bar\n抖动的果冻|wobbling jelly\n膨胀的棉花糖|ballooning marshmallow\n歪倒的蛋糕|leaning layer cake\n打滚的橙子|rolling orange\n拉长的口香糖|stretched chewing gum\n翘起的拖鞋|flipped slipper\n打结的围巾|knotted scarf\n转圈的唱片|spinning vinyl record\n冒泡的爆米花|popping popcorn\n塌陷的布丁|collapsed pudding\n歪戴的礼帽|tilted top hat\n飘起的纸飞机|soaring paper plane\n立不住的鸡蛋|wobbling egg\n摇摆的沙漏|swaying hourglass\n打旋的纸风车|spinning pinwheel\n鼓起的救生圈|inflated swim ring\n漏气的泳池浮圈|deflating pool float\n翻页的日历|calendar mid-flip\n打转的雨伞|spinning umbrella\n压皱的纸杯|crushed paper cup\n拉丝的奶酪|stretchy melted cheese\n鼓包的枕头|overstuffed pillow\n歪斜的积木塔|leaning block tower\n打旋的咖啡杯|spinning coffee cup\n冒泡的汽水瓶|fizzing soda bottle\n吸住硬币的磁铁|magnet holding a coin\n打旋的灯泡|swinging light bulb\n变胖的篮球|overinflated basketball\n冒气的汽水罐|fizzing soda can\n滚动的西瓜|rolling watermelon\n摇摆的不倒翁|wobbling roly-poly toy\n扭成圈的弹簧|coiled chunky spring\n歪倒的书堆|toppling stack of books\n胀开的爆米花桶|overflowing popcorn bucket\n打滑的香蕉皮|banana peel mid-slip\n腾空的纸箱|floating cardboard box\n膨胀的救生衣|puffed life vest\n翻面的煎蛋|flipped fried egg\n打卷的培根|curled bacon strip\n晃动的奶瓶|wobbling milk bottle\n歪头的拖把|tilted mop\n打旋的雨靴|spinning rain boot\n挤扁的牙膏|squeezed toothpaste tube\n歪倒的果汁杯|tipped juice glass\n打结的领带|knotted necktie\n胀气的泳帽|puffed swim cap\n变形的键盘|warped keyboard\n打嗝的保温杯|burbling thermos\n弹起的瓶盖|popping bottle cap\n打旋的餐盘|spinning dinner plate\n歪掉的遮阳帽|slanted sun hat\n冒热气的汤碗|steaming soup bowl\n翻倒的墨水瓶|tipped ink bottle\n弯掉的喇叭|bent horn\n打旋的唱片机|spinning turntable\n歪倒的饼干罐|crooked cookie jar\n打结的围裙|knotted apron\n鼓起的背包|bulging backpack\n滑走的香皂|sliding soap bar\n冒泡的奶茶杯|bubbling bubble-tea cup\n变形的花洒|warped shower head\n歪倒的笔筒|tipping pen cup\n打旋的伞架|spinning umbrella stand\n膨胀的靠垫|puffed cushion\n砰砰的爆米花锅|popping popcorn pan\n打旋的转盘电话|spinning rotary phone\n变形的眼镜框|bent eyeglass frame\n歪掉的积木车|wobbly toy car\n打旋的风扇|spinning desk fan\n挤歪的牙膏管|squished toothpaste tube\n鼓包的水壶|bulging kettle\n翻倒的糖罐|tipped sugar jar\n打旋的咖啡磨|spinning coffee grinder\n变形的水桶|dented bucket\n歪斜的纸杯塔|leaning cup tower\n打旋的留声机|spinning gramophone\n膨胀的坐垫|inflated seat cushion\n打滑的滑板|sliding skateboard\n歪倒的花瓶|leaning vase",
   "novelty": "仙人掌台灯|cactus desk lamp\n云朵加湿器|cloud humidifier\n鲸鱼书架|whale bookshelf\n蘑菇音箱|mushroom speaker\n火箭邮筒|rocket mailbox\n冰淇淋路灯|ice-cream street lamp\n沙发船|sofa boat\n蘑菇雨伞|mushroom umbrella\n书本飞船|book airship\n蜗牛壳小屋|snail-shell cottage\n鲸鱼热气球|whale hot-air balloon\n月亮秋千|moon swing\n星星风铃|star wind chime\n贝壳收音机|seashell radio\n云朵棉花糖机|cloud cotton-candy maker\n望远镜台灯|telescope lamp\n星球单人沙发|planet armchair\n折纸台灯|origami lamp\n铅笔小屋|pencil house\n甜甜圈游泳圈|donut swim ring\n猫咪收音机|cat-eared radio\n树叶雨伞|leaf umbrella\n树枝衣架|branch coat rack\n石头音箱|stone speaker\n水滴吊灯|water-drop pendant lamp\n蛋壳花盆|eggshell planter\n树桩茶几|tree-stump coffee table\n鸟巢吊椅|nest hanging chair\n落叶拖鞋|leaf slippers\n松果夜灯|pinecone night light\n云朵浴缸|cloud bathtub\n彩虹滑梯|rainbow slide\n月亮床头灯|moon bedside lamp\n星星地毯|star rug\n雪人冰箱|snowman fridge\n糖果存钱罐|candy-shaped piggy bank\n蘑菇收纳凳|mushroom storage stool\n蜂巢置物架|honeycomb shelf\n花瓣果盘|petal fruit bowl\n树枝书架|branch bookshelf\n星球仪台灯|globe lamp\n潜水艇闹钟|submarine alarm clock\n风车衣架|pinwheel coat rack\n热气球收纳篮|hot-air-balloon basket\n书本收纳盒|book-shaped storage box\n唱片茶几|vinyl-record coffee table\n相机存钱罐|camera piggy bank\n鲸鱼音箱|whale speaker\n云朵收纳篮|cloud storage basket\n月亮挂钟|moon wall clock\n星球吊灯|planet pendant light\n冰淇淋台灯|ice-cream lamp\n糖果衣帽架|candy coat rack\n饼干托盘|cookie tray\n面包沙发|bread sofa\n奶酪书架|cheese bookshelf\n咖啡杯台灯|coffee-cup lamp\n茶壶音箱|teapot speaker\n果冻台灯|jelly lamp\n泡泡椅|bubble chair\n气球吊灯|balloon pendant light\n风铃门帘|wind-chime curtain\n折扇屏风|folding-fan screen\n纸鹤吊灯|paper-crane pendant light\n灯笼书架|lantern bookshelf\n雨滴风铃|raindrop wind chime\n冰块台灯|ice-cube lamp\n雪球音箱|snow-globe speaker\n极光投影灯|aurora projector lamp\n星轨地毯|star-trail rug\n云梯书架|cloud-ladder shelf\n蘑菇台灯|mushroom lamp\n苔藓地毯|moss rug\n石阶书架|stone-step shelf\n竹节笔筒|bamboo pen holder\n木纹音箱|wood-grain speaker\n鹅卵石坐垫|pebble cushion\n海星抱枕|starfish pillow\n贝壳台灯|seashell lamp\n珊瑚衣架|coral coat rack\n水母吊灯|jellyfish pendant light\n海葵收纳篮|anemone basket\n鲸尾挂钩|whale-tail hook\n帆船书架|sailboat bookshelf\n灯塔台灯|lighthouse lamp\n船锚门挡|anchor doorstop\n罗盘挂钟|compass wall clock\n望远镜书架|telescope bookshelf\n太空舱猫窝|space-capsule cat bed\n陨石茶几|meteorite coffee table\n星云台灯|nebula lamp\n月球收纳罐|moon storage jar\n卫星音箱|satellite speaker\n飞碟果盘|flying-saucer fruit bowl\n火箭书架|rocket bookshelf\n太空舱座椅|space-capsule chair\n宇航员存钱罐|astronaut piggy bank\n星图地毯|star-map rug\n银河挂钟|galaxy wall clock\n极光窗帘|aurora curtain",
-  "surreal": "漂浮的茶杯岛|floating teacup island\n长翅膀的钢琴|winged grand piano\n鲸鱼形状的云|whale-shaped cloud\n倒挂的小屋|upside-down cottage\n蘑菇星球|mushroom planet\n会飞的鲸鱼|flying whale\n月亮上的灯塔|lighthouse on the moon\n书页做的鸟|bird made of book pages\n云朵大象|cloud elephant\n星星瀑布|star waterfall\n彩虹桥小屋|rainbow-bridge cottage\n漂浮的树屋|floating treehouse\n沙漠里的鲸鱼|whale in the desert\n森林里的飞船|spaceship in the forest\n天空中的鱼群|school of fish in the sky\n茶壶小屋|teapot cottage\n蘑菇热气球|mushroom hot-air balloon\n月亮船|moon boat\n星球沙漏|planet hourglass\n梦境旋转木马|dream carousel\n云上城堡|castle above the clouds\n漂浮的书本|floating books\n星尘狐狸|stardust fox\n银河鲸鱼|galaxy whale\n极光森林|aurora forest\n水晶洞穴|crystal cavern\n云朵绵羊|cloud sheep\n彩虹蜗牛|rainbow snail\n发光蘑菇森林|glowing mushroom forest\n漂浮的灯塔|floating lighthouse\n天空之镜|sky mirror\n星球花园|planet garden\n月亮秋千屋|moon-swing cottage\n云海列车|train above the clouds\n糖果星球|candy planet\n巧克力山脉|chocolate mountains\n棉花糖云海|marshmallow clouds\n果冻海洋|jelly ocean\n气泡城堡|bubble castle\n飞舞的灯笼|dancing lanterns\n星辰之树|tree of stars\n银河旋涡|galaxy swirl\n漂浮的钢琴岛|floating piano island\n梦境之门|door of dreams\n时间沙漏塔|hourglass tower\n天空鲸鱼群|sky whales\n月亮兔子|moon rabbit\n太阳狮子|sun lion\n星星海龟|star turtle\n云朵鲸鱼宝宝|baby cloud whale\n极光鹿|aurora deer\n水晶鹿|crystal deer\n梦境飞马|dream pegasus\n银河蝴蝶|galaxy butterfly\n星尘水母|stardust jellyfish\n漂浮的城堡花园|floating castle garden\n云上天梯|stairway to the clouds\n月亮港口|moon harbor\n星球图书馆|planet library\n星际邮局|interstellar post office\n太空花园|space garden\n陨石温泉|meteorite hot spring\n极光瀑布|aurora waterfall\n星光沙漠|starlight desert\n雪原灯塔|snowfield lighthouse\n冰晶城堡|ice-crystal castle\n雾中森林|forest in the mist\n云端牧场|cloud ranch\n天空水族馆|sky aquarium\n漂浮的花园岛|floating garden island\n月亮邮筒|moon mailbox\n星河列车|star-river train\n时间之树|tree of time\n梦境鲸鱼|dream whale\n幻想城堡|fantasy castle\n星尘城堡|stardust castle\n云端秋千|cloud swing\n银河灯塔|galaxy lighthouse\n星空帐篷|starry tent\n云朵音乐厅|cloud concert hall\n月亮温室|moon greenhouse\n星球风车|planet windmill\n星轨钟塔|star-trail clock tower\n极光风车|aurora windmill\n漂浮的咖啡馆|floating cafe\n云端面包店|bakery above the clouds\n星河小舟|boat on a star river\n月光瀑布|moonlight waterfall\n梦境树屋|dream treehouse\n星星喷泉|star fountain\n月亮花田|moon flower field\n漂浮的钟楼|floating clock tower\n星际灯塔|interstellar lighthouse\n银河拱门|galaxy arch\n星空图书馆|starry library\n云海灯塔|cloud-sea lighthouse\n梦幻星球|dreamy planet\n月光码头|moonlight pier\n星际花园|interstellar garden\n星云城堡|nebula castle"
+  "surreal": "漂浮的茶杯岛|floating teacup island\n长翅膀的钢琴|winged grand piano\n鲸鱼形状的云|whale-shaped cloud\n倒挂的小屋|upside-down cottage\n蘑菇星球|mushroom planet\n会飞的鲸鱼|flying whale\n月亮上的灯塔|lighthouse on the moon\n书页做的鸟|bird made of book pages\n云朵大象|cloud elephant\n星星瀑布|star waterfall\n彩虹桥小屋|rainbow-bridge cottage\n漂浮的树屋|floating treehouse\n沙漠里的鲸鱼|whale in the desert\n森林里的飞船|spaceship in the forest\n天空中的鱼群|school of fish in the sky\n茶壶小屋|teapot cottage\n蘑菇热气球|mushroom hot-air balloon\n月亮船|moon boat\n星球沙漏|planet hourglass\n梦境旋转木马|dream carousel\n云上城堡|castle above the clouds\n漂浮的书本|floating books\n星尘狐狸|stardust fox\n银河鲸鱼|galaxy whale\n极光森林|aurora forest\n水晶洞穴|crystal cavern\n云朵绵羊|cloud sheep\n彩虹蜗牛|rainbow snail\n发光蘑菇森林|glowing mushroom forest\n漂浮的灯塔|floating lighthouse\n天空之镜|sky mirror\n星球花园|planet garden\n月亮秋千屋|moon-swing cottage\n云海列车|train above the clouds\n糖果星球|candy planet\n巧克力山脉|chocolate mountains\n棉花糖云海|marshmallow clouds\n果冻海洋|jelly ocean\n气泡城堡|bubble castle\n飞舞的灯笼|dancing lanterns\n星辰之树|tree of stars\n银河旋涡|galaxy swirl\n漂浮的钢琴岛|floating piano island\n梦境之门|door of dreams\n时间沙漏塔|hourglass tower\n天空鲸鱼群|sky whales\n月亮兔子|moon rabbit\n太阳狮子|sun lion\n星星海龟|star turtle\n云朵鲸鱼宝宝|baby cloud whale\n极光鹿|aurora deer\n水晶鹿|crystal deer\n梦境飞马|dream pegasus\n银河蝴蝶|galaxy butterfly\n星尘水母|stardust jellyfish\n漂浮的城堡花园|floating castle garden\n云上天梯|stairway to the clouds\n月亮港口|moon harbor\n星球图书馆|planet library\n星际邮局|interstellar post office\n太空花园|space garden\n陨石温泉|meteorite hot spring\n极光瀑布|aurora waterfall\n星光沙漠|starlight desert\n雪原灯塔|snowfield lighthouse\n冰晶城堡|ice-crystal castle\n雾中森林|forest in the mist\n云端牧场|cloud ranch\n天空水族馆|sky aquarium\n漂浮的花园岛|floating garden island\n月亮邮筒|moon mailbox\n星河列车|star-river train\n时间之树|tree of time\n梦境鲸鱼|dream whale\n幻想城堡|fantasy castle\n星尘城堡|stardust castle\n云端秋千|cloud swing\n银河灯塔|galaxy lighthouse\n星空帐篷|starry tent\n云朵音乐厅|cloud concert hall\n月亮温室|moon greenhouse\n星球风车|planet windmill\n星轨钟塔|star-trail clock tower\n极光风车|aurora windmill\n漂浮的咖啡馆|floating cafe\n云端面包店|bakery above the clouds\n星河小舟|boat on a star river\n月光瀑布|moonlight waterfall\n梦境树屋|dream treehouse\n星星喷泉|star fountain\n月亮花田|moon flower field\n漂浮的钟楼|floating clock tower\n星际灯塔|interstellar lighthouse\n银河拱门|galaxy arch\n星空图书馆|starry library\n云海灯塔|cloud-sea lighthouse\n梦幻星球|dreamy planet\n月光码头|moonlight pier\n星际花园|interstellar garden\n星云城堡|nebula castle",
+  "hype_beasts": "\n水豚|capybara\n小水豚|baby capybara\n顶橘子的水豚|capybara balancing a citrus fruit on its head\n泡温泉的水豚|capybara soaking in a hot spring\n柴犬|shiba inu\n打哈欠的柴犬|yawning shiba inu\n微笑柴犬|smiling shiba inu\n橘猫|orange tabby cat\n胖橘猫|chubby orange tabby cat\n柯基|corgi\n短腿柯基|short-legged corgi\n法斗|French bulldog\n巴哥犬|pug\n比格犬|beagle\n金毛寻回犬|golden retriever\n拉布拉多|labrador retriever\n哈士奇|husky\n萨摩耶|samoyed\n博美|pomeranian\n泰迪犬|toy poodle\n马尔济斯|maltese dog\n比熊|bichon frise\n边境牧羊犬|border collie\n大麦町犬|dalmatian\n腊肠犬|dachshund\n吉娃娃|chihuahua\n贵宾犬|standard poodle\n灵缇|greyhound\n斗牛犬|bulldog\n雪纳瑞|schnauzer\n约克夏|yorkshire terrier\n西高地白梗|west highland white terrier\n苏格兰折耳猫|scottish fold cat\n布偶猫|ragdoll cat\n缅因猫|maine coon cat\n英国短毛猫|british shorthair cat\n美国短毛猫|american shorthair cat\n暹罗猫|siamese cat\n异国短毛猫|exotic shorthair cat\n无毛猫|sphynx cat\n德文卷毛猫|devon rex cat\n曼基康矮脚猫|munchkin cat\n三花猫|calico cat\n奶牛猫|cow-patterned cat\n黑猫|black cat\n白猫|white cat\n橘白猫|orange-and-white cat\n狸花猫|Chinese tabby cat\n银渐层|silver shaded british shorthair cat\n金渐层|golden shaded british shorthair cat\n六角恐龙|axolotl\n粉色六角恐龙|pink axolotl\n白化六角恐龙|leucistic axolotl\n角蛙|horned frog\n睫角守宫|crested gecko\n豹纹守宫|leopard gecko\n蓝舌石龙子|blue-tongued skink\n玉米蛇|corn snake\n球蟒|ball python\n龙猫|chinchilla\n蜜袋鼯|sugar glider\n刺猬|hedgehog\n小刺猬|baby hedgehog\n仓鼠|hamster\n金丝熊|golden hamster\n荷兰猪|guinea pig\n芦丁鸡|king quail\n柯尔鸭|call duck\n小鸭子|duckling\n大白鹅|white goose\n玄凤鹦鹉|cockatiel\n虎皮鹦鹉|budgerigar\n和尚鹦鹉|monk parakeet\n非洲灰鹦鹉|african grey parrot\n金刚鹦鹉|macaw\n兔子|rabbit\n垂耳兔|lop-eared rabbit\n侏儒兔|dwarf rabbit\n安哥拉兔|angora rabbit\n水獭|otter\n小爪水獭|asian small-clawed otter\n海獭|sea otter\n浣熊|raccoon\n小浣熊|baby raccoon\n负鼠|opossum\n树懒|sloth\n狐獴|meerkat\n土拨鼠|marmot\n旱獭|groundhog\n松鼠|squirrel\n花栗鼠|chipmunk\n小熊猫|red panda\n大熊猫|giant panda\n考拉|koala\n袋熊|wombat\n羊驼|alpaca\n小羊驼|baby alpaca\n迷你猪|mini pig\n迷你驴|miniature donkey\n企鹅|penguin\n",
+  "meme_toys": "\n尖叫鸡|screaming rubber chicken toy\n橡胶鸭|rubber duck\n巨型橡胶鸭|giant rubber duck\n弹簧狗|slinky dog toy\n史莱姆|slime blob\n捏捏包子|squishy steamed bun toy\n捏捏饺子|squishy dumpling toy\n捏捏吐司|squishy toast toy\n捏捏牛油果|squishy avocado toy\n捏捏猫咪|squishy cat toy\n捏捏狗子|squishy dog toy\n捏捏小猪|squishy pig toy\n捏捏恐龙|squishy dinosaur toy\n减压骰子|fidget cube\n指尖陀螺|spinning fidget spinner\n解压魔方|fidget puzzle cube\n无限魔方|infinity cube toy\n弹力球|bouncy ball\n夜光弹力球|glow-in-the-dark bouncy ball\n泡泡纸|bubble wrap sheet\n解压按钮|desk fidget button\n减压钥匙扣|fidget keychain\n万花筒|kaleidoscope\n悠悠球|yo-yo\n跳跳球|jumping ball toy\n泡泡枪|bubble gun\n吹泡泡棒|bubble wand\n竹蜻蜓|bamboo dragonfly toy\n弹弓|toy slingshot\n弹力绳|stretch toy\n弹簧圈|rainbow spring toy\n磁力泥|magnetic putty\n动力沙|kinetic sand\n水晶泥|clear putty slime\n起泡胶|fluffy slime\n发光弹弹球|light-up bouncy ball\n回力小车|wind-up toy car\n发条青蛙|wind-up frog toy\n发条小鸡|wind-up chick toy\n铁皮机器人|tin robot toy\n铁皮火车|tin train toy\n木制积木|wooden building blocks\n叠叠乐|stacking block game\n俄罗斯套娃|nesting dolls\n木质拼图|wooden puzzle\n立体拼图|three-dimensional puzzle\n七巧板|tangram set\n扭扭魔方|twisty puzzle cube\n华容道|sliding block puzzle\n九连环|Chinese ring puzzle\n孔明锁|wooden burr puzzle\n叠杯|speed stacking cups\n套圈玩具|ring toss toy\n桌上冰壶|tabletop curling game\n桌面保龄球|tabletop bowling set\n桌面篮球架|tabletop basketball hoop\n桌面足球|tabletop football game\n钓鱼玩具|magnetic fishing toy\n抓娃娃机模型|mini claw machine toy\n扭蛋机模型|mini gashapon machine toy\n自动售货机模型|mini vending machine toy\n复古街机模型|mini arcade cabinet toy\n弹珠台模型|mini pinball machine toy\n投币摇摇车|coin-operated kiddie ride toy\n摇摆木马|rocking horse toy\n木质摇摇马|wooden rocking horse\n小黄鸭船|rubber duck bathtub boat\n洗澡玩具|bathtub toy set\n喷水鲸鱼|water-squirting whale toy\n会叫的猪|squeaking pig toy\n发声鸭子|squeaky duck toy\n尖叫猴子|screaming monkey toy\n录音玩偶|voice-recording plush toy\n跳舞仙人掌|wiggling dancing cactus toy\n科普玩具|educational science toy\n磁力片|magnetic tile set\n磁力棒|magnetic stick set\n齿轮玩具|gear toy set\n螺丝拼装玩具|screw assembly toy\n电路积木|circuit building blocks\n编程机器人玩具|programmable robot toy\n遥控小车|remote-control toy car\n遥控飞机|remote-control toy plane\n遥控船|remote-control toy boat\n无人机玩具|toy drone\n会走路的螃蟹|walking crab toy\n爬墙蜘蛛|wall-climbing spider toy\n会翻跟头的猴子|flipping monkey toy\n跳跳蛙|jumping frog toy\n弹跳拳击手套|spring boxing glove toy\n拳击不倒翁|boxing roly-poly toy\n不倒翁|roly-poly tumbler toy\n平衡鸟|balancing bird toy\n平衡鹰|balancing eagle toy\n磁悬浮陀螺|magnetic levitating spinner\n悬空地球仪|levitating globe\n磁悬浮月球灯|levitating moon lamp\n悬浮音箱|levitating speaker\n发光水晶球|light-up snow globe\n八音盒|hand-crank music box\n",
+  "desk_memes": "\n马克杯|coffee mug\n保温杯|insulated tumbler\n手冲咖啡壶|pour-over coffee kettle\n咖啡豆袋|coffee bean bag\n笔记本电脑|laptop computer\n机械键盘|mechanical keyboard\n鼠标|computer mouse\n鼠标垫|desk mat\n显示器|desktop monitor\n显示器支架|monitor stand\n台灯|desk lamp\n护眼灯|clip-on reading light\n降噪耳机|noise-cancelling headphones\n无线耳机盒|wireless earbuds case\n耳机支架|headphone stand\n智能手机|smartphone\n手机支架|phone stand\n充电宝|power bank\n数据线收纳盒|cable organizer box\n插座排插|power strip\n便利贴|sticky note stack\n便签本|notepad\n圆珠笔|ballpoint pen\n荧光笔|highlighter pen\n钢笔|fountain pen\n笔筒|pen holder\n订书机|stapler\n打孔机|hole punch\n回形针盒|paper clip box\n长尾夹|binder clip\n文件夹|document folder\n文件托盘|paper tray\n桌面日历|desk calendar\n周计划板|weekly planner board\n小白板|small whiteboard\n白板擦|whiteboard eraser\n马克笔|dry-erase marker\n书立|bookends\n桌面书架|desk shelf\n文件柜|filing cabinet\n人体工学椅|ergonomic office chair\n腰靠|back support cushion\n颈枕|neck pillow\n坐垫|seat cushion\n腕托|wrist rest\n脚踏板|footrest\n升降桌|standing desk\n桌面收纳架|desk organizer\n抽屉收纳盒|drawer organizer\n桌面垃圾桶|mini desk bin\n绿植盆栽|small potted plant\n多肉盆栽|succulent pot\n水培绿萝|pothos in a water vase\n小仙人掌|tiny cactus pot\n香薰机|aroma diffuser\n香薰蜡烛|scented candle\n桌面加湿器|mini humidifier\n小风扇|desk fan\n暖手宝|hand warmer\n眼罩|sleep eye mask\n午睡枕|nap pillow\n小毯子|folded throw blanket\n拖鞋|cozy slippers\n零食罐|snack jar\n饼干盒|biscuit tin\n泡面碗|instant noodle bowl\n便当盒|lunch box\n保温饭盒|thermal lunch box\n茶包盒|tea bag box\n小茶壶|small teapot\n茶杯|tea cup\n咖啡杯碟|coffee cup and saucer\n方糖罐|sugar cube jar\n桌面时钟|mini desk clock\n沙漏|hourglass\n番茄钟|pomodoro timer\n待办清单板|to-do list board\n磁吸留言板|magnetic memo board\n照片夹立牌|photo clip stand\n桌面相框|desk photo frame\n小音箱|mini speaker\n蓝牙音箱|bluetooth speaker\n桌面麦克风|desk microphone\n摄像头|webcam\n补光灯|ring light\n三脚架|mini tripod\n投影仪|mini projector\n投影幕布|small projection screen\n游戏手柄|game controller\n掌上游戏机|handheld game console\n拼图|jigsaw puzzle\n减压魔方|fidget cube\n指尖陀螺|spinning fidget toy\n捏捏乐|squishy stress toy\n桌面保龄球|mini desk bowling set\n迷你台球|mini tabletop pool\n桌面篮球|desk basketball hoop\n迷你足球|mini tabletop football\n钓鱼玩具|magnetic fishing game\n摸鱼摆件|sleeping fish desk ornament\n",
+  "viral_gadgets": "\n空气炸锅|air fryer\n多功能料理锅|multi-function cooking pot\n三明治机|sandwich maker\n华夫饼机|waffle maker\n甜甜圈机|donut maker\n章鱼小丸子机|takoyaki maker\n鸡蛋仔机|egg waffle maker\n爆米花机|popcorn maker\n棉花糖机|cotton candy maker\n刨冰机|shaved ice machine\n冰淇淋机|ice cream maker\n酸奶机|yogurt maker\n煮蛋器|egg boiler\n电煮锅|electric hot pot\n电蒸锅|electric steamer\n豆浆机|soy milk maker\n破壁机|high-speed blender\n榨汁机|juicer\n气泡水机|sparkling water maker\n胶囊咖啡机|capsule coffee machine\n奶泡机|milk frother\n电水壶|electric kettle\n恒温杯垫|heated coaster\n便当盒|bento lunch box\n饭团模具|rice ball mold\n烘焙套装|baking tool set\n蛋糕转台|cake turntable\n裱花嘴套装|piping tip set\n厨房秤|kitchen scale\n计时器|kitchen timer\n封口机|bag sealer\n真空保鲜机|vacuum sealer\n果蔬清洗机|fruit and vegetable washer\n洗碗机|compact dishwasher\n消毒柜|dish sterilizer\n垃圾处理器|food waste disposer\n和面机|dough mixer\n扫地机器人|robot vacuum\n拖地机器人|robot mop\n洗地机|wet-dry vacuum cleaner\n吸尘器|stick vacuum cleaner\n除螨仪|mite remover\n空气净化器|air purifier\n加湿器|humidifier\n香薰机|aroma diffuser\n除湿机|dehumidifier\n循环扇|air circulator fan\n无叶风扇|bladeless fan\n取暖器|space heater\n踢脚线取暖器|baseboard heater\n暖风机|ceramic fan heater\n电热毯|electric blanket\n挂烫机|garment steamer\n熨斗|clothes iron\n毛球修剪器|fabric shaver\n除毛滚筒|lint roller\n烘干机|clothes dryer\n折叠洗衣机|folding mini washer\n电动牙刷|electric toothbrush\n冲牙器|water flosser\n洗脸仪|facial cleansing brush\n美容仪|facial beauty device\n卷发棒|curling iron\n直发夹|hair straightener\n吹风机|hair dryer\n头皮按摩器|scalp massager\n筋膜枪|massage gun\n颈部按摩仪|neck massager\n足浴盆|foot bath tub\n眼部按摩仪|eye massager\n按摩椅|massage chair\n体重秤|smart body scale\n体脂秤|body fat scale\n智能手环|fitness tracker band\n智能手表|smart watch\n投影仪|mini projector\n便携屏幕|portable monitor\n蓝牙音箱|bluetooth speaker\n桌面麦克风|desk microphone\n补光灯|ring light\n手机稳定器|phone gimbal\n自拍杆|selfie stick\n拍立得相机|instant camera\n运动相机|action camera\n无人机|compact drone\n电子阅读器|e-reader\n游戏掌机|handheld game console\n机械键盘|mechanical keyboard\n显示器灯|monitor light bar\n智能插座|smart plug\n无线充电座|wireless charging stand\n台灯|smart desk lamp\n小夜灯|night light\n星空投影灯|star projector lamp\n氛围灯带|ambient light strip\n数字相框|digital photo frame\n电子日历|smart calendar display\n挂脖风扇|neck fan\n便携榨汁杯|portable blender cup\n衣物护理机|garment care cabinet\n"
+,
+  "funny_fusions": "\n章鱼猫|octopus-cat hybrid\n鲨鱼狗|shark-dog hybrid\n鸭嘴兔|duck-billed rabbit hybrid\n熊猫浣熊|panda-raccoon hybrid\n树懒猎豹|sloth-cheetah hybrid\n长颈河马|giraffe-hippo hybrid\n大象仓鼠|elephant-hamster hybrid\n蜗牛兔|snail-rabbit hybrid\n乌龟兔|turtle-rabbit hybrid\n企鹅猫|penguin-cat hybrid\n考拉鳄鱼|koala-crocodile hybrid\n蜜蜂熊|bee-bear hybrid\n蝴蝶狗|butterfly-dog hybrid\n骆驼企鹅|camel-penguin hybrid\n猫头鹰猪|owl-pig hybrid\n孔雀火烈鸟|peacock-flamingo hybrid\n海豚马|dolphin-horse hybrid\n鲸鱼猫|whale-cat hybrid\n蜘蛛兔|spider-rabbit hybrid\n螃蟹狗|crab-dog hybrid\n龙虾猫|lobster-cat hybrid\n水母羊|jellyfish-sheep hybrid\n海星猪|starfish-pig hybrid\n河豚鸡|pufferfish-chicken hybrid\n鳗鱼猫|eel-cat hybrid\n鳄鱼鸭|crocodile-duck hybrid\n蛇兔|snake-rabbit hybrid\n壁虎狗|gecko-dog hybrid\n变色龙猫|chameleon-cat hybrid\n甲虫牛|beetle-cow hybrid\n蚂蚁大象|ant-elephant hybrid\n犀牛甲虫|rhino-beetle hybrid\n独角兽驴|unicorn-donkey hybrid\n飞马猪|pegasus-pig hybrid\n小龙猫|dragon-cat hybrid\n凤凰鸡|phoenix-chicken hybrid\n恐龙吉娃娃|dinosaur-chihuahua hybrid\n猛犸仓鼠|mammoth-hamster hybrid\n剑齿猫|sabertooth-cat hybrid\n树懒猴|sloth-monkey hybrid\n长臂熊|gibbon-bear hybrid\n狐獴长颈鹿|meerkat-giraffe hybrid\n斑马驴|zebra-donkey hybrid\n羊驼骆驼|alpaca-camel hybrid\n绵羊云朵|sheep-cloud hybrid\n奶牛斑马|cow-zebra hybrid\n山羊企鹅|goat-penguin hybrid\n兔子袋鼠|rabbit-kangaroo hybrid\n袋鼠仓鼠|kangaroo-hamster hybrid\n松鼠孔雀|squirrel-peacock hybrid\n刺猬海胆|hedgehog-sea-urchin hybrid\n豪猪鸭|porcupine-duck hybrid\n河狸鸭|beaver-duck hybrid\n水獭海豹|otter-seal hybrid\n海狮狗|sea-lion-dog hybrid\n海象牛|walrus-cow hybrid\n企鹅鸭|penguin-duck hybrid\n天鹅鹅|swan-goose hybrid\n鹦鹉鸡|parrot-chicken hybrid\n火烈鸟鹤|flamingo-crane hybrid\n鹈鹕鸭|pelican-duck hybrid\n巨嘴鸟鹦鹉|toucan-parrot hybrid\n蜂鸟蜜蜂|hummingbird-bee hybrid\n猫头鹰兔|owl-rabbit hybrid\n蝙蝠猫|bat-cat hybrid\n飞鼠兔|flying-squirrel-rabbit hybrid\n蜜袋鼯仓鼠|sugar-glider-hamster hybrid\n龙猫兔|chinchilla-rabbit hybrid\n羊驼兔|alpaca-rabbit hybrid\n熊猫兔|panda-rabbit hybrid\n猫咪鸭|kitten-duck hybrid\n柴犬章鱼|shiba-octopus hybrid\n柯基腊肠|corgi-dachshund hybrid\n法斗猪|french-bulldog-pig hybrid\n巴哥牛|pug-cow hybrid\n金毛狮子|golden-retriever-lion hybrid\n哈士奇狼|husky-wolf hybrid\n萨摩耶羊|samoyed-sheep hybrid\n布偶猫羊驼|ragdoll-alpaca hybrid\n橘猫老虎|orange-cat-tiger hybrid\n黑猫豹子|black-cat-leopard hybrid\n三花猫蝴蝶|calico-butterfly hybrid\n无毛猫蜥蜴|sphynx-lizard hybrid\n折耳猫考拉|scottish-fold-koala hybrid\n仓鼠熊|hamster-bear hybrid\n荷兰猪土豆|guinea-pig-potato hybrid\n牛角包柯基|croissant-corgi hybrid\n吐司柴犬|toast-shiba hybrid\n饭团熊猫|rice-ball-panda hybrid\n布丁仓鼠|pudding-hamster hybrid\n麻薯兔|mochi-rabbit hybrid\n甜甜圈猫|donut-cat hybrid\n牛油果青蛙|avocado-frog hybrid\n柠檬鸭|lemon-duck hybrid\n棉花糖羊|marshmallow-sheep hybrid\n冰淇淋企鹅|ice-cream-penguin hybrid\n草莓猪|strawberry-pig hybrid\n西瓜龟|watermelon-turtle hybrid\n蘑菇水豚|mushroom-capybara hybrid\n仙人掌猫|cactus-cat hybrid\n"
  },
  "profile_sets": {
   "pets": [
@@ -1299,8 +1341,346 @@
     "冷月银辉款",
     "with cool moonlight and silver highlights"
    ]
+  ],
+  "hype_beasts": [
+   [
+    "经典自然款",
+    "with balanced species-accurate proportions and a calm natural pose"
+   ],
+   [
+    "圆润幼年款",
+    "with cute baby proportions, a rounded body and a gentle expression"
+   ],
+   [
+    "呆萌大眼款",
+    "with oversized round eyes and a soft friendly expression"
+   ],
+   [
+    "侧身展示款",
+    "in a gentle three-quarter pose that keeps the complete silhouette readable"
+   ],
+   [
+    "趴卧休息款",
+    "resting in a calm low pose with the body gathered into a rounded mass"
+   ],
+   [
+    "毛绒质感款",
+    "with a dense fluffy coat texture and softly layered surface shading"
+   ],
+   [
+    "微笑表情款",
+    "with a bright cheerful expression and naturally proportioned facial features"
+   ],
+   [
+    "好奇歪头款",
+    "with a curious head tilt and alert upright ears"
+   ],
+   [
+    "暖色治愈款",
+    "with a warm comforting coat palette and softly layered surface shading"
+   ],
+   [
+    "清爽简约款",
+    "with clean simplified contours and restrained surface detail"
+   ],
+   [
+    "软糯抱枕款",
+    "with extra-plump toy proportions and a plush huggable silhouette"
+   ],
+   [
+    "活力跳跃款",
+    "in a lively playful pose that still reads as one closed silhouette"
+   ]
+  ],
+  "meme_toys": [
+   [
+    "写实材质款",
+    "with accurate real-world plastic and rubber materials and gently used surface detail"
+   ],
+   [
+    "柔和治愈款",
+    "with a soft comforting palette, rounded forms and gentle shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified surfaces and restrained detail"
+   ],
+   [
+    "复古质感款",
+    "with a warm retro palette and softly aged surface finish"
+   ],
+   [
+    "精致工艺款",
+    "with crisp manufactured details and carefully controlled printed accents"
+   ],
+   [
+    "奶油暖调款",
+    "with a creamy warm palette and soft diffused surface shading"
+   ],
+   [
+    "马卡龙配色款",
+    "with a pastel macaron colour palette and smooth matte surfaces"
+   ],
+   [
+    "糖果高光款",
+    "with glossy candy-like highlights and saturated colour accents"
+   ],
+   [
+    "木质自然款",
+    "with light natural wood tones and a soft matte finish"
+   ],
+   [
+    "陶瓷亮釉款",
+    "with a glossy glazed ceramic look and soft specular highlights"
+   ],
+   [
+    "织物柔软款",
+    "with a soft woven fabric look, gentle seams and plush volume"
+   ],
+   [
+    "金属冷调款",
+    "with a brushed metal look and cool neutral highlights"
+   ]
+  ],
+  "desk_memes": [
+   [
+    "写实办公款",
+    "with accurate real-world office materials and gently used surface detail"
+   ],
+   [
+    "柔和治愈款",
+    "with a soft comforting palette, rounded forms and gentle shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified surfaces and restrained detail"
+   ],
+   [
+    "木质自然款",
+    "with light natural wood tones and a soft matte finish"
+   ],
+   [
+    "精致工艺款",
+    "with crisp manufactured details and carefully controlled printed accents"
+   ],
+   [
+    "奶油暖调款",
+    "with a creamy warm palette and soft diffused surface shading"
+   ],
+   [
+    "金属冷调款",
+    "with a brushed metal look and cool neutral highlights"
+   ],
+   [
+    "织物柔软款",
+    "with a soft woven fabric look, gentle seams and plush volume"
+   ],
+   [
+    "复古质感款",
+    "with a warm retro palette and softly aged surface finish"
+   ],
+   [
+    "马卡龙配色款",
+    "with a pastel macaron colour palette and smooth matte surfaces"
+   ],
+   [
+    "陶瓷亮釉款",
+    "with a glossy glazed ceramic look and soft specular highlights"
+   ],
+   [
+    "清新绿意款",
+    "with fresh green accents and a calm natural palette"
+   ]
+  ],
+  "viral_gadgets": [
+   [
+    "写实家电款",
+    "with accurate real-world appliance materials and gently used surface detail"
+   ],
+   [
+    "柔和治愈款",
+    "with a soft comforting palette, rounded forms and gentle shading"
+   ],
+   [
+    "清新简约款",
+    "with clean simplified surfaces and restrained detail"
+   ],
+   [
+    "奶油暖调款",
+    "with a creamy warm palette and soft diffused surface shading"
+   ],
+   [
+    "精致工艺款",
+    "with crisp manufactured details and carefully controlled printed accents"
+   ],
+   [
+    "金属冷调款",
+    "with a brushed metal look and cool neutral highlights"
+   ],
+   [
+    "马卡龙配色款",
+    "with a pastel macaron colour palette and smooth matte surfaces"
+   ],
+   [
+    "复古质感款",
+    "with a warm retro palette and softly aged surface finish"
+   ],
+   [
+    "陶瓷亮釉款",
+    "with a glossy glazed ceramic look and soft specular highlights"
+   ],
+   [
+    "木质自然款",
+    "with light natural wood tones and a soft matte finish"
+   ],
+   [
+    "哑光极简款",
+    "with a matte minimalist finish and calm neutral tones"
+   ],
+   [
+    "糖果高光款",
+    "with glossy candy-like highlights and saturated colour accents"
+   ]
+  ],
+  "funny_fusions": [
+   [
+    "呆萌融合款",
+    "with a calm deadpan expression that makes the mismatched fusion even funnier",
+    "playful"
+   ],
+   [
+    "大笑融合款",
+    "with a wide open-mouth laugh and crinkled happy eyes",
+    "playful"
+   ],
+   [
+    "无辜大眼款",
+    "with big innocent round eyes on a silly mismatched body",
+    "playful"
+   ],
+   [
+    "得意融合款",
+    "with a smug self-satisfied grin and a confident pose",
+    "playful"
+   ],
+   [
+    "呆滞融合款",
+    "with a blank spaced-out stare and a droopy relaxed posture",
+    "playful"
+   ],
+   [
+    "慌张融合款",
+    "with a startled wide-eyed look and slightly flustered body language",
+    "playful"
+   ],
+   [
+    "软糯融合款",
+    "with a plush squishy body, rounded toy proportions and a gentle smile",
+    "playful"
+   ],
+   [
+    "圆滚滚款",
+    "with an extra-round chubby silhouette and tiny stubby limbs",
+    "playful"
+   ],
+   [
+    "撞色融合款",
+    "with a bold high-saturation colour clash between the two fused halves",
+    "playful"
+   ],
+   [
+    "奶油甜点款",
+    "with a creamy pastel dessert-like palette and glossy soft shading",
+    "playful"
+   ],
+   [
+    "毛绒拼接款",
+    "with clearly contrasting plush textures where the two halves meet, like a real sewn toy",
+    "playful"
+   ],
+   [
+    "复古玩具款",
+    "with a warm retro toy palette and gently worn vintage surface detail",
+    "playful"
+   ]
   ]
  },
+ "playful_profiles": [
+  [
+   "夸张搞怪款",
+   "with deliberately exaggerated comedic proportions, a big open-mouth grin and lively oversized features",
+   "playful"
+  ],
+  [
+   "开怀大笑款",
+   "with a joyful laughing expression, crinkled smiling eyes and a lively playful pose",
+   "playful"
+  ],
+  [
+   "大胆撞色款",
+   "with a bold saturated colour clash of vivid primary tones, bright accents and confident flat print blocks",
+   "playful"
+  ],
+  [
+   "艳彩霓虹款",
+   "with a vivid neon-bright colourway, glowing saturated accents and strong playful contrast",
+   "playful"
+  ],
+  [
+   "搞怪鬼脸款",
+   "with a silly tongue-out grimace, crossed or winking eyes and an intentionally goofy comedic face",
+   "playful"
+  ],
+  [
+   "贱萌坏笑款",
+   "with a cheeky mischievous smirk, raised brow and a knowingly naughty playful expression",
+   "playful"
+  ],
+  [
+   "夸张大头款",
+   "with a deliberately oversized head and tiny body in a funny toy-like comedic proportion",
+   "playful"
+  ],
+  [
+   "彩虹糖果款",
+   "with a candy-bright rainbow palette, glossy cheerful colour blocks and a sweet playful mood",
+   "playful"
+  ]
+ ],
+ "extra_profiles": [
+  [
+   "莫兰迪高级灰",
+   "with a muted Morandi palette, soft desaturated tone-on-tone shading and a calm premium mood"
+  ],
+  [
+   "奶油柔雾款",
+   "with a creamy off-white palette, soft misty gradients and gently diffused highlights"
+  ],
+  [
+   "复古胶片款",
+   "with a retro film-photo palette, warm faded highlights and softly grainy tonal texture"
+  ],
+  [
+   "立体刺绣款",
+   "with a raised embroidery-like surface, visible stitch direction and softly padded thread texture"
+  ],
+  [
+   "编织纹理款",
+   "with a visible woven basket texture, interlaced fibres and gently uneven handcrafted shading"
+  ],
+  [
+   "磨砂哑光款",
+   "with a fully matte sandblasted surface, soft velvet-like highlights and zero glossy reflection"
+  ],
+  [
+   "金属箔片款",
+   "with brushed metallic foil accents, soft anisotropic highlights and a subtly reflective sheen"
+  ],
+  [
+   "渐变晕染款",
+   "with smooth airbrushed colour gradients, softly bleeding transitions and a dreamy tonal flow"
+  ]
+ ],
  "palettes": [
   "warm caramel, cream and soft cocoa",
   "coral, sea-glass and pearl white",
