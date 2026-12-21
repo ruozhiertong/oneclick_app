@@ -203,6 +203,27 @@
    "kind": "animal",
    "playful": true,
    "safety": "Keep the fusion one coherent creature whose two halves (animal plus animal, or animal plus food) are both clearly readable and fused into a single broad plush silhouette; friendly comedic expression, no gore, no third head, no text, no logos and no copyrighted character likeness."
+  },
+  {
+   "key": "letters",
+   "no": 30,
+   "label": "30 字母主题",
+   "kind": "object_shape",
+   "safety": "The letter must be the physical die-cut outline of the sewn pillow itself, not printed typography: no extra words, sentences, labels, measurements, brand marks or watermarks, and only the single requested letter."
+  },
+  {
+   "key": "numbers",
+   "no": 31,
+   "label": "31 数字主题",
+   "kind": "object_shape",
+   "safety": "The numeral must be the physical die-cut outline of the sewn pillow itself, not printed typography: no extra digits, words, labels, measurements, brand marks or watermarks, and only the single requested numeral."
+  },
+  {
+   "key": "leaves",
+   "no": 32,
+   "label": "32 树叶主题",
+   "kind": "object_shape",
+   "safety": "Keep the leaf botanically recognizable with one broad blade or frond fused into a single closed plush shape; no thin brittle stems, no gaps or slits that would need cutting, no text and no logos."
   }
  ],
  "subject_banks": {
@@ -236,6 +257,10 @@
   "viral_gadgets": "\n空气炸锅|air fryer\n多功能料理锅|multi-function cooking pot\n三明治机|sandwich maker\n华夫饼机|waffle maker\n甜甜圈机|donut maker\n章鱼小丸子机|takoyaki maker\n鸡蛋仔机|egg waffle maker\n爆米花机|popcorn maker\n棉花糖机|cotton candy maker\n刨冰机|shaved ice machine\n冰淇淋机|ice cream maker\n酸奶机|yogurt maker\n煮蛋器|egg boiler\n电煮锅|electric hot pot\n电蒸锅|electric steamer\n豆浆机|soy milk maker\n破壁机|high-speed blender\n榨汁机|juicer\n气泡水机|sparkling water maker\n胶囊咖啡机|capsule coffee machine\n奶泡机|milk frother\n电水壶|electric kettle\n恒温杯垫|heated coaster\n便当盒|bento lunch box\n饭团模具|rice ball mold\n烘焙套装|baking tool set\n蛋糕转台|cake turntable\n裱花嘴套装|piping tip set\n厨房秤|kitchen scale\n计时器|kitchen timer\n封口机|bag sealer\n真空保鲜机|vacuum sealer\n果蔬清洗机|fruit and vegetable washer\n洗碗机|compact dishwasher\n消毒柜|dish sterilizer\n垃圾处理器|food waste disposer\n和面机|dough mixer\n扫地机器人|robot vacuum\n拖地机器人|robot mop\n洗地机|wet-dry vacuum cleaner\n吸尘器|stick vacuum cleaner\n除螨仪|mite remover\n空气净化器|air purifier\n加湿器|humidifier\n香薰机|aroma diffuser\n除湿机|dehumidifier\n循环扇|air circulator fan\n无叶风扇|bladeless fan\n取暖器|space heater\n踢脚线取暖器|baseboard heater\n暖风机|ceramic fan heater\n电热毯|electric blanket\n挂烫机|garment steamer\n熨斗|clothes iron\n毛球修剪器|fabric shaver\n除毛滚筒|lint roller\n烘干机|clothes dryer\n折叠洗衣机|folding mini washer\n电动牙刷|electric toothbrush\n冲牙器|water flosser\n洗脸仪|facial cleansing brush\n美容仪|facial beauty device\n卷发棒|curling iron\n直发夹|hair straightener\n吹风机|hair dryer\n头皮按摩器|scalp massager\n筋膜枪|massage gun\n颈部按摩仪|neck massager\n足浴盆|foot bath tub\n眼部按摩仪|eye massager\n按摩椅|massage chair\n体重秤|smart body scale\n体脂秤|body fat scale\n智能手环|fitness tracker band\n智能手表|smart watch\n投影仪|mini projector\n便携屏幕|portable monitor\n蓝牙音箱|bluetooth speaker\n桌面麦克风|desk microphone\n补光灯|ring light\n手机稳定器|phone gimbal\n自拍杆|selfie stick\n拍立得相机|instant camera\n运动相机|action camera\n无人机|compact drone\n电子阅读器|e-reader\n游戏掌机|handheld game console\n机械键盘|mechanical keyboard\n显示器灯|monitor light bar\n智能插座|smart plug\n无线充电座|wireless charging stand\n台灯|smart desk lamp\n小夜灯|night light\n星空投影灯|star projector lamp\n氛围灯带|ambient light strip\n数字相框|digital photo frame\n电子日历|smart calendar display\n挂脖风扇|neck fan\n便携榨汁杯|portable blender cup\n衣物护理机|garment care cabinet\n"
 ,
   "funny_fusions": "\n章鱼猫|octopus-cat hybrid\n鲨鱼狗|shark-dog hybrid\n鸭嘴兔|duck-billed rabbit hybrid\n熊猫浣熊|panda-raccoon hybrid\n树懒猎豹|sloth-cheetah hybrid\n长颈河马|giraffe-hippo hybrid\n大象仓鼠|elephant-hamster hybrid\n蜗牛兔|snail-rabbit hybrid\n乌龟兔|turtle-rabbit hybrid\n企鹅猫|penguin-cat hybrid\n考拉鳄鱼|koala-crocodile hybrid\n蜜蜂熊|bee-bear hybrid\n蝴蝶狗|butterfly-dog hybrid\n骆驼企鹅|camel-penguin hybrid\n猫头鹰猪|owl-pig hybrid\n孔雀火烈鸟|peacock-flamingo hybrid\n海豚马|dolphin-horse hybrid\n鲸鱼猫|whale-cat hybrid\n蜘蛛兔|spider-rabbit hybrid\n螃蟹狗|crab-dog hybrid\n龙虾猫|lobster-cat hybrid\n水母羊|jellyfish-sheep hybrid\n海星猪|starfish-pig hybrid\n河豚鸡|pufferfish-chicken hybrid\n鳗鱼猫|eel-cat hybrid\n鳄鱼鸭|crocodile-duck hybrid\n蛇兔|snake-rabbit hybrid\n壁虎狗|gecko-dog hybrid\n变色龙猫|chameleon-cat hybrid\n甲虫牛|beetle-cow hybrid\n蚂蚁大象|ant-elephant hybrid\n犀牛甲虫|rhino-beetle hybrid\n独角兽驴|unicorn-donkey hybrid\n飞马猪|pegasus-pig hybrid\n小龙猫|dragon-cat hybrid\n凤凰鸡|phoenix-chicken hybrid\n恐龙吉娃娃|dinosaur-chihuahua hybrid\n猛犸仓鼠|mammoth-hamster hybrid\n剑齿猫|sabertooth-cat hybrid\n树懒猴|sloth-monkey hybrid\n长臂熊|gibbon-bear hybrid\n狐獴长颈鹿|meerkat-giraffe hybrid\n斑马驴|zebra-donkey hybrid\n羊驼骆驼|alpaca-camel hybrid\n绵羊云朵|sheep-cloud hybrid\n奶牛斑马|cow-zebra hybrid\n山羊企鹅|goat-penguin hybrid\n兔子袋鼠|rabbit-kangaroo hybrid\n袋鼠仓鼠|kangaroo-hamster hybrid\n松鼠孔雀|squirrel-peacock hybrid\n刺猬海胆|hedgehog-sea-urchin hybrid\n豪猪鸭|porcupine-duck hybrid\n河狸鸭|beaver-duck hybrid\n水獭海豹|otter-seal hybrid\n海狮狗|sea-lion-dog hybrid\n海象牛|walrus-cow hybrid\n企鹅鸭|penguin-duck hybrid\n天鹅鹅|swan-goose hybrid\n鹦鹉鸡|parrot-chicken hybrid\n火烈鸟鹤|flamingo-crane hybrid\n鹈鹕鸭|pelican-duck hybrid\n巨嘴鸟鹦鹉|toucan-parrot hybrid\n蜂鸟蜜蜂|hummingbird-bee hybrid\n猫头鹰兔|owl-rabbit hybrid\n蝙蝠猫|bat-cat hybrid\n飞鼠兔|flying-squirrel-rabbit hybrid\n蜜袋鼯仓鼠|sugar-glider-hamster hybrid\n龙猫兔|chinchilla-rabbit hybrid\n羊驼兔|alpaca-rabbit hybrid\n熊猫兔|panda-rabbit hybrid\n猫咪鸭|kitten-duck hybrid\n柴犬章鱼|shiba-octopus hybrid\n柯基腊肠|corgi-dachshund hybrid\n法斗猪|french-bulldog-pig hybrid\n巴哥牛|pug-cow hybrid\n金毛狮子|golden-retriever-lion hybrid\n哈士奇狼|husky-wolf hybrid\n萨摩耶羊|samoyed-sheep hybrid\n布偶猫羊驼|ragdoll-alpaca hybrid\n橘猫老虎|orange-cat-tiger hybrid\n黑猫豹子|black-cat-leopard hybrid\n三花猫蝴蝶|calico-butterfly hybrid\n无毛猫蜥蜴|sphynx-lizard hybrid\n折耳猫考拉|scottish-fold-koala hybrid\n仓鼠熊|hamster-bear hybrid\n荷兰猪土豆|guinea-pig-potato hybrid\n牛角包柯基|croissant-corgi hybrid\n吐司柴犬|toast-shiba hybrid\n饭团熊猫|rice-ball-panda hybrid\n布丁仓鼠|pudding-hamster hybrid\n麻薯兔|mochi-rabbit hybrid\n甜甜圈猫|donut-cat hybrid\n牛油果青蛙|avocado-frog hybrid\n柠檬鸭|lemon-duck hybrid\n棉花糖羊|marshmallow-sheep hybrid\n冰淇淋企鹅|ice-cream-penguin hybrid\n草莓猪|strawberry-pig hybrid\n西瓜龟|watermelon-turtle hybrid\n蘑菇水豚|mushroom-capybara hybrid\n仙人掌猫|cactus-cat hybrid\n"
+,
+  "letters": "\n大写字母 A|the capital letter A\n大写字母 B|the capital letter B\n大写字母 C|the capital letter C\n大写字母 D|the capital letter D\n大写字母 E|the capital letter E\n大写字母 F|the capital letter F\n大写字母 G|the capital letter G\n大写字母 H|the capital letter H\n大写字母 I|the capital letter I\n大写字母 J|the capital letter J\n大写字母 K|the capital letter K\n大写字母 L|the capital letter L\n大写字母 M|the capital letter M\n大写字母 N|the capital letter N\n大写字母 O|the capital letter O\n大写字母 P|the capital letter P\n大写字母 Q|the capital letter Q\n大写字母 R|the capital letter R\n大写字母 S|the capital letter S\n大写字母 T|the capital letter T\n大写字母 U|the capital letter U\n大写字母 V|the capital letter V\n大写字母 W|the capital letter W\n大写字母 X|the capital letter X\n大写字母 Y|the capital letter Y\n大写字母 Z|the capital letter Z\n小写字母 a|the lowercase letter a\n小写字母 b|the lowercase letter b\n小写字母 c|the lowercase letter c\n小写字母 d|the lowercase letter d\n小写字母 e|the lowercase letter e\n小写字母 f|the lowercase letter f\n小写字母 g|the lowercase letter g\n小写字母 h|the lowercase letter h\n小写字母 i|the lowercase letter i\n小写字母 j|the lowercase letter j\n小写字母 k|the lowercase letter k\n小写字母 l|the lowercase letter l\n小写字母 m|the lowercase letter m\n小写字母 n|the lowercase letter n\n小写字母 o|the lowercase letter o\n小写字母 p|the lowercase letter p\n小写字母 q|the lowercase letter q\n小写字母 r|the lowercase letter r\n小写字母 s|the lowercase letter s\n小写字母 t|the lowercase letter t\n小写字母 u|the lowercase letter u\n小写字母 v|the lowercase letter v\n小写字母 w|the lowercase letter w\n小写字母 x|the lowercase letter x\n小写字母 y|the lowercase letter y\n小写字母 z|the lowercase letter z\n",
+  "numbers": "\n数字 0|the numeral 0\n数字 1|the numeral 1\n数字 2|the numeral 2\n数字 3|the numeral 3\n数字 4|the numeral 4\n数字 5|the numeral 5\n数字 6|the numeral 6\n数字 7|the numeral 7\n数字 8|the numeral 8\n数字 9|the numeral 9\n数字 10|the numeral 10\n数字 11|the numeral 11\n数字 12|the numeral 12\n数字 13|the numeral 13\n数字 14|the numeral 14\n数字 15|the numeral 15\n数字 16|the numeral 16\n数字 17|the numeral 17\n数字 18|the numeral 18\n数字 19|the numeral 19\n数字 20|the numeral 20\n数字 21|the numeral 21\n数字 22|the numeral 22\n数字 23|the numeral 23\n数字 24|the numeral 24\n数字 25|the numeral 25\n数字 26|the numeral 26\n数字 27|the numeral 27\n数字 28|the numeral 28\n数字 29|the numeral 29\n数字 30|the numeral 30\n数字 31|the numeral 31\n数字 32|the numeral 32\n数字 33|the numeral 33\n数字 34|the numeral 34\n数字 35|the numeral 35\n数字 36|the numeral 36\n数字 37|the numeral 37\n数字 38|the numeral 38\n数字 39|the numeral 39\n数字 40|the numeral 40\n数字 41|the numeral 41\n数字 42|the numeral 42\n数字 43|the numeral 43\n数字 44|the numeral 44\n数字 45|the numeral 45\n数字 46|the numeral 46\n数字 47|the numeral 47\n数字 48|the numeral 48\n数字 49|the numeral 49\n数字 50|the numeral 50\n数字 51|the numeral 51\n数字 52|the numeral 52\n数字 53|the numeral 53\n数字 54|the numeral 54\n数字 55|the numeral 55\n数字 56|the numeral 56\n数字 57|the numeral 57\n数字 58|the numeral 58\n数字 59|the numeral 59\n数字 60|the numeral 60\n数字 61|the numeral 61\n数字 62|the numeral 62\n数字 63|the numeral 63\n数字 64|the numeral 64\n数字 65|the numeral 65\n数字 66|the numeral 66\n数字 67|the numeral 67\n数字 68|the numeral 68\n数字 69|the numeral 69\n数字 70|the numeral 70\n数字 71|the numeral 71\n数字 72|the numeral 72\n数字 73|the numeral 73\n数字 74|the numeral 74\n数字 75|the numeral 75\n数字 76|the numeral 76\n数字 77|the numeral 77\n数字 78|the numeral 78\n数字 79|the numeral 79\n数字 80|the numeral 80\n数字 81|the numeral 81\n数字 82|the numeral 82\n数字 83|the numeral 83\n数字 84|the numeral 84\n数字 85|the numeral 85\n数字 86|the numeral 86\n数字 87|the numeral 87\n数字 88|the numeral 88\n数字 89|the numeral 89\n数字 90|the numeral 90\n数字 91|the numeral 91\n数字 92|the numeral 92\n数字 93|the numeral 93\n数字 94|the numeral 94\n数字 95|the numeral 95\n数字 96|the numeral 96\n数字 97|the numeral 97\n数字 98|the numeral 98\n数字 99|the numeral 99\n",
+  "leaves": "\n银杏叶|ginkgo leaf\n枫叶|maple leaf\n红枫叶|red japanese maple leaf\n橡树叶|oak leaf\n竹叶|bamboo leaf\n荷叶|lily pad leaf\n三叶草|clover leaf\n四叶草|four-leaf clover\n蕨叶|fern frond\n棕榈叶|palm leaf\n龟背竹叶|monstera leaf\n琴叶榕叶|fiddle-leaf fig leaf\n尤加利叶|eucalyptus leaf\n橄榄枝|olive branch leaf\n月桂叶|laurel leaf\n柳叶|willow leaf\n杨树叶|aspen leaf\n桦树叶|birch leaf\n松针|pine needle cluster\n柏树枝|cypress sprig\n苏铁叶|cycad frond\n铁树羽叶|sago palm frond\n芭蕉叶|banana leaf\n龟背竹幼叶|young monstera leaf\n绿萝叶|pothos leaf\n常春藤叶|ivy leaf\n葡萄叶|grape leaf\n无花果叶|fig leaf\n桑叶|mulberry leaf\n茶树嫩叶|young tea leaf\n咖啡树叶|coffee plant leaf\n芒果叶|mango leaf\n橡皮树叶|rubber plant leaf\n散尾葵叶|areca palm frond\n天堂鸟叶|bird of paradise leaf\n芦苇叶|reed leaf\n香蒲叶|cattail leaf\n睡莲叶|water lily leaf\n浮萍|duckweed cluster\n海藻叶|seaweed frond\n海带片|kelp blade\n蒲公英叶|dandelion leaf\n荨麻叶|nettle leaf\n车前草叶|plantain leaf\n芦荟叶|aloe leaf\n多肉莲座|succulent rosette leaf\n仙人掌掌片|cactus pad\n裂叶龟背竹|split monstera leaf\n棕榈幼叶|young palm frond\n芭蕉新叶|new banana leaf\n扇形银杏叶|fan-shaped ginkgo leaf\n鸡爪槭叶|japanese maple leaf\n复叶槭叶|box elder leaf\n榆树叶|elm leaf\n榉树叶|zelkova leaf\n樟树叶|camphor leaf\n木兰叶|magnolia leaf\n桂花树叶|osmanthus leaf\n枇杷叶|loquat leaf\n桃树叶|peach leaf\n樱花树叶|cherry leaf\n梨树叶|pear leaf\n苹果叶|apple leaf\n石榴叶|pomegranate leaf\n柿子叶|persimmon leaf\n板栗叶|chestnut leaf\n核桃叶|walnut leaf\n白蜡树叶|ash leaf\n椴树叶|linden leaf\n山毛榉叶|beech leaf\n女贞叶|privet leaf\n冬青叶|holly leaf\n杜鹃叶|azalea leaf\n山茶叶|camellia leaf\n茶树老叶|mature tea leaf\n薄荷叶|mint leaf\n罗勒叶|basil leaf\n迷迭香枝|rosemary sprig\n百里香枝|thyme sprig\n鼠尾草叶|sage leaf\n薰衣草枝|lavender sprig\n柠檬叶|lemon leaf\n柑橘叶|citrus leaf\n香茅叶|lemongrass blade\n姜叶|ginger leaf\n芋叶|taro leaf\n慈姑叶|arrowhead leaf\n菖蒲叶|sweet flag leaf\n鸢尾叶|iris leaf\n百合叶|lily leaf\n兰花叶|orchid leaf\n秋海棠叶|begonia leaf\n龟甲竹叶|tortoise-shell bamboo leaf\n苔藓团|moss tuft\n地锦叶|creeping vine leaf\n爬山虎叶|virginia creeper leaf\n枫杨叶|wingnut leaf\n合欢叶|silk tree leaf\n凤凰木羽叶|flamboyant tree leaf\n蓝花楹叶|jacaranda leaf\n"
  },
  "profile_sets": {
   "pets": [
@@ -1602,6 +1627,156 @@
     "复古玩具款",
     "with a warm retro toy palette and gently worn vintage surface detail",
     "playful"
+   ]
+  ],
+  "letters": [
+   [
+    "经典粗体款",
+    "with a bold clean geometric letter silhouette and even stroke weight"
+   ],
+   [
+    "圆润气球款",
+    "with a plump inflated balloon-like letter form and softly rounded ends"
+   ],
+   [
+    "立体浮雕款",
+    "with a raised three-dimensional letter body and softly beveled edges"
+   ],
+   [
+    "木质积木款",
+    "with a light natural wood look and softly worn painted edges"
+   ],
+   [
+    "毛绒拼布款",
+    "with a plush patchwork fabric look and visible soft seams"
+   ],
+   [
+    "奶油马卡龙款",
+    "with a creamy pastel macaron palette and smooth matte surfaces"
+   ],
+   [
+    "撞色拼贴款",
+    "with bold contrasting colour blocks across the letter body"
+   ],
+   [
+    "金属箔片款",
+    "with brushed metallic foil surfaces and soft anisotropic highlights"
+   ],
+   [
+    "波普点纹款",
+    "with playful pop-art dot patterns across the letter shape"
+   ],
+   [
+    "编织绳结款",
+    "with a tightly woven rope texture following the letter stroke"
+   ],
+   [
+    "极简无衬线款",
+    "with a minimal sans-serif letter silhouette and restrained flat colour"
+   ],
+   [
+    "陶瓷亮釉款",
+    "with a glossy glazed ceramic finish and soft specular highlights"
+   ]
+  ],
+  "numbers": [
+   [
+    "经典粗体款",
+    "with a bold clean geometric numeral silhouette and even stroke weight"
+   ],
+   [
+    "气球立体款",
+    "with a plump inflated balloon-like numeral and softly rounded ends"
+   ],
+   [
+    "木质积木款",
+    "with a light natural wood look and softly worn painted edges"
+   ],
+   [
+    "毛绒软垫款",
+    "with a plush padded fabric look and gentle stitched seams"
+   ],
+   [
+    "马卡龙配色款",
+    "with a pastel macaron palette and smooth matte surfaces"
+   ],
+   [
+    "波普拼色款",
+    "with bold pop-art colour blocking across the numeral body"
+   ],
+   [
+    "拉丝金属款",
+    "with brushed metal surfaces and cool neutral highlights"
+   ],
+   [
+    "陶瓷亮釉款",
+    "with a glossy glazed ceramic finish and soft specular highlights"
+   ],
+   [
+    "编织纹理款",
+    "with a visible woven texture following the numeral stroke"
+   ],
+   [
+    "渐变晕染款",
+    "with smooth airbrushed colour gradients across the numeral"
+   ],
+   [
+    "极简哑光款",
+    "with a matte minimalist finish and calm neutral tones"
+   ],
+   [
+    "复古玩具款",
+    "with a warm retro toy palette and gently worn vintage surface detail"
+   ]
+  ],
+  "leaves": [
+   [
+    "自然标本款",
+    "with realistic botanical detail and a calm natural leaf palette"
+   ],
+   [
+    "秋色渐变款",
+    "with warm autumn gradients from amber to deep red"
+   ],
+   [
+    "春日嫩绿款",
+    "with fresh spring greens and soft new-growth tones"
+   ],
+   [
+    "干燥压花款",
+    "with a pressed-herbarium look, muted tones and delicate papery texture"
+   ],
+   [
+    "刺绣叶脉款",
+    "with raised embroidered veins and visible stitch direction"
+   ],
+   [
+    "细腻叶脉款",
+    "with fine realistic vein detail and softly shaded blade surface"
+   ],
+   [
+    "深绿叶影款",
+    "with deep forest greens and moody layered shading"
+   ],
+   [
+    "金色箔脉款",
+    "with metallic gold veins and a subtly reflective sheen"
+   ],
+   [
+    "莫兰迪灰调款",
+    "with a muted Morandi palette and soft desaturated shading"
+   ],
+   [
+    "复古图鉴款",
+    "with a vintage botanical-plate palette and gently aged tones"
+   ],
+   [
+    "编织质感款",
+    "with a woven textile texture across the leaf blade"
+   ],
+   [
+    "哑光丝绒款",
+    "with a velvet-matte surface and soft directional highlights"
    ]
   ]
  },
