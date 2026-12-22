@@ -88,12 +88,15 @@
     <div class="card">
       <h2>生成设置</h2>
       <label for="group">主题分组</label>
-      <select id="group"><option value="">随机</option></select>
+      <select id="group">
+        <option value="">随机</option>
+        <option value="ai">AI 主题策划</option>
+      </select>
 
       <div class="row">
         <div>
           <label for="groups">组数</label>
-          <input id="groups" type="number" value="1" min="1" max="20">
+          <input id="groups" type="number" value="1" min="1" max="100">
         </div>
         <div>
           <label for="count">每组张数</label>
@@ -129,6 +132,88 @@
       <button class="ghost" id="prev" style="width:100%;margin-top:8px">预览提示词</button>
       <div class="status" id="status">就绪</div>
       <div class="log" id="log"></div>
+    </div>
+
+    <div class="card collapsible collapsed" id="aiCard">
+      <h2>AI 主题策划<span class="chev">▾</span></h2>
+      <div class="collapse-body">
+        <label for="aiGroupName">主题组名称</label>
+        <input id="aiGroupName" type="text" placeholder="例：赛博朋克猫咪 / 秋日山系生活">
+        <div class="row">
+          <div>
+            <label for="aiCount">生成主题数量</label>
+            <input id="aiCount" type="number" value="50" min="1" max="100">
+          </div>
+          <div>
+            <label for="aiModel">文本模型（可选）</label>
+            <input id="aiModel" type="text" placeholder="留空用标题模型">
+          </div>
+        </div>
+        <button class="ghost" id="btnAiThemes" style="width:100%">AI 生成主题</button>
+        <div class="hint" id="aiHint">生成后自动切到「AI 主题策划」并按主题条数出图；组数即主题条数。</div>
+        <textarea id="aiThemesPreview" rows="6" readonly placeholder="尚未生成主题"></textarea>
+        <div class="grp">
+          <h3>统一覆盖（可选）</h3>
+          <div class="meta">留空则用 AI 为每条主题分别给出的值；填写后所有组统一替换成这里的值。</div>
+          <label for="aiStyle">风格</label>
+          <input id="aiStyle" type="text" placeholder="例：厚涂油画风，粗笔触 / impasto oil painting">
+          <label for="aiAmbience">场景氛围</label>
+          <input id="aiAmbience" type="text" placeholder="例：傍晚暖光下的木质客厅 / warm dusk living room">
+          <div class="row">
+            <div>
+              <label for="aiPalette">配色</label>
+              <input id="aiPalette" type="text" placeholder="例：焦糖棕 + 奶油白">
+            </div>
+            <div>
+              <label for="aiPose">姿态 / 构图</label>
+              <input id="aiPose" type="text" placeholder="例：正面直视，微仰">
+            </div>
+          </div>
+          <label for="aiWoman">自定义人物</label>
+          <input id="aiWoman" type="text" placeholder="例：一位 28 岁短发女性，穿米色针织衫">
+          <label for="aiWomanPlace">人物所在场景</label>
+          <input id="aiWomanPlace" type="text" placeholder="例：坐在窗边的浅色布艺沙发上">
+          <label for="aiWomanFace">人物面部特征（可选）</label>
+          <input id="aiWomanFace" type="text" placeholder="例：圆脸，高颧骨">
+        </div>
+      </div>
+    </div>
+
+    <div class="card collapsible collapsed" id="stdCard">
+      <h2>主题与画面自定义<span class="chev">▾</span></h2>
+      <div class="collapse-body">
+        <label for="customSubject">自定义主题（主体描述）</label>
+        <input id="customSubject" type="text" placeholder="例：戴围巾的柴犬 / a shiba inu wearing a scarf">
+        <label for="customStyle">自定义风格</label>
+        <input id="customStyle" type="text" placeholder="例：水彩晕染风，柔和低饱和配色 / soft watercolour, muted palette">
+        <label for="customAmbience">自定义场景氛围</label>
+        <input id="customAmbience" type="text" placeholder="例：午后阳光的木质客厅 / a sunlit oak-floored living room">
+        <label for="customPalette">自定义配色</label>
+        <input id="customPalette" type="text" placeholder="例：奶油白、鼠尾草绿与浅木色 / cream, sage green and pale oak">
+        <label for="customComposition">自定义构图 / 姿态</label>
+        <input id="customComposition" type="text" placeholder="例：侧身 45° 展示，头部微微转向镜头 / three-quarter view, head turned slightly">
+        <label for="customSurface">自定义材质</label>
+        <input id="customSurface" type="text" placeholder="例：粗织亚麻，哑光手感 / coarse linen, matte finish">
+        <label for="customOutline">轮廓编号（可选，三段数字）</label>
+        <input id="customOutline" type="text" placeholder="例：10-06-14（留空则按种子生成）">
+        <label for="customWoman">自定义人物</label>
+        <input id="customWoman" type="text" placeholder="例：一位 28 岁短发女性，穿米色针织衫">
+        <label for="customWomanPlace">人物所在场景</label>
+        <input id="customWomanPlace" type="text" placeholder="例：坐在窗边的浅色布艺沙发上">
+        <label for="customWomanFace">人物面部特征（可选）</label>
+        <input id="customWomanFace" type="text" placeholder="例：圆脸，高颧骨">
+        <label for="stdBackdrop">背景（仅标准图）</label>
+        <input id="stdBackdrop" type="text" placeholder="留空：纯白无缝影棚背景">
+        <label for="stdLight">光线（仅标准图）</label>
+        <input id="stdLight" type="text" placeholder="留空：左上 45° 柔和均匀光">
+        <label for="stdLens">镜头 / 拍摄风格（仅标准图）</label>
+        <input id="stdLens" type="text" placeholder="留空：50mm 商业产品照">
+        <label for="stdScale">主体占画面比例（%）</label>
+        <input id="stdScale" type="number" min="10" max="95" placeholder="留空：72">
+        <label for="stdExtra">附加要求（仅标准图）</label>
+        <textarea id="stdExtra" rows="3" placeholder="例：抱枕下方保留一点柔和接触阴影；织物改为亚麻质感"></textarea>
+        <div class="hint">全部留空即完全随机；填写后只替换对应部分，闭合实心、恰好一个、无文字等硬约束始终保留。</div>
+      </div>
     </div>
   </div>
 
@@ -217,6 +302,7 @@ let previewData = null;
 // 已点「停止生成」：等当前组跑完，期间轮询不再覆盖提示文案
 let stopping = false;
 // const BASE = "/xrai";
+let aiThemeList=[];
 const BASE = "";
 function upgrades(){
   const f=[];
@@ -224,6 +310,34 @@ function upgrades(){
   if($('upSubject').checked) f.push('subject_is_pillow');
   if($('upSmooth').checked) f.push('smooth_contour');
   return f;
+}
+
+function customTheme(){
+  const o={};
+  [['subject','customSubject'],['style','customStyle'],['ambience','customAmbience'],
+   ['palette','customPalette'],['composition','customComposition'],
+   ['surface','customSurface'],['outline','customOutline'],
+   ['woman','customWoman'],['woman_place','customWomanPlace'],
+   ['woman_face','customWomanFace']].forEach(([key,id])=>{
+    const v=$(id).value.trim();
+    if(v) o[key]=v;
+  });
+  return o;
+}
+
+function stdOptions(){
+  const o={};
+  const backdrop=$('stdBackdrop').value.trim();
+  const light=$('stdLight').value.trim();
+  const lens=$('stdLens').value.trim();
+  const scale=parseInt($('stdScale').value,10);
+  const extra=$('stdExtra').value.trim();
+  if(backdrop) o.backdrop=backdrop;
+  if(light) o.light=light;
+  if(lens) o.lens=lens;
+  if(!isNaN(scale)) o.scale=scale;
+  if(extra) o.extra=extra;
+  return o;
 }
 
 function setStatus(text, cls){
@@ -352,11 +466,56 @@ async function testImageUrl(){
   }catch(e){ setCfgStatus('测试失败: '+e.message,'err'); }
 }
 
+async function aiThemes(){
+  const name=$('aiGroupName').value.trim();
+  if(!name){ setStatus('请先填写主题组名称','err'); return; }
+  $('btnAiThemes').disabled=true;
+  setStatus('正在让模型策划主题…');
+  try{
+    const r=await fetch(`${BASE}/api/ai_themes`,{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({group_name:name,
+        theme_count:parseInt($('aiCount').value,10)||50,
+        model:$('aiModel').value.trim()})});
+    const j=await r.json();
+    if(j.error){ setStatus(j.error,'err'); return; }
+    aiThemeList=j.themes||[];
+    if(!aiThemeList.length){ setStatus('模型没有返回主题，请重试','err'); return; }
+    $('aiThemesPreview').value=aiThemeList.map((t,i)=>
+      `${i+1}. ${t.name} — ${t.subject}\n    风格:${t.style} | 配色:${t.palette} | 姿态:${t.pose} | 氛围:${t.ambience}`
+    ).join('\n');
+    setStatus(`已生成 ${aiThemeList.length} 条主题（${j.model}），已切换到「AI 主题策划」并按主题条数开始出图…`,'ok');
+    $('group').value='ai';   // 出图只认「AI 主题策划」分组
+    if($('run').disabled){ setStatus('正在生成中，等当前任务结束再试','err'); return; }
+    await doRun();   // 主题生成后直接开始出图
+  }catch(e){ setStatus('主题生成失败: '+e.message,'err'); }
+  finally{ $('btnAiThemes').disabled=false; }
+}
+
+function aiOverrides(){
+  const o={};
+  [['style','aiStyle'],['ambience','aiAmbience'],['palette','aiPalette'],
+   ['pose','aiPose'],['woman','aiWoman'],['woman_place','aiWomanPlace'],
+   ['woman_face','aiWomanFace']].forEach(([key,id])=>{
+    const v=$(id).value.trim();
+    if(v) o[key]=v;
+  });
+  return o;
+}
+
+// AI 主题 + 统一覆盖：填写了覆盖项的，替换掉 AI 给的那一项
+function aiThemePayload(){
+  const ov=aiOverrides();
+  return aiThemeList.map(t=>Object.assign({}, t, ov));
+}
+
 async function doPreview(){
   setStatus('正在生成提示词…');
   const body={group:$('group').value||null, seed:$('seed').value||null,
+              ...customTheme(), std:stdOptions(),
               count:parseInt($('count').value,10), upgrade:upgrades(),
               size_cm:parseInt($('sizecm').value,10)};
+  if($('group').value==='ai') body.themes=aiThemePayload().slice(0,1);
   try{
     const r=await fetch(`${BASE}/api/preview`,{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -384,11 +543,18 @@ async function doPreview(){
 }
 
 async function doRun(){
+  const isAi=$('group').value==='ai';
+  if(isAi){
+    if(!aiThemeList.length){ setStatus('请先点「AI 生成主题」','err'); return; }
+    $('groups').value=aiThemeList.length;   // 组数 = AI 主题条数
+  }
   const body={group:$('group').value||null, seed:$('seed').value||null,
+              ...customTheme(), std:stdOptions(),
               count:parseInt($('count').value,10), groups:parseInt($('groups').value,10),
               size_cm:parseInt($('sizecm').value,10), category:$('category').value,
               upgrade:upgrades(), ai_title:$('cfgAiTitle').checked,
               title_model:$('cfgTitleModel').value.trim()};
+  if(isAi) body.themes=aiThemePayload();
   $('run').disabled=true;
   $('stop').disabled=false;
   stopping=false;
@@ -553,6 +719,7 @@ async function openOutputDir(){
 }
 
 $('prev').onclick=doPreview;
+$('btnAiThemes').onclick=aiThemes;
 $('run').onclick=doRun;
 $('stop').onclick=doStop;
 $('btnCopyPrompt').onclick=copyPrompt;
@@ -563,7 +730,7 @@ $('btnTest').onclick=testConfig;
 $('btnTestImg').onclick=testImageUrl;
 loadGroups();
 loadConfig();
-['apiCard','promptCard','resultsCard'].forEach(id=>{
+['apiCard','aiCard','stdCard','promptCard','resultsCard'].forEach(id=>{
   const card=$(id);
   card.querySelector('h2').addEventListener('click',
     ()=>card.classList.toggle('collapsed'));

@@ -607,6 +607,142 @@ def generate_vision_title(config, image_bytes, category="pillow-shape", timeout=
     return text
 
 
+def chat_text(config, system, user, model=None, max_tokens=2000,
+              temperature=0.9, timeout=180):
+    """Plain text /chat/completions call on the configured relay.
+
+    Reuses base / api_key / proxy from the image backend config. Returns the
+    model's text. Raises ImageError with an actionable message on failure.
+    """
+    config = dict(config or {})
+    base = normalize_base(config.get("base") or "")
+    if not base:
+        raise ImageError("未配置 API 地址 (base)，无法调用文本模型", code="config")
+    model = str(model or config.get("title_model") or "gpt-4o").strip() or "gpt-4o"
+    low = model.lower()
+    if any(t in low for t in ("image", "dall", "seedream", "cogview", "kolors", "midjourney")):
+        raise ImageError(
+            "模型 '%s' 是图像生成模型，不支持 /chat/completions。"
+            "请填文本模型（如 gpt-4o、gpt-4.1、qwen-plus）。" % model,
+            code="config")
+    api_key = str(config.get("api_key") or "").strip()
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "max_tokens": int(max_tokens),
+        "temperature": float(temperature),
+    }
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "User-Agent": BROWSER_UA,
+    }
+    if api_key:
+        headers["Authorization"] = "Bearer " + api_key
+    transport = Transport(
+        timeout=float(timeout),
+        proxy=config.get("proxy", ""),
+        use_env_proxy=bool(config.get("use_env_proxy", True)),
+        insecure=bool(config.get("insecure", False)),
+        ca_bundle=config.get("ca_bundle", ""),
+    )
+    try:
+        response = transport.send("POST", join_url(base, "/chat/completions"),
+                                  body=body, headers=headers, timeout=float(timeout))
+    except TransportError as exc:
+        raise ImageError("文本模型请求失败: %s" % str(exc)[:300],
+                         code="net", retryable=True)
+    raw = response.body
+    if response.status >= 400:
+        detail = raw.decode("utf-8", "replace")[:300]
+        try:
+            parsed = json.loads(detail)
+            err = parsed.get("error") if isinstance(parsed, dict) else ""
+            if isinstance(err, dict):
+                detail = err.get("message") or err.get("code") or detail
+        except Exception:
+            pass
+        raise ImageError("文本模型返回 HTTP %s: %s" % (response.status, detail),
+                         code="http_%s" % response.status)
+    try:
+        reply = json.loads(raw.decode("utf-8", "replace"))
+    except Exception:
+        raise ImageError("文本模型返回了非 JSON 内容", code="bad_reply")
+    text = _extract_chat_text(reply).strip()
+    if not text:
+        raise ImageError("文本模型未返回文本内容", code="bad_reply")
+    return text
+
+
+_THEME_SYSTEM = (
+    "You are a product-design planner for shaped die-cut printed throw pillows. "
+    "Reply with ONE JSON array only, no prose, no markdown fences. "
+    "Each element is an object with exactly these keys: "
+    "name (short Chinese theme name), subject (English, ONE recognizable printed subject, "
+    "no brands, no readable text, no copyrighted characters), "
+    "kind (exactly \"animal\" for a living creature, otherwise \"object\"), "
+    "style (short English print style phrase), palette (short English colour phrase), "
+    "pose (short English pose / composition phrase), "
+    "ambience (short English home-interior scene phrase). "
+    "Every item must be distinct in subject, style, palette and pose."
+)
+
+
+def _strip_json_array(text):
+    text = str(text or "").strip()
+    if text.startswith("```"):
+        text = text.split("```")[1] if "```" in text[3:] else text.strip("`")
+        text = text[text.find("["):] if "[" in text else text
+    start, end = text.find("["), text.rfind("]")
+    if start < 0 or end <= start:
+        raise ImageError("主题模型未返回 JSON 数组", code="bad_reply")
+    try:
+        data = json.loads(text[start:end + 1])
+    except Exception as exc:
+        raise ImageError("主题模型 JSON 解析失败: %s" % str(exc)[:200], code="bad_reply")
+    if not isinstance(data, list):
+        raise ImageError("主题模型返回的不是数组", code="bad_reply")
+    return data
+
+
+def generate_theme_ideas(config, group_name, count=50, model=None, timeout=240):
+    """Ask the text model for N concrete themes under a user-defined group."""
+    count = max(1, min(int(count or 50), 100))
+    user = (
+        "主题组：%s。请给出 %d 个互不重复的具体主题，适合印在异形抱枕上；"
+        "风格、配色、姿态、场景氛围都要有变化；不要品牌、不要可读文字、不要版权角色；"
+        "subject 用英文描述单一可识别主体。"
+        % (str(group_name or "").strip() or "创意抱枕", count)
+    )
+    text = chat_text(config, _THEME_SYSTEM, user, model=model,
+                     max_tokens=min(16000, 220 * count), temperature=0.95,
+                     timeout=timeout)
+    items = []
+    for row in _strip_json_array(text):
+        if not isinstance(row, dict):
+            continue
+        item = {
+            "name": str(row.get("name") or "").strip()[:40],
+            "subject": str(row.get("subject") or "").strip()[:300],
+            "kind": "animal" if str(row.get("kind") or "").strip().lower() == "animal" else "object",
+            "style": str(row.get("style") or "").strip()[:200],
+            "palette": str(row.get("palette") or "").strip()[:200],
+            "pose": str(row.get("pose") or "").strip()[:200],
+            "ambience": str(row.get("ambience") or "").strip()[:200],
+        }
+        if not item["subject"]:
+            continue
+        item["name"] = item["name"] or item["subject"][:24]
+        items.append(item)
+    if not items:
+        raise ImageError("主题模型没有返回可用主题", code="bad_reply")
+    return items[:count]
+
+
 # ---------------------------------------------------------------------------
 # Local WorkBuddy skill backend (hunyuan-image-nowm)
 # ---------------------------------------------------------------------------

@@ -37,7 +37,8 @@ if sys_path not in sys.path:
 from oneclick_pillow import pipeline, prompts, themes  # noqa: E402
 from oneclick_pillow import titles as title_tool  # noqa: E402
 from oneclick_pillow.backends import (  # noqa: E402
-    ImageError, build_backend, generate_vision_title, join_url, normalize_base,
+    ImageError, build_backend, generate_theme_ideas, generate_vision_title,
+    join_url, normalize_base,
 )
 
 WEB_DIR = HERE / "web"
@@ -215,6 +216,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._preview(self._body())
             if path == "/api/generate":
                 return self._generate(self._body())
+            if path == "/api/ai_themes":
+                return self._ai_themes(self._body())
             if path == "/api/backend/test":
                 return self._test_backend(self._body())
             if path == "/api/backend/test-image":
@@ -402,13 +405,70 @@ class Handler(BaseHTTPRequestHandler):
         ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
         return self._send(200, target.read_bytes(), ctype)
 
+    def _ai_themes(self, body):
+        """让文本模型按用户给的主题组生成一批具体主题。"""
+        group_name = str(body.get("group_name") or "").strip()
+        if not group_name:
+            return self._json({"error": "请先填写主题组名称"}, 400)
+        count = int(body.get("theme_count") or 50)
+        config = dict(self.server.app_config.get("backend") or {})
+        model = str(body.get("model") or "").strip() or None
+        try:
+            items = generate_theme_ideas(config, group_name, count=count, model=model)
+        except ImageError as exc:
+            return self._json({"error": str(exc)}, 400)
+        return self._json({"ok": True, "group_name": group_name,
+                           "model": model or config.get("title_model") or "gpt-4o",
+                           "themes": items})
+
     def _preview(self, body):
         group = body.get("group") or None
         seed = body.get("seed")
         seed = int(seed) if seed not in (None, "") else None
-        theme = themes.random_theme(group_key=group, seed=seed)
+        subject = str(body.get("subject") or "").strip()
+        style = str(body.get("style") or "").strip()
+        ambience = str(body.get("ambience") or "").strip()
+        palette = str(body.get("palette") or "").strip()
+        composition = str(body.get("composition") or "").strip()
+        surface = str(body.get("surface") or "").strip()
+        outline = str(body.get("outline") or "").strip()
+        woman = str(body.get("woman") or "").strip()
+        woman_place = str(body.get("woman_place") or "").strip()
+        woman_face = str(body.get("woman_face") or "").strip()
+        ai_themes = body.get("themes") if isinstance(body.get("themes"), list) else []
+        if group == themes.AI_GROUP_KEY:
+            if not ai_themes:
+                return self._json({"error": "请先点「AI 生成主题」再预览"}, 400)
+            item = ai_themes[0] if isinstance(ai_themes[0], dict) else {}
+            if not str(item.get("subject") or "").strip():
+                return self._json({"error": "AI 主题缺少主体描述"}, 400)
+            theme = themes.custom_theme(
+                group, str(item.get("subject") or ""), seed=seed,
+                style=str(item.get("style") or style),
+                ambience=str(item.get("ambience") or ambience),
+                palette=str(item.get("palette") or palette),
+                composition=str(item.get("pose") or composition),
+                surface=surface, outline=outline,
+                woman=str(item.get("woman") or woman),
+                woman_place=str(item.get("woman_place") or woman_place),
+                woman_face=str(item.get("woman_face") or woman_face),
+                label=str(item.get("name") or ""),
+                kind=str(item.get("kind") or ""))
+        elif (subject or style or ambience or palette or composition or surface
+                or outline or woman or woman_place or woman_face):
+            try:
+                theme = themes.custom_theme(
+                    group, subject, seed=seed, style=style, ambience=ambience,
+                    palette=palette, composition=composition,
+                    surface=surface, outline=outline, woman=woman,
+                    woman_place=woman_place, woman_face=woman_face)
+            except ValueError as exc:
+                return self._json({"error": str(exc)}, 400)
+        else:
+            theme = themes.random_theme(group_key=group, seed=seed)
         upgrades = prompts.Upgrades.from_flags(body.get("upgrade") or [])
-        std = prompts.standard_prompt(theme, upgrades)
+        std_options = prompts.StandardOptions.from_mapping(body.get("std"))
+        std = prompts.standard_prompt(theme, upgrades, options=std_options)
         _slots, scenes = prompts.scene_prompts(
             theme, count=int(body.get("count") or 9), upgrades=upgrades,
             size_cm=int(body.get("size_cm") or 40),
@@ -428,6 +488,7 @@ class Handler(BaseHTTPRequestHandler):
         count = int(body.get("count") or 9)
         group_count = int(body.get("groups") or 1)
         upgrades = prompts.Upgrades.from_flags(body.get("upgrade") or [])
+        std_options = prompts.StandardOptions.from_mapping(body.get("std"))
 
         config = dict(self.server.app_config)
         root = Path(config.get("output_root") or (HERE / "output")).resolve()
@@ -474,9 +535,59 @@ class Handler(BaseHTTPRequestHandler):
 
             title_provider = make_title_provider(tcfg)
 
-        theme_rows = [themes.random_theme(group_key=group,
-                                          seed=(seed + i) if seed is not None else None)
-                      for i in range(group_count)]
+        theme_rows = []
+        ai_themes = body.get("themes") if isinstance(body.get("themes"), list) else []
+        subject = str(body.get("subject") or "").strip()
+        style = str(body.get("style") or "").strip()
+        ambience = str(body.get("ambience") or "").strip()
+        palette = str(body.get("palette") or "").strip()
+        composition = str(body.get("composition") or "").strip()
+        surface = str(body.get("surface") or "").strip()
+        outline = str(body.get("outline") or "").strip()
+        woman = str(body.get("woman") or "").strip()
+        woman_place = str(body.get("woman_place") or "").strip()
+        woman_face = str(body.get("woman_face") or "").strip()
+        if group == themes.AI_GROUP_KEY:
+            # AI 主题策划：组数直接等于 AI 主题条数，一条主题就是一组。
+            if not ai_themes:
+                return self._json({"error": "请先点「AI 生成主题」"}, 400)
+            try:
+                for i, item in enumerate(ai_themes):
+                    item = item if isinstance(item, dict) else {}
+                    theme_rows.append(themes.custom_theme(
+                        group, str(item.get("subject") or ""),
+                        seed=(seed + i) if seed is not None else None,
+                        style=str(item.get("style") or style),
+                        ambience=str(item.get("ambience") or ambience),
+                        palette=str(item.get("palette") or palette),
+                        composition=str(item.get("pose") or composition),
+                        surface=surface, outline=outline,
+                        woman=str(item.get("woman") or woman),
+                        woman_place=str(item.get("woman_place") or woman_place),
+                        woman_face=str(item.get("woman_face") or woman_face),
+                        label=str(item.get("name") or ""),
+                        kind=str(item.get("kind") or "")))
+            except ValueError as exc:
+                return self._json({"error": str(exc)}, 400)
+            group_count = len(theme_rows)
+        elif (subject or style or ambience or palette or composition or surface
+                or outline or woman or woman_place or woman_face):
+            # 自定义主体是同一个主体，多组只会重复，固定为 1 组；
+            # 其余自定义项仍可按组数生成不同主题。
+            if subject:
+                group_count = 1
+            for i in range(group_count):
+                theme_rows.append(themes.custom_theme(
+                    group, subject,
+                    seed=(seed + i) if seed is not None else None,
+                    style=style, ambience=ambience, palette=palette,
+                    composition=composition, surface=surface, outline=outline,
+                    woman=woman, woman_place=woman_place,
+                    woman_face=woman_face))
+        else:
+            theme_rows = [themes.random_theme(group_key=group,
+                                              seed=(seed + i) if seed is not None else None)
+                          for i in range(group_count)]
 
         job_id = uuid.uuid4().hex[:12]
         base_dir = root / batch
@@ -554,6 +665,7 @@ class Handler(BaseHTTPRequestHandler):
                         category=body.get("category") or "pillow-shape",
                         progress=pg,
                         title_provider=title_provider,
+                        std_options=std_options,
                     )
                     result = pipe.run(gdir, theme, batch=batch, group_index=index,
                                       rename=True, title=None,

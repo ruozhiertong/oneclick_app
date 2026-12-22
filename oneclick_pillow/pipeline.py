@@ -172,9 +172,10 @@ def restore_slots(group_dir, batch, group_index, count=9):
 class Pipeline:
     def __init__(self, backend, upgrades=None, count=9, size_cm=40,
                  category="pillow-shape", max_workers=_MAX_PARALLEL, progress=None,
-                 title_provider=None):
+                 title_provider=None, std_options=None):
         self.backend = backend
         self.upgrades = upgrades or prompts.Upgrades()
+        self.std_options = std_options or prompts.StandardOptions()
         self.count = int(count)
         self.size_cm = int(size_cm)
         self.category = category
@@ -208,7 +209,8 @@ class Pipeline:
         # 每次真正出图都换一条微变化短语，保证同主题同提示词也不会得到同一张图；
         # 完整提示词（含该短语）写入 standard_prompt.txt，便于复现。
         variation = prompts.pick_variation(prompts.subject_kind(theme))
-        prompt = prompts.standard_prompt(theme, self.upgrades, variation=variation)
+        prompt = prompts.standard_prompt(theme, self.upgrades, variation=variation,
+                                         options=self.std_options)
         (out_dir / "standard_prompt.txt").write_text(prompt, encoding="utf-8")
         self._emit(0, self.count, "生成标准图（印花基准）…")
         raw = self._call(prompt, None, "standard")

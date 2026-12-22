@@ -224,6 +224,13 @@
    "label": "32 树叶主题",
    "kind": "object_shape",
    "safety": "Keep the leaf botanically recognizable with one broad blade or frond fused into a single closed plush shape; no thin brittle stems, no gaps or slits that would need cutting, no text and no logos."
+  },
+  {
+   "key": "holiday_letters",
+   "no": 33,
+   "label": "33 节日字母",
+   "kind": "object_shape",
+   "safety": "The letter must remain the physical die-cut outline of the sewn pillow itself, with the holiday motifs printed only on that letter shape: no extra words, dates, labels, brand marks, watermarks or separate floating props."
   }
  ],
  "subject_banks": {
@@ -261,6 +268,8 @@
   "letters": "\n大写字母 A|the capital letter A\n大写字母 B|the capital letter B\n大写字母 C|the capital letter C\n大写字母 D|the capital letter D\n大写字母 E|the capital letter E\n大写字母 F|the capital letter F\n大写字母 G|the capital letter G\n大写字母 H|the capital letter H\n大写字母 I|the capital letter I\n大写字母 J|the capital letter J\n大写字母 K|the capital letter K\n大写字母 L|the capital letter L\n大写字母 M|the capital letter M\n大写字母 N|the capital letter N\n大写字母 O|the capital letter O\n大写字母 P|the capital letter P\n大写字母 Q|the capital letter Q\n大写字母 R|the capital letter R\n大写字母 S|the capital letter S\n大写字母 T|the capital letter T\n大写字母 U|the capital letter U\n大写字母 V|the capital letter V\n大写字母 W|the capital letter W\n大写字母 X|the capital letter X\n大写字母 Y|the capital letter Y\n大写字母 Z|the capital letter Z\n小写字母 a|the lowercase letter a\n小写字母 b|the lowercase letter b\n小写字母 c|the lowercase letter c\n小写字母 d|the lowercase letter d\n小写字母 e|the lowercase letter e\n小写字母 f|the lowercase letter f\n小写字母 g|the lowercase letter g\n小写字母 h|the lowercase letter h\n小写字母 i|the lowercase letter i\n小写字母 j|the lowercase letter j\n小写字母 k|the lowercase letter k\n小写字母 l|the lowercase letter l\n小写字母 m|the lowercase letter m\n小写字母 n|the lowercase letter n\n小写字母 o|the lowercase letter o\n小写字母 p|the lowercase letter p\n小写字母 q|the lowercase letter q\n小写字母 r|the lowercase letter r\n小写字母 s|the lowercase letter s\n小写字母 t|the lowercase letter t\n小写字母 u|the lowercase letter u\n小写字母 v|the lowercase letter v\n小写字母 w|the lowercase letter w\n小写字母 x|the lowercase letter x\n小写字母 y|the lowercase letter y\n小写字母 z|the lowercase letter z\n",
   "numbers": "\n数字 0|the numeral 0\n数字 1|the numeral 1\n数字 2|the numeral 2\n数字 3|the numeral 3\n数字 4|the numeral 4\n数字 5|the numeral 5\n数字 6|the numeral 6\n数字 7|the numeral 7\n数字 8|the numeral 8\n数字 9|the numeral 9\n数字 10|the numeral 10\n数字 11|the numeral 11\n数字 12|the numeral 12\n数字 13|the numeral 13\n数字 14|the numeral 14\n数字 15|the numeral 15\n数字 16|the numeral 16\n数字 17|the numeral 17\n数字 18|the numeral 18\n数字 19|the numeral 19\n数字 20|the numeral 20\n数字 21|the numeral 21\n数字 22|the numeral 22\n数字 23|the numeral 23\n数字 24|the numeral 24\n数字 25|the numeral 25\n数字 26|the numeral 26\n数字 27|the numeral 27\n数字 28|the numeral 28\n数字 29|the numeral 29\n数字 30|the numeral 30\n数字 31|the numeral 31\n数字 32|the numeral 32\n数字 33|the numeral 33\n数字 34|the numeral 34\n数字 35|the numeral 35\n数字 36|the numeral 36\n数字 37|the numeral 37\n数字 38|the numeral 38\n数字 39|the numeral 39\n数字 40|the numeral 40\n数字 41|the numeral 41\n数字 42|the numeral 42\n数字 43|the numeral 43\n数字 44|the numeral 44\n数字 45|the numeral 45\n数字 46|the numeral 46\n数字 47|the numeral 47\n数字 48|the numeral 48\n数字 49|the numeral 49\n数字 50|the numeral 50\n数字 51|the numeral 51\n数字 52|the numeral 52\n数字 53|the numeral 53\n数字 54|the numeral 54\n数字 55|the numeral 55\n数字 56|the numeral 56\n数字 57|the numeral 57\n数字 58|the numeral 58\n数字 59|the numeral 59\n数字 60|the numeral 60\n数字 61|the numeral 61\n数字 62|the numeral 62\n数字 63|the numeral 63\n数字 64|the numeral 64\n数字 65|the numeral 65\n数字 66|the numeral 66\n数字 67|the numeral 67\n数字 68|the numeral 68\n数字 69|the numeral 69\n数字 70|the numeral 70\n数字 71|the numeral 71\n数字 72|the numeral 72\n数字 73|the numeral 73\n数字 74|the numeral 74\n数字 75|the numeral 75\n数字 76|the numeral 76\n数字 77|the numeral 77\n数字 78|the numeral 78\n数字 79|the numeral 79\n数字 80|the numeral 80\n数字 81|the numeral 81\n数字 82|the numeral 82\n数字 83|the numeral 83\n数字 84|the numeral 84\n数字 85|the numeral 85\n数字 86|the numeral 86\n数字 87|the numeral 87\n数字 88|the numeral 88\n数字 89|the numeral 89\n数字 90|the numeral 90\n数字 91|the numeral 91\n数字 92|the numeral 92\n数字 93|the numeral 93\n数字 94|the numeral 94\n数字 95|the numeral 95\n数字 96|the numeral 96\n数字 97|the numeral 97\n数字 98|the numeral 98\n数字 99|the numeral 99\n",
   "leaves": "\n银杏叶|ginkgo leaf\n枫叶|maple leaf\n红枫叶|red japanese maple leaf\n橡树叶|oak leaf\n竹叶|bamboo leaf\n荷叶|lily pad leaf\n三叶草|clover leaf\n四叶草|four-leaf clover\n蕨叶|fern frond\n棕榈叶|palm leaf\n龟背竹叶|monstera leaf\n琴叶榕叶|fiddle-leaf fig leaf\n尤加利叶|eucalyptus leaf\n橄榄枝|olive branch leaf\n月桂叶|laurel leaf\n柳叶|willow leaf\n杨树叶|aspen leaf\n桦树叶|birch leaf\n松针|pine needle cluster\n柏树枝|cypress sprig\n苏铁叶|cycad frond\n铁树羽叶|sago palm frond\n芭蕉叶|banana leaf\n龟背竹幼叶|young monstera leaf\n绿萝叶|pothos leaf\n常春藤叶|ivy leaf\n葡萄叶|grape leaf\n无花果叶|fig leaf\n桑叶|mulberry leaf\n茶树嫩叶|young tea leaf\n咖啡树叶|coffee plant leaf\n芒果叶|mango leaf\n橡皮树叶|rubber plant leaf\n散尾葵叶|areca palm frond\n天堂鸟叶|bird of paradise leaf\n芦苇叶|reed leaf\n香蒲叶|cattail leaf\n睡莲叶|water lily leaf\n浮萍|duckweed cluster\n海藻叶|seaweed frond\n海带片|kelp blade\n蒲公英叶|dandelion leaf\n荨麻叶|nettle leaf\n车前草叶|plantain leaf\n芦荟叶|aloe leaf\n多肉莲座|succulent rosette leaf\n仙人掌掌片|cactus pad\n裂叶龟背竹|split monstera leaf\n棕榈幼叶|young palm frond\n芭蕉新叶|new banana leaf\n扇形银杏叶|fan-shaped ginkgo leaf\n鸡爪槭叶|japanese maple leaf\n复叶槭叶|box elder leaf\n榆树叶|elm leaf\n榉树叶|zelkova leaf\n樟树叶|camphor leaf\n木兰叶|magnolia leaf\n桂花树叶|osmanthus leaf\n枇杷叶|loquat leaf\n桃树叶|peach leaf\n樱花树叶|cherry leaf\n梨树叶|pear leaf\n苹果叶|apple leaf\n石榴叶|pomegranate leaf\n柿子叶|persimmon leaf\n板栗叶|chestnut leaf\n核桃叶|walnut leaf\n白蜡树叶|ash leaf\n椴树叶|linden leaf\n山毛榉叶|beech leaf\n女贞叶|privet leaf\n冬青叶|holly leaf\n杜鹃叶|azalea leaf\n山茶叶|camellia leaf\n茶树老叶|mature tea leaf\n薄荷叶|mint leaf\n罗勒叶|basil leaf\n迷迭香枝|rosemary sprig\n百里香枝|thyme sprig\n鼠尾草叶|sage leaf\n薰衣草枝|lavender sprig\n柠檬叶|lemon leaf\n柑橘叶|citrus leaf\n香茅叶|lemongrass blade\n姜叶|ginger leaf\n芋叶|taro leaf\n慈姑叶|arrowhead leaf\n菖蒲叶|sweet flag leaf\n鸢尾叶|iris leaf\n百合叶|lily leaf\n兰花叶|orchid leaf\n秋海棠叶|begonia leaf\n龟甲竹叶|tortoise-shell bamboo leaf\n苔藓团|moss tuft\n地锦叶|creeping vine leaf\n爬山虎叶|virginia creeper leaf\n枫杨叶|wingnut leaf\n合欢叶|silk tree leaf\n凤凰木羽叶|flamboyant tree leaf\n蓝花楹叶|jacaranda leaf\n"
+,
+  "holiday_letters": "\n圣诞字母 A|the capital letter A with Christmas decorations\n万圣字母 A|the capital letter A with Halloween decorations\n新年字母 A|the capital letter A with New Year celebration decorations\n情人节字母 A|the capital letter A with Valentine's Day decorations\n圣诞字母 B|the capital letter B with Christmas decorations\n万圣字母 B|the capital letter B with Halloween decorations\n新年字母 B|the capital letter B with New Year celebration decorations\n情人节字母 B|the capital letter B with Valentine's Day decorations\n圣诞字母 C|the capital letter C with Christmas decorations\n万圣字母 C|the capital letter C with Halloween decorations\n新年字母 C|the capital letter C with New Year celebration decorations\n情人节字母 C|the capital letter C with Valentine's Day decorations\n圣诞字母 D|the capital letter D with Christmas decorations\n万圣字母 D|the capital letter D with Halloween decorations\n新年字母 D|the capital letter D with New Year celebration decorations\n情人节字母 D|the capital letter D with Valentine's Day decorations\n圣诞字母 E|the capital letter E with Christmas decorations\n万圣字母 E|the capital letter E with Halloween decorations\n新年字母 E|the capital letter E with New Year celebration decorations\n情人节字母 E|the capital letter E with Valentine's Day decorations\n圣诞字母 F|the capital letter F with Christmas decorations\n万圣字母 F|the capital letter F with Halloween decorations\n新年字母 F|the capital letter F with New Year celebration decorations\n情人节字母 F|the capital letter F with Valentine's Day decorations\n圣诞字母 G|the capital letter G with Christmas decorations\n万圣字母 G|the capital letter G with Halloween decorations\n新年字母 G|the capital letter G with New Year celebration decorations\n情人节字母 G|the capital letter G with Valentine's Day decorations\n圣诞字母 H|the capital letter H with Christmas decorations\n万圣字母 H|the capital letter H with Halloween decorations\n新年字母 H|the capital letter H with New Year celebration decorations\n情人节字母 H|the capital letter H with Valentine's Day decorations\n圣诞字母 I|the capital letter I with Christmas decorations\n万圣字母 I|the capital letter I with Halloween decorations\n新年字母 I|the capital letter I with New Year celebration decorations\n情人节字母 I|the capital letter I with Valentine's Day decorations\n圣诞字母 J|the capital letter J with Christmas decorations\n万圣字母 J|the capital letter J with Halloween decorations\n新年字母 J|the capital letter J with New Year celebration decorations\n情人节字母 J|the capital letter J with Valentine's Day decorations\n圣诞字母 K|the capital letter K with Christmas decorations\n万圣字母 K|the capital letter K with Halloween decorations\n新年字母 K|the capital letter K with New Year celebration decorations\n情人节字母 K|the capital letter K with Valentine's Day decorations\n圣诞字母 L|the capital letter L with Christmas decorations\n万圣字母 L|the capital letter L with Halloween decorations\n新年字母 L|the capital letter L with New Year celebration decorations\n情人节字母 L|the capital letter L with Valentine's Day decorations\n圣诞字母 M|the capital letter M with Christmas decorations\n万圣字母 M|the capital letter M with Halloween decorations\n新年字母 M|the capital letter M with New Year celebration decorations\n情人节字母 M|the capital letter M with Valentine's Day decorations\n圣诞字母 N|the capital letter N with Christmas decorations\n万圣字母 N|the capital letter N with Halloween decorations\n新年字母 N|the capital letter N with New Year celebration decorations\n情人节字母 N|the capital letter N with Valentine's Day decorations\n圣诞字母 O|the capital letter O with Christmas decorations\n万圣字母 O|the capital letter O with Halloween decorations\n新年字母 O|the capital letter O with New Year celebration decorations\n情人节字母 O|the capital letter O with Valentine's Day decorations\n圣诞字母 P|the capital letter P with Christmas decorations\n万圣字母 P|the capital letter P with Halloween decorations\n新年字母 P|the capital letter P with New Year celebration decorations\n情人节字母 P|the capital letter P with Valentine's Day decorations\n圣诞字母 Q|the capital letter Q with Christmas decorations\n万圣字母 Q|the capital letter Q with Halloween decorations\n新年字母 Q|the capital letter Q with New Year celebration decorations\n情人节字母 Q|the capital letter Q with Valentine's Day decorations\n圣诞字母 R|the capital letter R with Christmas decorations\n万圣字母 R|the capital letter R with Halloween decorations\n新年字母 R|the capital letter R with New Year celebration decorations\n情人节字母 R|the capital letter R with Valentine's Day decorations\n圣诞字母 S|the capital letter S with Christmas decorations\n万圣字母 S|the capital letter S with Halloween decorations\n新年字母 S|the capital letter S with New Year celebration decorations\n情人节字母 S|the capital letter S with Valentine's Day decorations\n圣诞字母 T|the capital letter T with Christmas decorations\n万圣字母 T|the capital letter T with Halloween decorations\n新年字母 T|the capital letter T with New Year celebration decorations\n情人节字母 T|the capital letter T with Valentine's Day decorations\n圣诞字母 U|the capital letter U with Christmas decorations\n万圣字母 U|the capital letter U with Halloween decorations\n新年字母 U|the capital letter U with New Year celebration decorations\n情人节字母 U|the capital letter U with Valentine's Day decorations\n圣诞字母 V|the capital letter V with Christmas decorations\n万圣字母 V|the capital letter V with Halloween decorations\n新年字母 V|the capital letter V with New Year celebration decorations\n情人节字母 V|the capital letter V with Valentine's Day decorations\n圣诞字母 W|the capital letter W with Christmas decorations\n万圣字母 W|the capital letter W with Halloween decorations\n新年字母 W|the capital letter W with New Year celebration decorations\n情人节字母 W|the capital letter W with Valentine's Day decorations\n圣诞字母 X|the capital letter X with Christmas decorations\n万圣字母 X|the capital letter X with Halloween decorations\n新年字母 X|the capital letter X with New Year celebration decorations\n情人节字母 X|the capital letter X with Valentine's Day decorations\n圣诞字母 Y|the capital letter Y with Christmas decorations\n万圣字母 Y|the capital letter Y with Halloween decorations\n新年字母 Y|the capital letter Y with New Year celebration decorations\n情人节字母 Y|the capital letter Y with Valentine's Day decorations\n圣诞字母 Z|the capital letter Z with Christmas decorations\n万圣字母 Z|the capital letter Z with Halloween decorations\n新年字母 Z|the capital letter Z with New Year celebration decorations\n情人节字母 Z|the capital letter Z with Valentine's Day decorations\n"
  },
  "profile_sets": {
   "pets": [
@@ -1777,6 +1786,56 @@
    [
     "哑光丝绒款",
     "with a velvet-matte surface and soft directional highlights"
+   ]
+  ],
+  "holiday_letters": [
+   [
+    "圣诞铃铛款",
+    "with tiny printed jingle bells and holly sprigs across the letter shape"
+   ],
+   [
+    "圣诞雪花款",
+    "with delicate snowflake patterns and softly frosted white edges"
+   ],
+   [
+    "圣诞格纹款",
+    "with a warm red and green tartan plaid across the letter shape"
+   ],
+   [
+    "万圣南瓜款",
+    "with small pumpkin motifs and warm orange accents"
+   ],
+   [
+    "万圣蛛网款",
+    "with delicate cobweb patterns and a spooky purple palette"
+   ],
+   [
+    "万圣蝙蝠款",
+    "with small bat silhouettes and a midnight colour palette"
+   ],
+   [
+    "新年烟火款",
+    "with tiny firework bursts and a festive gold-on-red palette"
+   ],
+   [
+    "新年金箔款",
+    "with gold foil confetti and a celebratory shimmer"
+   ],
+   [
+    "情人节爱心款",
+    "with tiny heart motifs and a warm pink-red palette"
+   ],
+   [
+    "情人节玫瑰款",
+    "with small rose motifs and soft romantic shading"
+   ],
+   [
+    "节日彩灯款",
+    "with tiny string-light motifs and warm glowing accents"
+   ],
+   [
+    "节日糖果款",
+    "with candy-cane stripes and sweet festive colours"
    ]
   ]
  },

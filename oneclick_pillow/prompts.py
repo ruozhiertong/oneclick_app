@@ -184,6 +184,36 @@ class Upgrades:
         return self.full_bleed or self.subject_is_pillow or self.smooth_contour
 
 
+class StandardOptions:
+    """GUI 可自定义的标准图拍摄参数，留空即使用模板默认值。"""
+
+    def __init__(self, backdrop="", light="", lens="", scale=0, extra=""):
+        self.backdrop = str(backdrop or "").strip()
+        self.light = str(light or "").strip()
+        self.lens = str(lens or "").strip()
+        try:
+            self.scale = int(scale or 0)
+        except (TypeError, ValueError):
+            self.scale = 0
+        self.scale = self.scale if 10 <= self.scale <= 95 else 0
+        self.extra = str(extra or "").strip()
+
+    @classmethod
+    def from_mapping(cls, data):
+        data = data or {}
+        return cls(
+            backdrop=data.get("backdrop"),
+            light=data.get("light"),
+            lens=data.get("lens"),
+            scale=data.get("scale"),
+            extra=data.get("extra"),
+        )
+
+    @property
+    def any(self):
+        return bool(self.backdrop or self.light or self.lens or self.scale or self.extra)
+
+
 # ---------------------------------------------------------------------------
 # Theme helpers
 # ---------------------------------------------------------------------------
@@ -290,14 +320,17 @@ def outline_description(row):
 # Stage 1 — standard image prompt
 # ---------------------------------------------------------------------------
 
-def standard_prompt(theme, upgrades=None, variation=""):
+def standard_prompt(theme, upgrades=None, variation="", options=None):
     """Build the standard (white background) product prompt.
 
     Port of pillow_gen.py:1540-1549. ``variation`` is an optional cosmetic
     phrase (see STANDARD_VARIATION_SALT) that makes each take different while
-    keeping every product lock intact.
+    keeping every product lock intact. ``options`` (StandardOptions) lets the
+    GUI override the backdrop / light / lens / subject scale and append extra
+    requirements; every default keeps the original text byte-identical.
     """
     upgrades = upgrades or Upgrades()
+    options = options or StandardOptions()
     kind = subject_kind(theme)
     subject = theme.get("subject") or theme.get("animal") or ""
     pose = theme.get("pose") or ""
@@ -307,6 +340,23 @@ def standard_prompt(theme, upgrades=None, variation=""):
         prompt = D.FAST_STANDARD_TEXT_ONLY_TMPL.format(animal=subject, pose=pose)
     else:
         prompt = D.FAST_STANDARD_OBJECT_TEXT_ONLY_TMPL.format(subject=subject, pose=pose)
+
+    if options.backdrop:
+        prompt = prompt.replace(
+            "Use a pure white seamless studio backdrop with no gradient or shadow.",
+            "Use %s." % options.backdrop.rstrip(". "))
+    if options.light:
+        prompt = prompt.replace(
+            "soft even 45-degree light from upper left", options.light.rstrip(". "))
+    if options.lens:
+        prompt = prompt.replace(
+            "50mm commercial product photo", options.lens.rstrip(". "))
+    if options.scale:
+        prompt = prompt.replace(
+            "centered at about 72 percent of the frame",
+            "centered at about %d percent of the frame" % options.scale)
+    if options.extra:
+        prompt += " ADDITIONAL REQUIREMENTS: " + options.extra.rstrip(". ") + "."
 
     if upgrades.full_bleed:
         prompt += " " + FULL_BLEED_ARTWORK_RULE
