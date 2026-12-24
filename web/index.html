@@ -96,11 +96,11 @@
       <div class="row">
         <div>
           <label for="groups">组数</label>
-          <input id="groups" type="number" value="1" min="1" max="100">
+          <input id="groups" type="number" value="1" min="1" max="400">
         </div>
         <div>
           <label for="count">每组张数</label>
-          <input id="count" type="number" value="9" min="7" max="10">
+          <input id="count" type="number" value="8" min="7" max="10">
         </div>
       </div>
 
@@ -142,7 +142,7 @@
         <div class="row">
           <div>
             <label for="aiCount">生成主题数量</label>
-            <input id="aiCount" type="number" value="50" min="1" max="100">
+            <input id="aiCount" type="number" value="50" min="1" max="400">
           </div>
           <div>
             <label for="aiModel">文本模型（可选）</label>
@@ -150,7 +150,7 @@
           </div>
         </div>
         <button class="ghost" id="btnAiThemes" style="width:100%">AI 生成主题</button>
-        <div class="hint" id="aiHint">生成后自动切到「AI 主题策划」并按主题条数出图；组数即主题条数。</div>
+        <div class="hint" id="aiHint">最多 400 条主题，超过 60 条会自动分批请求；生成后自动切到「AI 主题策划」并按主题条数出图，组数即主题条数。</div>
         <textarea id="aiThemesPreview" rows="6" readonly placeholder="尚未生成主题"></textarea>
         <div class="grp">
           <h3>统一覆盖（可选）</h3>

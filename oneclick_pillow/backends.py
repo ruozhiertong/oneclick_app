@@ -709,35 +709,65 @@ def _strip_json_array(text):
     return data
 
 
+THEME_MAX_COUNT = 400
+# 每批条数：主题 JSON 约 100 tokens/条，一次请求太多会被输出长度截断，
+# 超过一批时按批请求再去重累积。
+THEME_BATCH_SIZE = 60
+
+
 def generate_theme_ideas(config, group_name, count=50, model=None, timeout=240):
     """Ask the text model for N concrete themes under a user-defined group."""
-    count = max(1, min(int(count or 50), 100))
-    user = (
-        "主题组：%s。请给出 %d 个互不重复的具体主题，适合印在异形抱枕上；"
-        "风格、配色、姿态、场景氛围都要有变化；不要品牌、不要可读文字、不要版权角色；"
-        "subject 用英文描述单一可识别主体。"
-        % (str(group_name or "").strip() or "创意抱枕", count)
-    )
-    text = chat_text(config, _THEME_SYSTEM, user, model=model,
-                     max_tokens=min(16000, 220 * count), temperature=0.95,
-                     timeout=timeout)
+    count = max(1, min(int(count or 50), THEME_MAX_COUNT))
+    group_name = str(group_name or "").strip() or "创意抱枕"
     items = []
-    for row in _strip_json_array(text):
-        if not isinstance(row, dict):
-            continue
-        item = {
-            "name": str(row.get("name") or "").strip()[:40],
-            "subject": str(row.get("subject") or "").strip()[:300],
-            "kind": "animal" if str(row.get("kind") or "").strip().lower() == "animal" else "object",
-            "style": str(row.get("style") or "").strip()[:200],
-            "palette": str(row.get("palette") or "").strip()[:200],
-            "pose": str(row.get("pose") or "").strip()[:200],
-            "ambience": str(row.get("ambience") or "").strip()[:200],
-        }
-        if not item["subject"]:
-            continue
-        item["name"] = item["name"] or item["subject"][:24]
-        items.append(item)
+    seen = set()
+    while len(items) < count:
+        batch = min(THEME_BATCH_SIZE, count - len(items))
+        extra = ""
+        if items:
+            extra = "这是续写的一批，题材方向要比前面更大胆、更新颖，不要重复常见套路；"
+        user = (
+            "主题组：%s。请给出 %d 个互不重复的具体主题，适合印在异形抱枕上；"
+            "风格、配色、姿态、场景氛围都要有变化；不要品牌、不要可读文字、不要版权角色；"
+            "%s"
+            "subject 用英文描述单一可识别主体。"
+            % (group_name, batch, extra)
+        )
+        try:
+            text = chat_text(config, _THEME_SYSTEM, user, model=model,
+                             max_tokens=min(16000, 220 * batch), temperature=0.95,
+                             timeout=timeout)
+            rows = _strip_json_array(text)
+        except ImageError:
+            if items:
+                break
+            raise
+        added = 0
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            item = {
+                "name": str(row.get("name") or "").strip()[:40],
+                "subject": str(row.get("subject") or "").strip()[:300],
+                "kind": "animal" if str(row.get("kind") or "").strip().lower() == "animal" else "object",
+                "style": str(row.get("style") or "").strip()[:200],
+                "palette": str(row.get("palette") or "").strip()[:200],
+                "pose": str(row.get("pose") or "").strip()[:200],
+                "ambience": str(row.get("ambience") or "").strip()[:200],
+            }
+            if not item["subject"]:
+                continue
+            key = item["subject"].lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            item["name"] = item["name"] or item["subject"][:24]
+            items.append(item)
+            added += 1
+            if len(items) >= count:
+                break
+        if not added:
+            break
     if not items:
         raise ImageError("主题模型没有返回可用主题", code="bad_reply")
     return items[:count]
