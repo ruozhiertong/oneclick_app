@@ -211,6 +211,8 @@ class Handler(BaseHTTPRequestHandler):
         print(path)
         path = path.replace('/xrai','')
         print(path)
+        # print(self._body())
+        # return self._json({"error": "not found"}, 404)
         try:
             if path == "/api/preview":
                 return self._preview(self._body())
@@ -411,10 +413,12 @@ class Handler(BaseHTTPRequestHandler):
         if not group_name:
             return self._json({"error": "请先填写主题组名称"}, 400)
         count = int(body.get("theme_count") or 50)
+        avoid = str(body.get("avoid") or "").strip()
         config = dict(self.server.app_config.get("backend") or {})
         model = str(body.get("model") or "").strip() or None
         try:
-            items = generate_theme_ideas(config, group_name, count=count, model=model)
+            items = generate_theme_ideas(config, group_name, count=count, model=model,
+                                         avoid=avoid)
         except ImageError as exc:
             return self._json({"error": str(exc)}, 400)
         return self._json({"ok": True, "group_name": group_name,
@@ -435,6 +439,7 @@ class Handler(BaseHTTPRequestHandler):
         woman = str(body.get("woman") or "").strip()
         woman_place = str(body.get("woman_place") or "").strip()
         woman_face = str(body.get("woman_face") or "").strip()
+        avoid = str(body.get("avoid") or "").strip()
         ai_themes = body.get("themes") if isinstance(body.get("themes"), list) else []
         if group == themes.AI_GROUP_KEY:
             if not ai_themes:
@@ -453,7 +458,8 @@ class Handler(BaseHTTPRequestHandler):
                 woman_place=str(item.get("woman_place") or woman_place),
                 woman_face=str(item.get("woman_face") or woman_face),
                 label=str(item.get("name") or ""),
-                kind=str(item.get("kind") or ""))
+                kind=str(item.get("kind") or ""),
+                avoid=str(item.get("avoid") or avoid))
         elif (subject or style or ambience or palette or composition or surface
                 or outline or woman or woman_place or woman_face):
             try:
@@ -547,6 +553,7 @@ class Handler(BaseHTTPRequestHandler):
         woman = str(body.get("woman") or "").strip()
         woman_place = str(body.get("woman_place") or "").strip()
         woman_face = str(body.get("woman_face") or "").strip()
+        avoid = str(body.get("avoid") or "").strip()
         if group == themes.AI_GROUP_KEY:
             # AI 主题策划：组数直接等于 AI 主题条数，一条主题就是一组。
             if not ai_themes:
@@ -566,7 +573,8 @@ class Handler(BaseHTTPRequestHandler):
                         woman_place=str(item.get("woman_place") or woman_place),
                         woman_face=str(item.get("woman_face") or woman_face),
                         label=str(item.get("name") or ""),
-                        kind=str(item.get("kind") or "")))
+                        kind=str(item.get("kind") or ""),
+                        avoid=str(item.get("avoid") or avoid)))
             except ValueError as exc:
                 return self._json({"error": str(exc)}, 400)
             group_count = len(theme_rows)

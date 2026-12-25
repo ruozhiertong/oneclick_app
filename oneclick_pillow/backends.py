@@ -30,6 +30,7 @@ import urllib.parse
 import uuid
 import zlib
 
+from .prompts import _avoid_terms
 from .transport import (
     BROWSER_UA, IMAGE_ACCEPT, Response, Transport, TransportError,
     looks_like_image,
@@ -715,10 +716,20 @@ THEME_MAX_COUNT = 400
 THEME_BATCH_SIZE = 60
 
 
-def generate_theme_ideas(config, group_name, count=50, model=None, timeout=240):
-    """Ask the text model for N concrete themes under a user-defined group."""
+def generate_theme_ideas(config, group_name, count=50, model=None, timeout=240, avoid=""):
+    """Ask the text model for N concrete themes under a user-defined group.
+
+    ``avoid`` 是用户填写的禁止词（中文或英文，逗号分隔），主题主体、风格、
+    配色、姿态与场景都不得涉及这些内容。
+    """
     count = max(1, min(int(count or 50), THEME_MAX_COUNT))
     group_name = str(group_name or "").strip() or "创意抱枕"
+    avoid = str(avoid or "").strip()
+    avoid_text = ""
+    terms = _avoid_terms(avoid)
+    if terms:
+        avoid_text = ("必须避免以下内容，主题主体、风格、配色、姿态、场景均不得出现：%s；"
+                      % "、".join(terms))
     items = []
     seen = set()
     while len(items) < count:
@@ -729,9 +740,9 @@ def generate_theme_ideas(config, group_name, count=50, model=None, timeout=240):
         user = (
             "主题组：%s。请给出 %d 个互不重复的具体主题，适合印在异形抱枕上；"
             "风格、配色、姿态、场景氛围都要有变化；不要品牌、不要可读文字、不要版权角色；"
-            "%s"
+            "%s%s"
             "subject 用英文描述单一可识别主体。"
-            % (group_name, batch, extra)
+            % (group_name, batch, avoid_text, extra)
         )
         try:
             text = chat_text(config, _THEME_SYSTEM, user, model=model,

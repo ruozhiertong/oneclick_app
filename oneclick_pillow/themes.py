@@ -110,7 +110,7 @@ def build_theme(group_key, base_index, recipe_index, seed=0, outline_indices=Non
                 custom_style_label=None, custom_ambience=None,
                 custom_palette=None, custom_composition=None, custom_surface=None,
                 custom_woman=None, custom_woman_place=None, custom_woman_face=None,
-                custom_kind=None):
+                custom_kind=None, custom_avoid=None):
     """Compose one complete theme row.
 
     Mirrors pillow_theme_million._base_spec + _recipe_spec, then attaches the
@@ -218,6 +218,7 @@ def build_theme(group_key, base_index, recipe_index, seed=0, outline_indices=Non
         "women": women,
         "outline_indices": list(outline_indices) if outline_indices else None,
         "outline_key": None,
+        "avoid": str(custom_avoid or "").strip(),
         "creative_serial": int(seed),
         "creative_hint": "",
     }
@@ -298,7 +299,8 @@ def parse_outline(text):
 
 def custom_theme(group_key, subject="", seed=None, style="", ambience="",
                  palette="", composition="", surface="", outline="",
-                 woman="", woman_place="", woman_face="", label="", kind=""):
+                 woman="", woman_place="", woman_face="", label="", kind="",
+                 avoid=""):
     """User-supplied subject / style / ambience / recipe / outline / person.
 
     Any combination is allowed (all empty raises). Text may be Chinese or
@@ -340,7 +342,8 @@ def custom_theme(group_key, subject="", seed=None, style="", ambience="",
                        custom_woman=woman or None,
                        custom_woman_place=woman_place or None,
                        custom_woman_face=woman_face or None,
-                       custom_kind=str(kind or "").strip() or None)
+                       custom_kind=str(kind or "").strip() or None,
+                       custom_avoid=str(avoid or "").strip() or None)
 
 
 def legacy_theme(index=0):

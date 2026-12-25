@@ -147,7 +147,7 @@ def run(config_path=None):
     # 原生窗口（系统 WebView）加载页面；webview.start() 阻塞到窗口关闭。
     # confirm_close：关窗前弹系统确认框，避免误点关闭中断正在生成的批次
     # （已生成的图片会保留，未生成的不会继续）。
-    webview.create_window("一键出图", "http://127.0.0.1:%d/" % port,
+    webview.create_window("一键出图 V2.1", "http://127.0.0.1:%d/" % port,
                           width=1280, height=880,
                           js_api=_Api(httpd),
                           confirm_close=True,

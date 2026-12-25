@@ -12,6 +12,7 @@ from the original source by tools/extract_prompt_data.py.
 """
 
 import random
+import re
 
 from . import prompt_data as D
 
@@ -320,6 +321,37 @@ def outline_description(row):
 # Stage 1 — standard image prompt
 # ---------------------------------------------------------------------------
 
+# 用户「禁止出现的内容」里常见的祈使前缀：剥掉后统一并入否定列表，
+# 这样填「仿刺绣」或「避免仿刺绣」都能得到同一个含义。
+_AVOID_PREFIXES = ("避免出现", "避免", "不要出现", "不要", "不得出现", "不得",
+                   "杜绝", "禁止出现", "禁止", "防止", "勿出现", "勿", "不可",
+                   "avoid ", "no ", "never ", "without ", "don't ", "do not ")
+
+
+def _avoid_terms(text):
+    """把用户填写的禁止项拆成条目，并剥掉祈使前缀。"""
+    terms = []
+    for raw in re.split(r"[,，、;；\n]+", str(text or "")):
+        term = raw.strip().strip("。.！!；;").strip()
+        low = term.lower()
+        for prefix in _AVOID_PREFIXES:
+            if low.startswith(prefix):
+                term = term[len(prefix):].strip()
+                low = term.lower()
+        if term:
+            terms.append(term)
+    return terms
+
+
+def _avoid_clause(theme):
+    """禁止段的提示词片段，没有填写时返回空串。"""
+    terms = _avoid_terms(theme.get("avoid"))
+    if not terms:
+        return ""
+    return (" STRICTLY FORBIDDEN, never render any of these: "
+            + ", ".join(terms) + ".")
+
+
 def standard_prompt(theme, upgrades=None, variation="", options=None):
     """Build the standard (white background) product prompt.
 
@@ -387,6 +419,10 @@ def standard_prompt(theme, upgrades=None, variation="", options=None):
             " MICRO VARIATION FOR THIS TAKE (cosmetic only, every lock above still applies): "
             + str(variation).strip() + "."
         )
+
+    avoid = _avoid_clause(theme)
+    if avoid:
+        prompt += avoid
 
     return prompt
 
@@ -622,6 +658,7 @@ def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None, size_cm
     outline_key = str(theme.get("outline_key") or "group-lock")
     scale_rule = _scale_rule(size_cm)
     scale_lock = _scale_lock(size_cm)
+    avoid = _avoid_clause(theme)
 
     out = {}
     for slot in slots:
@@ -644,5 +681,7 @@ def scene_prompts(theme, count=9, use_scene_layouts=True, upgrades=None, size_cm
             prompt += " " + SUBJECT_IS_THE_SILHOUETTE_RULE
         if upgrades.smooth_contour:
             prompt += " " + SMOOTH_CONTOUR_RULE
+        if avoid:
+            prompt += avoid
         out[slot] = prompt
     return slots, out

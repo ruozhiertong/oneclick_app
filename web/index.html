@@ -149,6 +149,9 @@
             <input id="aiModel" type="text" placeholder="留空用标题模型">
           </div>
         </div>
+        <label for="aiAvoid">禁止出现的内容（可选）</label>
+        <textarea id="aiAvoid" rows="2" placeholder="例：文字、logo、人物、骷髅、武器、血腥"></textarea>
+        <div class="hint">可填名词或要求：如「文字、logo、仿刺绣、仿毛绒、夸张渲染」，也可写「避免仿刺绣」；逗号或换行分隔。规划主题时规避，同时写入提示词的 FORBIDDEN 段。</div>
         <button class="ghost" id="btnAiThemes" style="width:100%">AI 生成主题</button>
         <div class="hint" id="aiHint">最多 400 条主题，超过 60 条会自动分批请求；生成后自动切到「AI 主题策划」并按主题条数出图，组数即主题条数。</div>
         <textarea id="aiThemesPreview" rows="6" readonly placeholder="尚未生成主题"></textarea>
@@ -476,6 +479,7 @@ async function aiThemes(){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({group_name:name,
         theme_count:parseInt($('aiCount').value,10)||50,
+        avoid:$('aiAvoid').value.trim(),
         model:$('aiModel').value.trim()})});
     const j=await r.json();
     if(j.error){ setStatus(j.error,'err'); return; }
@@ -515,7 +519,10 @@ async function doPreview(){
               ...customTheme(), std:stdOptions(),
               count:parseInt($('count').value,10), upgrade:upgrades(),
               size_cm:parseInt($('sizecm').value,10)};
-  if($('group').value==='ai') body.themes=aiThemePayload().slice(0,1);
+  if($('group').value==='ai'){
+    body.themes=aiThemePayload().slice(0,1);
+    body.avoid=$('aiAvoid').value.trim();
+  }
   try{
     const r=await fetch(`${BASE}/api/preview`,{method:'POST',
       headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -554,7 +561,10 @@ async function doRun(){
               size_cm:parseInt($('sizecm').value,10), category:$('category').value,
               upgrade:upgrades(), ai_title:$('cfgAiTitle').checked,
               title_model:$('cfgTitleModel').value.trim()};
-  if(isAi) body.themes=aiThemePayload();
+  if(isAi){
+    body.themes=aiThemePayload();
+    body.avoid=$('aiAvoid').value.trim();
+  }
   $('run').disabled=true;
   $('stop').disabled=false;
   stopping=false;
