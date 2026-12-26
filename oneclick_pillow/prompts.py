@@ -61,6 +61,18 @@ SMOOTH_CONTOUR_RULE = (
     "template. Keep this exact smooth contour in every image of the product group."
 )
 
+SOLID_INTERIOR_RULE = (
+    "SOLID INTERIOR LOCK — NO HOLES, NO OPEN GAPS: the printed subject is ONE complete "
+    "solid shape whose interior is fully filled by the subject itself. NO hollow cut-outs, "
+    "NO open rings, NO see-through holes, NO negative-space windows or gaps inside the body, "
+    "and no background showing through any part of the subject. Handles, straps, loops, "
+    "ears, horns, tails and legs must be FUSED into the body: the area under a handle, or "
+    "between a limb and the body, is filled with the same printed fabric as one padded "
+    "mass, never an open arch or bridge with background visible underneath. Eyes, patterns "
+    "and inner details are printed colour and shading on one continuous filled surface, "
+    "never real openings through the pillow."
+)
+
 # Style locks used when the theme picks one of the global "playful" profiles
 # (exaggerated / comedic / bold-colour). They keep the product photoreal and
 # production-safe while allowing the fun look the normal locks forbid.
@@ -394,6 +406,8 @@ def standard_prompt(theme, upgrades=None, variation="", options=None):
         prompt += " " + FULL_BLEED_ARTWORK_RULE
 
     prompt += " " + outline_description(theme)
+    # 主体内部必须实心：不允许镂空、环形或背景从主体中间透出来。
+    prompt += " " + SOLID_INTERIOR_RULE
 
     if theme.get("playful"):
         style_lock = PLAYFUL_ANIMAL_LOCK if kind == "animal" else PLAYFUL_OBJECT_LOCK
