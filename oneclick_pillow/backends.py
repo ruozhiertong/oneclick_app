@@ -547,7 +547,11 @@ def generate_vision_title(config, image_bytes, category="pillow-shape", timeout=
             code="config")
     timeout = float(config.get("timeout", timeout) or timeout)
 
-    system, user = titles.title_prompt(category)
+    system, user = titles.title_prompt(
+        category,
+        custom_user=config.get("title_prompt_user", "") or "",
+        custom_system=config.get("title_prompt_system", "") or "",
+    )
     data_url = "data:image/png;base64," + base64.b64encode(bytes(image_bytes)).decode("ascii")
     payload = {
         "model": model,

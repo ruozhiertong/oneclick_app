@@ -127,6 +127,16 @@
       <div class="chk"><input type="checkbox" id="upSubject"><label for="upSubject" style="margin:0">动物即抱枕（零白边）</label></div>
       <div class="chk"><input type="checkbox" id="upSmooth"><label for="upSmooth" style="margin:0">平滑轮廓（禁锯齿）</label></div>
 
+      <div class="grp">
+        <h3>AI 标题设置</h3>
+        <div class="chk"><input type="checkbox" id="cfgAiTitleL"><label for="cfgAiTitleL" style="margin:0">AI 生成标题（视觉模型看图起标题，失败自动回退模板标题）</label></div>
+        <label for="cfgTitlePromptUser">标题提示词（用户消息，留空用内置模板）</label>
+        <textarea id="cfgTitlePromptUser" rows="4" placeholder="自定义用户消息提示词，例如：请查看这张异形抱枕首图，输出一条 90-120 字符的中文标题…"></textarea>
+        <label for="cfgTitlePromptSystem">标题提示词（系统消息，留空用内置模板）</label>
+        <textarea id="cfgTitlePromptSystem" rows="2" placeholder="自定义系统消息，例如：你是资深亚马逊运营，只输出一条中文商品标题…"></textarea>
+        <div class="hint">自定义提示词必须仍以「1PC 2D FLAT 」开头并以「2D平面款」结尾，否则校验不通过会自动回退模板标题。</div>
+      </div>
+
       <button id="run">开始生成</button>
       <button class="ghost" id="stop" style="width:100%;margin-top:8px" disabled>停止生成</button>
       <button class="ghost" id="prev" style="width:100%;margin-top:8px">预览提示词</button>
@@ -245,8 +255,7 @@
         <input id="cfgRatio" type="text" placeholder="比例 3:4" style="width:48%">
       </div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-        <div class="chk"><input type="checkbox" id="cfgAiTitle"><label for="cfgAiTitle" style="margin:0">AI 生成标题（视觉模型看图起标题，失败自动回退模板标题）</label></div>
-        <label for="cfgTitleModel" style="margin-top:8px">标题模型：需视觉/多模态聊天模型（默认 gpt-4o）。不能填 gpt-image-*、dall-e 等图像生成模型</label>
+        <label for="cfgTitleModel" style="margin-top:0">标题模型：需视觉/多模态聊天模型（默认 gpt-4o）。不能填 gpt-image-*、dall-e 等图像生成模型</label>
         <input id="cfgTitleModel" type="text" placeholder="gpt-4o">
         <label for="cfgOutput" style="margin-top:8px">图片保存根目录（默认 app 同目录 output，可点右侧选择或手动填写）</label>
         <div class="row" style="align-items:center;gap:8px">
@@ -381,7 +390,9 @@ async function loadConfig(){
     if(b.resolution) $('cfgRes').value=b.resolution;
     if(b.aspect_ratio) $('cfgRatio').value=b.aspect_ratio;
     if(b.title_model) $('cfgTitleModel').value=b.title_model;
-    $('cfgAiTitle').checked=!!b.ai_title;
+    $('cfgAiTitleL').checked=!!b.ai_title;
+    if(b.title_prompt_user) $('cfgTitlePromptUser').value=b.title_prompt_user;
+    if(b.title_prompt_system) $('cfgTitlePromptSystem').value=b.title_prompt_system;
     if(b.output_root) $('cfgOutput').value=b.output_root;
     if(b.resolved_base && b.resolved_base!==b.base){
       setCfgStatus('当前后端: '+b.kind+'\n实际请求根地址: '+b.resolved_base,'ok');
@@ -398,7 +409,9 @@ function cfgBody(){
           model:$('cfgModel').value.trim(), proxy:$('cfgProxy').value.trim(),
           response_format:$('cfgResp').value, upload_base:$('cfgUpload').value.trim(),
           resolution:$('cfgRes').value.trim(), aspect_ratio:$('cfgRatio').value.trim(),
-          title_model:$('cfgTitleModel').value.trim(), ai_title:$('cfgAiTitle').checked,
+          title_model:$('cfgTitleModel').value.trim(), ai_title:$('cfgAiTitleL').checked,
+          title_prompt_user:$('cfgTitlePromptUser').value,
+          title_prompt_system:$('cfgTitlePromptSystem').value,
           output_root:$('cfgOutput').value.trim()};
 }
 
@@ -559,8 +572,10 @@ async function doRun(){
               ...customTheme(), std:stdOptions(),
               count:parseInt($('count').value,10), groups:parseInt($('groups').value,10),
               size_cm:parseInt($('sizecm').value,10), category:$('category').value,
-              upgrade:upgrades(), ai_title:$('cfgAiTitle').checked,
-              title_model:$('cfgTitleModel').value.trim()};
+              upgrade:upgrades(), ai_title:$('cfgAiTitleL').checked,
+              title_model:$('cfgTitleModel').value.trim(),
+              title_prompt_user:$('cfgTitlePromptUser').value,
+              title_prompt_system:$('cfgTitlePromptSystem').value};
   if(isAi){
     body.themes=aiThemePayload();
     body.avoid=$('aiAvoid').value.trim();

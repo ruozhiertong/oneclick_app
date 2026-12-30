@@ -43,9 +43,21 @@ PILLOW_TITLE_BAD = re.compile(
 PILLOW_TITLE_REMOVE = re.compile("(?:仿真|仿生)(?:设计|质感|造型|外观|效果)?")
 
 
-def title_prompt(category="pillow-shape"):
-    """Return the (system, user) prompt pair for a category."""
+def title_prompt(category="pillow-shape", custom_user="", custom_system=""):
+    """Return the (system, user) prompt pair for a category.
+
+    ``custom_user`` / ``custom_system`` let the GUI override the built-in
+    prompt text; the built-in version is used when the override is empty.
+    The validation / fitting logic in this module is unchanged, so a custom
+    prompt must still produce titles that start with the required category
+    prefix and end with the required suffix, otherwise ``validate()`` will
+    reject them and the pipeline falls back to the template title.
+    """
     category = str(category or "pillow-shape").strip().lower()
+    system = str(custom_system or "").strip() or PILLOW_TITLE_SYSTEM
+    user = str(custom_user or "").strip()
+    if user:
+        return system, user
     if category == "backdrop-gen":
         user = (
             BACKDROP_TITLE_PREFIX
@@ -70,7 +82,7 @@ def title_prompt(category="pillow-shape"):
         )
     else:
         user = PILLOW_TITLE_PROMPT
-    return PILLOW_TITLE_SYSTEM, user
+    return system, user
 
 
 def title_units(text):

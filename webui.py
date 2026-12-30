@@ -114,6 +114,8 @@ def _backend_info(config):
         "aspect_ratio": backend_cfg.get("aspect_ratio") or "",
         "title_model": backend_cfg.get("title_model") or config.get("title_model") or "",
         "ai_title": bool(backend_cfg.get("ai_title")),
+        "title_prompt_user": backend_cfg.get("title_prompt_user") or "",
+        "title_prompt_system": backend_cfg.get("title_prompt_system") or "",
         "api_key_set": bool(backend_cfg.get("api_key") or config.get("api_key")),
         "output_root": config.get("output_root") or "",
     }
@@ -260,6 +262,10 @@ class Handler(BaseHTTPRequestHandler):
             backend_cfg["title_model"] = str(body.get("title_model") or "").strip()
         if "ai_title" in body:
             backend_cfg["ai_title"] = bool(body.get("ai_title"))
+        if "title_prompt_user" in body:
+            backend_cfg["title_prompt_user"] = str(body.get("title_prompt_user") or "").strip()
+        if "title_prompt_system" in body:
+            backend_cfg["title_prompt_system"] = str(body.get("title_prompt_system") or "").strip()
         cfg["backend"] = backend_cfg
         # 图片保存根目录（网页可配置），空则保留原值
         if "output_root" in body:
@@ -523,6 +529,10 @@ class Handler(BaseHTTPRequestHandler):
             tcfg.setdefault("kind", "openai-compat")
             if title_model:
                 tcfg["title_model"] = title_model
+            # 自定义标题提示词：从请求体或已保存配置里取，覆盖内置模板。
+            for field in ("title_prompt_user", "title_prompt_system"):
+                if field in body:
+                    tcfg[field] = str(body.get(field) or "").strip()
 
             def make_title_provider(cfg):
                 def tp(theme, std_path, category):
