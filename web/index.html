@@ -137,34 +137,14 @@
         <div class="hint">自定义提示词必须仍以「1PC 2D FLAT 」开头并以「2D平面款」结尾，否则校验不通过会自动回退模板标题。</div>
       </div>
 
-      <button id="run">开始生成</button>
-      <button class="ghost" id="stop" style="width:100%;margin-top:8px" disabled>停止生成</button>
-      <button class="ghost" id="prev" style="width:100%;margin-top:8px">预览提示词</button>
-      <div class="status" id="status">就绪</div>
-      <div class="log" id="log"></div>
-    </div>
-
-    <div class="card collapsible collapsed" id="aiCard">
-      <h2>AI 主题策划<span class="chev">▾</span></h2>
-      <div class="collapse-body">
+      <div class="grp" id="aiThemeGroup" style="display:none">
+        <h3>AI 主题策划</h3>
         <label for="aiGroupName">主题组名称</label>
         <input id="aiGroupName" type="text" placeholder="例：赛博朋克猫咪 / 秋日山系生活">
-        <div class="row">
-          <div>
-            <label for="aiCount">生成主题数量</label>
-            <input id="aiCount" type="number" value="50" min="1" max="400">
-          </div>
-          <div>
-            <label for="aiModel">文本模型（可选）</label>
-            <input id="aiModel" type="text" placeholder="留空用标题模型">
-          </div>
-        </div>
         <label for="aiAvoid">禁止出现的内容（可选）</label>
         <textarea id="aiAvoid" rows="2" placeholder="例：文字、logo、人物、骷髅、武器、血腥"></textarea>
-        <div class="hint">可填名词或要求：如「文字、logo、仿刺绣、仿毛绒、夸张渲染」，也可写「避免仿刺绣」；逗号或换行分隔。规划主题时规避，同时写入提示词的 FORBIDDEN 段。</div>
-        <button class="ghost" id="btnAiThemes" style="width:100%">AI 生成主题</button>
-        <div class="hint" id="aiHint">最多 400 条主题，超过 60 条会自动分批请求；生成后自动切到「AI 主题策划」并按主题条数出图，组数即主题条数。</div>
-        <textarea id="aiThemesPreview" rows="6" readonly placeholder="尚未生成主题"></textarea>
+        <div class="hint">可填名词或要求：如「文字、logo、仿刺绣、仿毛绒、夸张渲染」，也可写「避免仿刺绣」；逗号或换行分隔。规划主题时规避，同时写入提示词的 FORBIDDEN 段。<br>主题数量取「生成设置」里的组数；文本模型沿用标题模型配置。</div>
+        <textarea id="aiThemesPreview" rows="6" readonly placeholder="点「开始生成」会先让模型策划主题，再按主题条数出图。"></textarea>
         <div class="grp">
           <h3>统一覆盖（可选）</h3>
           <div class="meta">留空则用 AI 为每条主题分别给出的值；填写后所有组统一替换成这里的值。</div>
@@ -190,6 +170,12 @@
           <input id="aiWomanFace" type="text" placeholder="例：圆脸，高颧骨">
         </div>
       </div>
+
+      <button id="run">开始生成</button>
+      <button class="ghost" id="stop" style="width:100%;margin-top:8px" disabled>停止生成</button>
+      <button class="ghost" id="prev" style="width:100%;margin-top:8px">预览提示词</button>
+      <div class="status" id="status">就绪</div>
+      <div class="log" id="log"></div>
     </div>
 
     <div class="card collapsible collapsed" id="stdCard">
@@ -482,31 +468,31 @@ async function testImageUrl(){
   }catch(e){ setCfgStatus('测试失败: '+e.message,'err'); }
 }
 
-async function aiThemes(){
+async function fetchAiThemes(){
   const name=$('aiGroupName').value.trim();
-  if(!name){ setStatus('请先填写主题组名称','err'); return; }
-  $('btnAiThemes').disabled=true;
-  setStatus('正在让模型策划主题…');
+  if(!name){ setStatus('请先填写主题组名称','err'); return false; }
+  const themeCount=parseInt($('groups').value,10)||1;
+  setStatus('正在让模型策划主题（%d 条）…'.replace('%d',themeCount));
   try{
     const r=await fetch(`${BASE}/api/ai_themes`,{method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({group_name:name,
-        theme_count:parseInt($('aiCount').value,10)||50,
-        avoid:$('aiAvoid').value.trim(),
-        model:$('aiModel').value.trim()})});
+        theme_count:themeCount,
+        avoid:$('aiAvoid').value.trim()})});
     const j=await r.json();
-    if(j.error){ setStatus(j.error,'err'); return; }
+    if(j.error){ setStatus(j.error,'err'); return false; }
     aiThemeList=j.themes||[];
-    if(!aiThemeList.length){ setStatus('模型没有返回主题，请重试','err'); return; }
+    if(!aiThemeList.length){ setStatus('模型没有返回主题，请重试','err'); return false; }
     $('aiThemesPreview').value=aiThemeList.map((t,i)=>
       `${i+1}. ${t.name} — ${t.subject}\n    风格:${t.style} | 配色:${t.palette} | 姿态:${t.pose} | 氛围:${t.ambience}`
     ).join('\n');
-    setStatus(`已生成 ${aiThemeList.length} 条主题（${j.model}），已切换到「AI 主题策划」并按主题条数开始出图…`,'ok');
-    $('group').value='ai';   // 出图只认「AI 主题策划」分组
-    if($('run').disabled){ setStatus('正在生成中，等当前任务结束再试','err'); return; }
-    await doRun();   // 主题生成后直接开始出图
-  }catch(e){ setStatus('主题生成失败: '+e.message,'err'); }
-  finally{ $('btnAiThemes').disabled=false; }
+    setStatus(`已生成 ${aiThemeList.length} 条主题（${j.model}），组数自动设为 ${aiThemeList.length}`,'ok');
+    $('groups').value=aiThemeList.length;
+    return true;
+  }catch(e){
+    setStatus('主题生成失败: '+e.message,'err');
+    return false;
+  }
 }
 
 function aiOverrides(){
@@ -533,6 +519,10 @@ async function doPreview(){
               count:parseInt($('count').value,10), upgrade:upgrades(),
               size_cm:parseInt($('sizecm').value,10)};
   if($('group').value==='ai'){
+    if(!aiThemeList.length){
+      const ok=await fetchAiThemes();
+      if(!ok) return;
+    }
     body.themes=aiThemePayload().slice(0,1);
     body.avoid=$('aiAvoid').value.trim();
   }
@@ -565,7 +555,11 @@ async function doPreview(){
 async function doRun(){
   const isAi=$('group').value==='ai';
   if(isAi){
-    if(!aiThemeList.length){ setStatus('请先点「AI 生成主题」','err'); return; }
+    // 「开始生成」统一收口：没主题、或主题组名称变了，都先让模型重跑一遍主题再出图。
+    if(!aiThemeList.length){
+      const ok=await fetchAiThemes();
+      if(!ok) return;
+    }
     $('groups').value=aiThemeList.length;   // 组数 = AI 主题条数
   }
   const body={group:$('group').value||null, seed:$('seed').value||null,
@@ -744,7 +738,6 @@ async function openOutputDir(){
 }
 
 $('prev').onclick=doPreview;
-$('btnAiThemes').onclick=aiThemes;
 $('run').onclick=doRun;
 $('stop').onclick=doStop;
 $('btnCopyPrompt').onclick=copyPrompt;
@@ -755,11 +748,19 @@ $('btnTest').onclick=testConfig;
 $('btnTestImg').onclick=testImageUrl;
 loadGroups();
 loadConfig();
-['apiCard','aiCard','stdCard','promptCard','resultsCard'].forEach(id=>{
+['apiCard','stdCard','promptCard','resultsCard'].forEach(id=>{
   const card=$(id);
   card.querySelector('h2').addEventListener('click',
     ()=>card.classList.toggle('collapsed'));
 });
+
+// 主题分组切到「AI 主题策划」时才展开 AI 主题策划输入区。
+function syncAiGroupVisibility(){
+  const show=$('group').value==='ai';
+  $('aiThemeGroup').style.display=show?'':'none';
+}
+$('group').addEventListener('change', syncAiGroupVisibility);
+syncAiGroupVisibility();
 
 // 图片点击放大（灯箱）：事件委托，缩略图为动态生成
 function openLightbox(src){
