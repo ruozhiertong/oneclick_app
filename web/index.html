@@ -468,10 +468,12 @@ async function testImageUrl(){
   }catch(e){ setCfgStatus('测试失败: '+e.message,'err'); }
 }
 
-async function fetchAiThemes(){
+async function fetchAiThemes(themeCount){
   const name=$('aiGroupName').value.trim();
   if(!name){ setStatus('请先填写主题组名称','err'); return false; }
-  const themeCount=parseInt($('groups').value,10)||1;
+  if(!Number.isFinite(themeCount)||themeCount<=0){
+    themeCount=parseInt($('groups').value,10)||1;
+  }
   setStatus('正在让模型策划主题（%d 条）…'.replace('%d',themeCount));
   try{
     const r=await fetch(`${BASE}/api/ai_themes`,{method:'POST',
@@ -519,10 +521,8 @@ async function doPreview(){
               count:parseInt($('count').value,10), upgrade:upgrades(),
               size_cm:parseInt($('sizecm').value,10)};
   if($('group').value==='ai'){
-    if(!aiThemeList.length){
-      const ok=await fetchAiThemes();
-      if(!ok) return;
-    }
+    const ok=await fetchAiThemes(1);
+    if(!ok) return;
     body.themes=aiThemePayload().slice(0,1);
     body.avoid=$('aiAvoid').value.trim();
   }
@@ -555,11 +555,9 @@ async function doPreview(){
 async function doRun(){
   const isAi=$('group').value==='ai';
   if(isAi){
-    // 「开始生成」统一收口：没主题、或主题组名称变了，都先让模型重跑一遍主题再出图。
-    if(!aiThemeList.length){
-      const ok=await fetchAiThemes();
-      if(!ok) return;
-    }
+    // 组数可能已被用户改动，每次都按当前组数重拉一次主题，保证主题条数 == 组数。
+    const ok=await fetchAiThemes();
+    if(!ok) return;
     $('groups').value=aiThemeList.length;   // 组数 = AI 主题条数
   }
   const body={group:$('group').value||null, seed:$('seed').value||null,
