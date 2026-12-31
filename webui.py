@@ -118,6 +118,7 @@ def _backend_info(config):
         "title_prompt_system": backend_cfg.get("title_prompt_system") or "",
         "api_key_set": bool(backend_cfg.get("api_key") or config.get("api_key")),
         "output_root": config.get("output_root") or "",
+        "config_path": config.get("config_path") or "",
     }
     if kind in ("openai", "openai-compat", "openai_compat") and info["base"]:
         try:

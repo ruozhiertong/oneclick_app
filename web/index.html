@@ -380,14 +380,15 @@ async function loadConfig(){
     if(b.title_prompt_user) $('cfgTitlePromptUser').value=b.title_prompt_user;
     if(b.title_prompt_system) $('cfgTitlePromptSystem').value=b.title_prompt_system;
     if(b.output_root) $('cfgOutput').value=b.output_root;
+    cfgStatus = '配置文件: '+b.config_path;
     if(b.resolved_base && b.resolved_base!==b.base){
-      setCfgStatus('当前后端: '+b.kind+'\n实际请求根地址: '+b.resolved_base,'ok');
+      setCfgStatus(cfgStatus + '\n当前后端: '+b.kind+'\n实际请求根地址: '+b.resolved_base,'ok');
     }else if(b.kind){
-      setCfgStatus('当前后端: '+b.kind+(b.api_key_set?'（已配置 Key）':'（未配置 Key）'));
+      setCfgStatus(cfgStatus + '\n当前后端: '+b.kind+(b.api_key_set?'（已配置 Key）':'（未配置 Key）'));
     }else{
-      setCfgStatus('当前后端: '+b.kind+'（离线 mock，不调用任何 API）');
+      setCfgStatus(cfgStatus + '\n当前后端: '+b.kind+'（离线 mock，不调用任何 API）');
     }
-  }catch(e){ setCfgStatus('读取配置失败: '+e.message,'err'); }
+  }catch(e){ setCfgStatus(cfgStatus + '\n读取配置失败: '+e.message,'err'); }
 }
 
 function cfgBody(){
